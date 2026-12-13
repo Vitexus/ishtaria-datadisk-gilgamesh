@@ -1,6 +1,7 @@
-# The road of the hunter's village to Uruk (trails/hunter_road.yaml lays its stepping stones): two waypoints on the way to the
-# nearest gate of the city's wall, the north-west gate (places/uruk_roads.yaml). The legs are at most 3 km long (the server's
-# limit of one trail); the waypoints lie on the straight line from the village to the gate (tools/build_roads.py moves them
+# The road of the hunter's village to Uruk (trails/hunter_road.yaml lays its stepping stones): it leaves the village
+# through the gate of its palisade (hunter_village_gate) and joins the road from the north-west gate of Uruk
+# (hunter_road_join, places/uruk_roads.yaml). Two waypoints lie between. The legs are at most 3 km long (the server's
+# limit of one trail); the waypoints lie on the straight line from the gate to the join (tools/build_roads.py moves them
 # there) and are moved to the nearest suitable ground. The old landing on the river north of the city is gone: the boat the
 # hunter rows lies at the quay of Uruk (places/uruk_river.yaml), at the gate the river comes nearest to.
 
@@ -35,7 +36,7 @@
   kind: landmark
   name_key: place.hunter_road
   radius_m: 10
-  locate: {from: hunter_village, bearing_deg: 126.7, distance_m: 2427, tolerance_m: 250}
+  locate: {from: hunter_village_gate, bearing_deg: 126.5, distance_m: 2356, tolerance_m: 250}
   # Predators prowl the open steppe along the way: a low-level traveller is wise to go round them (combat.json ambush).
   wildlife:
     radius_m: 450
@@ -61,7 +62,7 @@
   kind: landmark
   name_key: place.hunter_road
   radius_m: 10
-  locate: {from: hunter_village, bearing_deg: 126.7, distance_m: 4855, tolerance_m: 250}
+  locate: {from: hunter_village_gate, bearing_deg: 126.5, distance_m: 4712, tolerance_m: 250}
   # Predators prowl the open steppe along the way: a low-level traveller is wise to go round them (combat.json ambush).
   wildlife:
     radius_m: 450

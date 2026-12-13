@@ -1,0 +1,472 @@
+# Craftsmen, vendors, priests, guards, boatmen, carters and herders of Uruk (written by
+# tools/build_population.py; do not edit).
+
+- id: crowd_uruk_carter_1
+  name_key: npc.crowd_caravaneer
+  place: uruk_carters_yard
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_caravaneer.glb}
+  portrait: media/portraits/crowd_caravaneer.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_caravaneer.bio
+  movement: {kind: wander, radius_m: 10, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, carter, uruk]
+
+- id: crowd_uruk_carter_2
+  name_key: npc.crowd_caravaneer
+  place: uruk_carters_yard
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_caravaneer.glb}
+  portrait: media/portraits/crowd_caravaneer.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_caravaneer.bio
+  movement: {kind: wander, radius_m: 10, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, carter, uruk]
+
+- id: crowd_uruk_carter_3
+  name_key: npc.crowd_caravaneer
+  place: uruk_carters_yard
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_caravaneer.glb}
+  portrait: media/portraits/crowd_caravaneer.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_caravaneer.bio
+  movement: {kind: wander, radius_m: 10, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, carter, uruk]
+
+- id: crowd_smith_04
+  name_key: npc.smith
+  place: uruk_smithy_04
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_05
+  name_key: npc.smith
+  place: uruk_smithy_05
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_06
+  name_key: npc.smith
+  place: uruk_smithy_06
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_07
+  name_key: npc.smith
+  place: uruk_smithy_07
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_08
+  name_key: npc.smith
+  place: uruk_smithy_08
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_09
+  name_key: npc.smith
+  place: uruk_smithy_09
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_10
+  name_key: npc.smith
+  place: uruk_smithy_10
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_smith_11
+  name_key: npc.smith
+  place: uruk_smithy_11
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/smith.glb}
+  portrait: media/portraits/smith.jpg
+  dialogue: smith
+  bio_key: npc.smith.bio
+  movement: {kind: wander, radius_m: 6, speed_m_s: 0.7, pause_s: 12}
+  tags: [craftsman, smith, uruk]
+
+- id: crowd_uruk_herder_1
+  name_key: npc.crowd_shepherd
+  place: uruk_livestock_market
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_shepherd.glb}
+  portrait: media/portraits/crowd_shepherd.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_shepherd.bio
+  movement: {kind: wander, radius_m: 16, speed_m_s: 0.9, pause_s: 5}
+  tags: [crowd, herder, uruk]
+
+- id: crowd_uruk_herder_2
+  name_key: npc.crowd_shepherd
+  place: uruk_livestock_market
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_shepherd.glb}
+  portrait: media/portraits/crowd_shepherd.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_shepherd.bio
+  movement: {kind: wander, radius_m: 16, speed_m_s: 0.9, pause_s: 5}
+  tags: [crowd, herder, uruk]
+
+- id: crowd_uruk_herder_3
+  name_key: npc.crowd_market_woman
+  place: uruk_livestock_market
+  character: {pack: retro, skin: humanFemaleA, model: media/models/crowd_market_woman.glb}
+  portrait: media/portraits/crowd_market_woman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_market_woman.bio
+  movement: {kind: wander, radius_m: 16, speed_m_s: 0.9, pause_s: 5}
+  tags: [crowd, herder, uruk]
+
+- id: crowd_uruk_market_worker_01
+  name_key: npc.crowd_market_woman
+  place: uruk_market
+  character: {pack: retro, skin: humanFemaleA, model: media/models/crowd_market_woman.glb}
+  portrait: media/portraits/crowd_market_woman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_market_woman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_02
+  name_key: npc.crowd_market_woman
+  place: uruk_market
+  character: {pack: retro, skin: humanFemaleA, model: media/models/crowd_market_woman.glb}
+  portrait: media/portraits/crowd_market_woman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_market_woman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_03
+  name_key: npc.crowd_textile_merchant
+  place: uruk_market
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_textile_merchant.glb}
+  portrait: media/portraits/crowd_textile_merchant.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_textile_merchant.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_04
+  name_key: npc.crowd_copper_merchant
+  place: uruk_market
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_copper_merchant.glb}
+  portrait: media/portraits/crowd_copper_merchant.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_copper_merchant.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_05
+  name_key: npc.crowd_caravaneer
+  place: uruk_market
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_caravaneer.glb}
+  portrait: media/portraits/crowd_caravaneer.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_caravaneer.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_06
+  name_key: npc.crowd_baker
+  place: uruk_market
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_baker.glb}
+  portrait: media/portraits/crowd_baker.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_baker.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_uruk_market_worker_07
+  name_key: npc.crowd_washwoman
+  place: uruk_market
+  character: {pack: retro, skin: humanFemaleA, model: media/models/crowd_washwoman.glb}
+  portrait: media/portraits/crowd_washwoman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_washwoman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, vendor, uruk]
+
+- id: crowd_eanna_temple_worker_01
+  name_key: npc.crowd_priest_minor
+  place: eanna_temple
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_priest_minor.glb}
+  portrait: media/portraits/crowd_priest_minor.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_priest_minor.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, priest, uruk]
+
+- id: crowd_eanna_temple_worker_02
+  name_key: npc.crowd_priest_minor
+  place: eanna_temple
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_priest_minor.glb}
+  portrait: media/portraits/crowd_priest_minor.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_priest_minor.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, priest, uruk]
+
+- id: crowd_eanna_temple_worker_03
+  name_key: npc.crowd_court_official
+  place: eanna_temple
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_court_official.glb}
+  portrait: media/portraits/crowd_court_official.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_court_official.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, scribe, uruk]
+
+- id: crowd_ishtar_temple_worker_01
+  name_key: npc.crowd_priest_minor
+  place: ishtar_temple
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_priest_minor.glb}
+  portrait: media/portraits/crowd_priest_minor.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_priest_minor.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, priest, uruk]
+
+- id: crowd_ishtar_temple_worker_02
+  name_key: npc.crowd_priest_minor
+  place: ishtar_temple
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_priest_minor.glb}
+  portrait: media/portraits/crowd_priest_minor.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_priest_minor.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, priest, uruk]
+
+- id: crowd_uruk_palace_worker_01
+  name_key: npc.crowd_spearman
+  place: uruk_palace
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_spearman.glb}
+  portrait: media/portraits/crowd_spearman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_spearman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_uruk_palace_worker_02
+  name_key: npc.crowd_spearman
+  place: uruk_palace
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_spearman.glb}
+  portrait: media/portraits/crowd_spearman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_spearman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_uruk_palace_worker_03
+  name_key: npc.crowd_court_official
+  place: uruk_palace
+  character: {pack: retro, skin: humanMaleA, model: media/models/crowd_court_official.glb}
+  portrait: media/portraits/crowd_court_official.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_court_official.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, official, uruk]
+
+- id: crowd_uruk_palace_worker_04
+  name_key: npc.crowd_axeman
+  place: uruk_palace
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_axeman.glb}
+  portrait: media/portraits/crowd_axeman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_axeman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_city_gate_worker_01
+  name_key: npc.crowd_spearman
+  place: city_gate
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_spearman.glb}
+  portrait: media/portraits/crowd_spearman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_spearman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_uruk_gate_river_worker_01
+  name_key: npc.crowd_archer
+  place: uruk_gate_river
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_archer.glb}
+  portrait: media/portraits/crowd_archer.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_archer.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_processional_way_worker_01
+  name_key: npc.crowd_slinger
+  place: processional_way
+  character: {pack: protagonists, skin: criminalMaleA, model: media/models/crowd_slinger.glb}
+  portrait: media/portraits/crowd_slinger.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_slinger.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, guard, uruk]
+
+- id: crowd_uruk_harbour_worker_01
+  name_key: npc.crowd_fisherman
+  place: uruk_harbour
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_fisherman.glb}
+  portrait: media/portraits/crowd_fisherman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_fisherman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, boatman, uruk]
+
+- id: crowd_uruk_harbour_worker_02
+  name_key: npc.crowd_fisherman
+  place: uruk_harbour
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_fisherman.glb}
+  portrait: media/portraits/crowd_fisherman.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_fisherman.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, boatman, uruk]
+
+- id: crowd_uruk_fields_worker_01
+  name_key: npc.crowd_shepherd
+  place: uruk_fields
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_shepherd.glb}
+  portrait: media/portraits/crowd_shepherd.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_shepherd.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, farmer, uruk]
+
+- id: crowd_uruk_fields_worker_02
+  name_key: npc.crowd_shepherd
+  place: uruk_fields
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/crowd_shepherd.glb}
+  portrait: media/portraits/crowd_shepherd.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.crowd_shepherd.bio
+  movement: {kind: wander, radius_m: 12, speed_m_s: 0.95, pause_s: 5, sleeps: true}
+  tags: [crowd, farmer, uruk]
+
+- id: crowd_uruk_well_carrier_01
+  name_key: npc.uruk_water_carrier
+  place: uruk_great_well
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_02
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_01
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_03
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_02
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_04
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_03
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_05
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_04
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_06
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_05
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_07
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_06
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_08
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_07
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_09
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_08
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]
+
+- id: crowd_uruk_well_carrier_10
+  name_key: npc.uruk_water_carrier
+  place: uruk_well_09
+  character: {pack: retro, skin: humanFemaleA, model: media/models/uruk_water_carrier.glb}
+  portrait: media/portraits/uruk_water_carrier.jpg
+  dialogue: crowd_passersby
+  bio_key: npc.uruk_water_carrier.bio
+  movement: {kind: wander, radius_m: 8, speed_m_s: 0.9, pause_s: 6, sleeps: true}
+  tags: [crowd, water_carrier, uruk]

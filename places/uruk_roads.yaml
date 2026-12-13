@@ -1,10 +1,10 @@
 # The gates of Uruk that roads leave by, and the waypoints of the long roads (written by tools/build_roads.py; do not edit).
 
-- id: uruk_gate_northwest
+- id: uruk_gate_southwest
   kind: landmark
-  name_key: place.uruk_gate_northwest
+  name_key: place.uruk_gate_southwest
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 328.61, distance_m: 1297.9, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 231.98, distance_m: 1339.4, tolerance_m: 0}
   requires:
     max_slope_deg: 45
 
@@ -13,5 +13,37 @@
   name_key: place.uruk_gate_river
   radius_m: 6
   locate: {from: uruk, bearing_deg: 57.08, distance_m: 1281.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_gate_north
+  kind: landmark
+  name_key: place.uruk_gate_north
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 354.18, distance_m: 1510.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_gate_west
+  kind: landmark
+  name_key: place.uruk_gate_west
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 263.52, distance_m: 1317.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_gate_northwest
+  kind: landmark
+  name_key: place.uruk_gate_northwest
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 328.61, distance_m: 1297.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: hunter_road_join
+  kind: landmark
+  name_key: place.hunter_road_join
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 327.95, distance_m: 1416.9, tolerance_m: 0}
   requires:
     max_slope_deg: 45

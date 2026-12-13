@@ -1,0 +1,103 @@
+# The working places of Uruk: caravan station, smithies, livestock market (written by tools/build_population.py;
+# do not edit).
+
+- id: uruk_carters_yard
+  kind: landmark
+  name_key: place.uruk_carters_yard
+  parent: uruk
+  radius_m: 25
+  locate: {from: uruk, bearing_deg: 175.65, distance_m: 1063.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_04
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 177.07, distance_m: 401.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_05
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 231.21, distance_m: 775.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_06
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 244.04, distance_m: 792.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_07
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 241.77, distance_m: 786.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_08
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 234.64, distance_m: 776.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_09
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 244.17, distance_m: 789.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_10
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 234.97, distance_m: 773.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_smithy_11
+  kind: landmark
+  name_key: place.uruk_smithy
+  parent: uruk
+  radius_m: 10
+  locate: {from: uruk, bearing_deg: 237.89, distance_m: 776.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_livestock_market
+  kind: landmark
+  name_key: place.uruk_livestock_market
+  parent: uruk
+  radius_m: 60
+  locate: {from: uruk, bearing_deg: 54.56, distance_m: 1096.3, tolerance_m: 0}
+  wildlife:
+    radius_m: 150
+    density: 5.0
+    fauna:
+      - {id: animal.sheep, weight: 8}
+      - {id: zeroad.sheep, weight: 4}
+      - {id: animal.goat, weight: 7}
+      - {id: zeroad.goat, weight: 4}
+      - {id: animal.cow, weight: 4}
+      - {id: animal.donkey, weight: 3}
+      - {id: animal.pig, weight: 2}
+  requires:
+    max_slope_deg: 45

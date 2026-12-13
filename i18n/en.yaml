@@ -1216,6 +1216,7 @@ place.hunter_road: Road to Uruk
 place.uruk_fisher: Fishing boat
 place.hunter_village_trader: "Trader of the village"
 place.hunter_village_well: "Well of the village"
+place.hunter_village_gate: "Gate of the village"
 place.hunter_village_stall: "Trader's stall"
 npc.village_trader: "Village trader"
 npc.village_trader.bio: "A trader who carries what a village needs from Uruk: waterskins, tools, seed and rope. He does business before his door, on the way to the square."
@@ -1651,12 +1652,6 @@ elder_story.enuma_elish_woman.greet: "Come close to the fire, little one. I carr
 elder_story.etana_man.greet: "Sit, child. Kingship came down from heaven to Kish, and I know how it was found: the old tale of Etana and the eagle, as my father told it. Ask, and I will tell."
 elder_story.nergal_woman.greet: "Come close to the fire, little one. I know why plague and the dead keep house together: the tale of Nergal and Ereshkigal. Ask, and I will tell."
 # END elders
-
-# BEGIN roads (written by tools/build_roads.py; do not edit)
-place.uruk_gate_northwest: "North-west gate of Uruk"
-place.uruk_gate_river: "River gate of Uruk"
-# END roads
-
 # Early answers of characters: what they say before the story has got to the thing they would otherwise speak of.
 uruk_temple_courtesan.b_early: "Shamhat is our sister, the priestess the temple trusts with its hardest tasks. A wise woman knows what moves a man's heart."
 uruk_alewife.b_early: "Everyone passes my door. Soldiers say the king gives them no rest. Merchants say the roads are quiet. And the scribes drink most and say least."
@@ -1669,3 +1664,17 @@ place.ishtar_ziggurat_top: "Top of the stepped tower of Ishtar"
 quest.hunter.seek_king_palace: "The king sits in his palace: find the great palace of Uruk, north-east of the sacred precinct, and tell Gilgamesh of the wild man."
 uruk_merchant.ask_king: "Where can I find the king?"
 uruk_merchant.king: "Gilgamesh? He holds court in his palace, north-east of the sacred precinct. You cannot miss it: the greatest roof in Uruk, and guards at every door. Mind your words there."
+# BEGIN roads (written by tools/build_roads.py; do not edit)
+place.hunter_road_join: "Junction with the road from Uruk"
+place.uruk_gate_north: "North gate of Uruk"
+place.uruk_gate_northwest: "North-west gate of Uruk"
+place.uruk_gate_river: "River gate of Uruk"
+place.uruk_gate_southwest: "South-west gate of Uruk"
+place.uruk_gate_west: "West gate of Uruk"
+# END roads
+
+# BEGIN uruk life (written by tools/build_population.py; do not edit)
+place.uruk_carters_yard: "Carters' yard"
+place.uruk_home: "House of Uruk"
+place.uruk_livestock_market: "Livestock market"
+# END uruk life

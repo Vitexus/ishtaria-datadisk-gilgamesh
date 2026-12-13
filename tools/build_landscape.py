@@ -5,11 +5,14 @@ The relief around the site is real: the Copernicus DEM (GLO-30, 30 m), downloade
 public AWS bucket. OpenStreetMap (Overpass `api/map`) supplies the modern hydrography and the
 archaeological footprints, kept in the cache and reported against the historical course.
 
-The river is carved back to its Early Dynastic course (c. 2700 BCE, see research/LANDSCAPE.md): it
-runs along the outside of the east city wall, whose outline is the OSM way of the wall. The channel has
-moved away since, but the relief of the floodplain stayed. Heights are written
-relative to the anchor: 0x8000 is the anchor's height, one step is a decimetre. The water mask
-is 0 for dry land, otherwise the surface in decimetres above the anchor.
+The water is carved back to the Early Dynastic system (c. 2700 BCE, see
+research/URUK_WATER_SYSTEM.md): the Euphrates as a meandering branch east of the city (never
+hugging the wall), the ring canal in an abandoned river arm just outside the wall that the
+magnetogram documents, a short canal at every gate, and the irrigation network of the
+region. The wall outline is the OSM survey. The channel has moved away since, but the
+relief of the floodplain stayed. Heights are written relative to the anchor: 0x8000 is the
+anchor's height, one step is a decimetre. The water mask is 0 for dry land, otherwise the
+surface in decimetres above the anchor.
 
 The patch uses the client's local frame: +x east and +z SOUTH (Godot is right-handed with +y up, so
 a map with +x east has -z north; row 0 of the PNGs is the most northern row). The outline of the city wall
@@ -44,9 +47,8 @@ SITES = {
         "anchor": (31.3228, 45.6389),
         "extent_m": 6000.0,
         "resolution_m": 10.0,
-        # The Early Dynastic Euphrates branch runs along the outside of the east wall (derived from the OSM
-        # wall way, see river_course); the exact course is a reconstruction, see research/LANDSCAPE.md.
-        "river_offset_m": 140.0,
+        # The Early Dynastic Euphrates branch east of the city, from EUPHRATES_WAYPOINTS below; the exact
+        # course within a kilometre is a reconstruction, see research/URUK_WATER_SYSTEM.md.
         "river_width_m": 160.0,
         "river_bed_m": 3.8,
         "river_water_m": 3.2,
@@ -238,25 +240,81 @@ def write_outlines(site, shapes, ground, anchor_height, step):
     print(f"  {target.relative_to(ROOT)}: " + ", ".join(f"{name} {len(points)} points" for name, points in result.items() if name in OUTLINES))
 
 
-def river_course(wall, offset, extent):
-    """The channel along the outside of the east wall: the east edge of the wall outline per row of z,
-    plus `offset`, smoothed; straight on beyond the wall. Points are (x, z) in the local frame."""
-    rows = list(np.arange(-extent / 2.0, extent / 2.0 + 1.0, 100.0))
-    east = []
-    for z in rows:
-        crossings = []
-        for (x1, z1), (x2, z2) in zip(wall, wall[1:]):
-            if (z1 - z) * (z2 - z) <= 0 and z1 != z2:
-                crossings.append(x1 + (x2 - x1) * (z - z1) / (z2 - z1))
-        east.append(max(crossings) if crossings else None)
-    inside = [i for i, value in enumerate(east) if value is not None]
-    for i, value in enumerate(east):          # beyond the wall: keep the nearest edge
-        if value is None:
-            east[i] = east[inside[0]] if i < inside[0] else east[inside[-1]]
-    kernel = 5
-    smooth = [sum(east[max(0, i - kernel):i + kernel + 1]) / len(east[max(0, i - kernel):i + kernel + 1]) for i in range(len(east))]
-    # never let the smoothing pull the channel into the wall
-    return [(max(s, e) + offset, z) for s, e, z in zip(smooth, east, rows)]
+# The Euphrates at Uruk in local metres (x east, z south), c. 2700 BCE. Adams (1981) puts the
+# settlement of the Uruk and Jemdet Nasr periods on a Euphrates channel and reads levee and
+# canal traces east of Warka; Jotheri et al. (2017) document repeated avulsions and an
+# anastomosing network. The exact course within a kilometre is not recoverable, so this is a
+# documented reconstruction: a meandering branch east of the city, at least 200 m from the
+# wall, joined at the patch edges to the Early Dynastic course of build_world_map.py.
+EUPHRATES_WAYPOINTS = [
+    (1100.0, -3000.0), (1200.0, -2400.0), (1350.0, -1900.0), (1480.0, -1400.0),
+    (1580.0, -900.0), (1660.0, -400.0), (1700.0, 0.0), (1650.0, 400.0),
+    (1500.0, 800.0), (1350.0, 1200.0), (1300.0, 1600.0), (1450.0, 2200.0),
+    (2000.0, 3000.0),
+]
+
+
+def chaikin(points, rounds=2):
+    """Corner cutting: control points become a calm, bending line (the ends stay)."""
+    for _ in range(rounds):
+        cut = [points[0]]
+        for a, b in zip(points, points[1:]):
+            cut.append((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]))
+            cut.append((0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))
+        cut.append(points[-1])
+        points = cut
+    return points
+
+
+def river_course():
+    """The Euphrates east of Uruk as (x, z) points, smoothed from EUPHRATES_WAYPOINTS."""
+    return chaikin(EUPHRATES_WAYPOINTS, 2)
+
+
+def ring_course(wall, offset=90.0, wobble=22.0):
+    """The canal just outside the wall, in the abandoned river arm the magnetogram shows: the wall
+    outline pushed outwards, with a gentle wobble so that it is a watercourse, not a drawn ring.
+    The outward normal is the one whose 10 m probe falls outside the wall polygon."""
+    n = len(wall)
+    polygon = np.array(wall, np.float32)
+    out = []
+    for i, (x, z) in enumerate(wall):
+        x1, z1 = wall[(i - 1) % n]
+        x2, z2 = wall[(i + 1) % n]
+        tx, tz = x2 - x1, z2 - z1
+        length = math.hypot(tx, tz) or 1.0
+        nx, nz = -tz / length, tx / length
+        if cv2.pointPolygonTest(polygon, (float(x + nx * 10.0), float(z + nz * 10.0)), False) >= 0:
+            nx, nz = -nx, -nz
+        distance = offset + wobble * math.sin(i * 0.9) + 0.5 * wobble * math.sin(i * 2.3)
+        out.append((x + nx * distance, z + nz * distance))
+    return out + [out[0]]
+
+
+def gate_stubs(ring):
+    """A short canal from the ring canal to every gate of the city plan but the Ishtar Gate: the
+    wall's water gates are where the city's canals meet the river system (URUK_CANALS.md)."""
+    path = ROOT / "tools" / "data" / "uruk_city.json"
+    if not path.exists():
+        return []
+    gates = json.loads(path.read_text(encoding="utf-8")).get("gates", [])
+    stubs = []
+    for gate in gates:
+        if gate.get("name") == "ishtar":
+            continue
+        x, z = gate["pos"]
+        ox, oz = gate["out"]
+        inner = (x + ox * 18.0, z + oz * 18.0)
+        outer = (x + ox * 130.0, z + oz * 130.0)
+        nearest = min(ring, key=lambda p: (p[0] - inner[0]) ** 2 + (p[1] - inner[1]) ** 2)
+        stubs.append((gate.get("name", "gate"), [inner, nearest, outer]))
+    return stubs
+
+
+def river_at(z, river):
+    """x of the river's centre line at z."""
+    return float(np.interp(z, [p[1] for p in river], [p[0] for p in river]))
+
 
 
 CANALS = {
@@ -272,7 +330,7 @@ CANALS = {
 }
 CANAL_BANK_M = 14.0          # the canal's own bank: how far the bed eases up to the plain beyond the water
 CANAL_DEPTH_M = {True: 1.5, False: 0.9}   # trunk, farm canal
-CANAL_WATER_BELOW_PLAIN_M = 0.5
+CANAL_WATER_BELOW_PLAIN_M = 0.6          # the river's surface (bed 3.8, water 3.2 below the plain)
 
 
 def canal_polylines(site_name, river, ground_shape):
@@ -308,13 +366,15 @@ def canal_polylines(site_name, river, ground_shape):
 
 def add_canals(polylines, x, z, ground, plain, water, anchor_height, size, step, blocked=None):
     """Carves the canals into `ground` (bed under the plain, easing to it on the banks) and puts their water into the mask
-    `water` (decimetres above the anchor, as the river's), where the river has none."""
+    `water` (decimetres above the anchor, as the river's), where the river has none. A polyline is
+    (width_m, points) or (width_m, points, depth_m, water_below_plain_m)."""
     X, Z = np.meshgrid(x, z)
     count = 0
-    for width, points in polylines:
-        trunk = width >= 12.0
+    for entry in polylines:
+        width, points = float(entry[0]), entry[1]
+        depth = float(entry[2]) if len(entry) > 2 else CANAL_DEPTH_M[width >= 12.0]
+        below = float(entry[3]) if len(entry) > 3 else CANAL_WATER_BELOW_PLAIN_M
         half = max(width / 2.0, step * 0.55)
-        depth = CANAL_DEPTH_M[trunk]
         for (x1, z1), (x2, z2) in zip(points, points[1:]):
             x_min, x_max = min(x1, x2) - half - CANAL_BANK_M, max(x1, x2) + half + CANAL_BANK_M
             z_min, z_max = min(z1, z2) - half - CANAL_BANK_M, max(z1, z2) + half + CANAL_BANK_M
@@ -333,7 +393,7 @@ def add_canals(polylines, x, z, ground, plain, water, anchor_height, size, step,
             free = np.ones(bed.shape, bool) if blocked is None else ~blocked[window]
             ground[window] = np.where(free, np.minimum(ground[window], bed), ground[window])
             wet = (distance <= half + step * 0.4) & free
-            surface = np.round((plain[window] - CANAL_WATER_BELOW_PLAIN_M - anchor_height) * 10.0).astype(np.int32) + 32768
+            surface = np.round((plain[window] - below - anchor_height) * 10.0).astype(np.int32) + 32768
             current = water[window]
             lower = (ground[window] - anchor_height) * 10.0 + 32768 < surface
             water[window] = np.where(wet & lower & (current == 0), surface, current)
@@ -397,8 +457,14 @@ def build(site_name):
     ground = fill_trenches(ground, 120.0, step)
     plain = box_blur(ground, int(round(150.0 / step)))
 
-    # The river at its historical course: carve the bed, keep the relief everywhere else.
-    river = river_course(shapes["wall"], site["river_offset_m"], extent)
+    # The Euphrates at its Early Dynastic course: carve the bed, keep the relief everywhere else.
+    wall = [(px_, pz_) for px_, pz_, *_ in shapes["wall"]]
+    river = river_course()
+    wall_distance = float(np.diag(distance_to_polyline(
+        river, np.array([p[0] for p in wall]), np.array([p[1] for p in wall]))).min())
+    print(f"  Euphrates: nearest wall {wall_distance:.0f} m")
+    if wall_distance < 180.0:
+        raise SystemExit("the Euphrates course is too close to the city wall")
     distance = distance_to_polyline(river, x, z)
     half = site["river_width_m"] / 2.0
     bank = 60.0
@@ -423,16 +489,32 @@ def build(site_name):
     riverbed = (distance <= half + bank) & (surface > ground - anchor_height)
     water[riverbed] = np.round(surface * 10.0).astype(np.int32)[riverbed] + 32768
 
-    if canals:
-        # Irrigation canals leave the river by barrages, on both banks, away from the city's walls.
-        # No canal through the city: the wall and 40 m round it, and what lies inside, stay as the city plan has them.
-        inside = np.zeros(ground.shape, np.uint8)
-        outline = np.array([[(px_ + (size - 1) * step / 2.0) / step, (pz_ + (size - 1) * step / 2.0) / step] for px_, pz_, *_ in shapes["wall"]], np.int32)
-        cv2.fillPoly(inside, [outline], 1)
-        blocked = ndi.binary_dilation(inside > 0, iterations=int(round(40.0 / step)))
-        built = add_canals(canals, x, z, ground, plain, water, anchor_height, size, step, blocked)
-        heightmap = np.round((ground - anchor_height) * 10.0).astype(np.int32) + 32768
-        print(f"  canals: {built} lines, {int((water > 0).sum() * step * step / 10000)} ha of water in all")
+    # The city's water system (research/URUK_CANALS.md, research/URUK_WATER_SYSTEM.md): the canal that
+    # circled the wall in an abandoned river arm, joined to the Euphrates above and below the city, and
+    # a short canal to every gate of the plan (the south-west floodgate is the wide one, with its harbour).
+    ring = ring_course(wall)
+    connectors = []
+    for row in (-1100.0, 1100.0):
+        p = (river_at(row, river), row)
+        q = min(ring, key=lambda r: (r[0] - p[0]) ** 2 + (r[1] - p[1]) ** 2)
+        connectors.append([p, q])
+    stubs = gate_stubs(ring)
+    works = [(20.0, ring, 1.6, CANAL_WATER_BELOW_PLAIN_M)]
+    works += [(20.0, line, 2.1, CANAL_WATER_BELOW_PLAIN_M) for line in connectors]
+    works += [((40.0 if name == "southwest" else 15.0 if name == "water" else 12.0), line, 1.6, CANAL_WATER_BELOW_PLAIN_M)
+              for name, line in stubs]
+    carved_works = add_canals(works, x, z, ground, plain, water, anchor_height, size, step)
+
+    # Irrigation canals leave the river by barrages, on both banks, away from the city's walls.
+    # No canal through the city: the wall and 40 m round it, and what lies inside, stay as the city plan has them.
+    inside = np.zeros(ground.shape, np.uint8)
+    outline = np.array([[(px_ + (size - 1) * step / 2.0) / step, (pz_ + (size - 1) * step / 2.0) / step] for px_, pz_, *_ in shapes["wall"]], np.int32)
+    cv2.fillPoly(inside, [outline], 1)
+    blocked = ndi.binary_dilation(inside > 0, iterations=int(round(40.0 / step)))
+    built = add_canals(canals, x, z, ground, plain, water, anchor_height, size, step, blocked)
+    heightmap = np.round((ground - anchor_height) * 10.0).astype(np.int32) + 32768
+    print(f"  water works: {carved_works} lines (ring {len(ring) - 1} points, {len(stubs)} gate canals); "
+          f"irrigation: {built} lines; {int((water > 0).sum() * step * step / 10000)} ha of water in all")
     write_outlines(site_name, shapes, ground, anchor_height, step)
     write_png16(TERRAIN / f"{site_name}_height.png", heightmap)
     write_png16(TERRAIN / f"{site_name}_water.png", water)

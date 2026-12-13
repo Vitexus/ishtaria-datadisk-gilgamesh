@@ -52,13 +52,26 @@ def locate(x, z):
     return "{from: uruk, bearing_deg: %.2f, distance_m: %.1f, tolerance_m: 0}" % (b, d)
 
 
-# the river's centre line: the middle of the wet pixels of every row (it runs north-south through the patch)
+# the river's centre line: the middle of the widest run of wet pixels of every row (the patch also
+# carries the ring canal outside the wall and the field canals, which are narrower)
 centre = []
+main_widths = []
 for row in range(600):
     cols = np.nonzero(wet[row])[0]
-    if len(cols):
-        centre.append(to_plan(cols.mean(), row))
-width_m = float(wet.sum(axis=1).mean()) * STEP
+    if not len(cols):
+        continue
+    runs, start, previous = [], cols[0], cols[0]
+    for col in cols[1:]:
+        if col == previous + 1:
+            previous = col
+            continue
+        runs.append((start, previous))
+        start = previous = col
+    runs.append((start, previous))
+    a, b = max(runs, key=lambda run: run[1] - run[0])
+    centre.append(to_plan((a + b) / 2.0, row))
+    main_widths.append(b - a + 1)
+width_m = float(np.mean(main_widths)) * STEP
 
 
 def along(index):

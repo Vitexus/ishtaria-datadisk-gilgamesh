@@ -99,12 +99,12 @@
       - {id: animal.gazelle, weight: 4}
       - {id: zeroad.gazelle, weight: 3}
       - {id: animal.onager, weight: 2}
-      - {id: animal.deer, weight: 1}
-      - {id: zeroad.deer, weight: 1}
       - {id: animal.lizard, weight: 2}
       - {id: animal.turtle, weight: 2, waterside: true}
       - {id: animal.duck, weight: 5, waterside: true}
       - {id: animal.goose, weight: 4, waterside: true}
+      - {id: zeroad.fish_generic, weight: 4, waterside: true}
+      - {id: zeroad.crocodile, weight: 1, waterside: true}
       - {id: animal.pigeon, weight: 2}
       - {id: animal.falcon, weight: 1}
       - {id: zeroad.hawk, weight: 1}
@@ -112,9 +112,8 @@
       - {id: animal.fox, weight: 2}
       - {id: zeroad.fox, weight: 1}
       - {id: animal.wolf, weight: 1}
+      - {id: zeroad.boar, weight: 2}
       - {id: zeroad.wolf, weight: 1}
-      - {id: animal.chicken, weight: 1}
-      - {id: zeroad.chicken, weight: 1}
   requires:
     biome: [grassland]
     height_m: {min: 0, max: 200}
@@ -238,6 +237,20 @@
   radius_m: 55
   # Surveyed point: a slope search on the plain rejected every sample (same pattern as city_gate).
   locate: {from: uruk, bearing_deg: 260, distance_m: 1550, tolerance_m: 0}
+  # The herds of the town graze here: sheep and goats above all, cattle and donkeys with them.
+  wildlife:
+    radius_m: 260
+    density: 5.0
+    fauna:
+      - {id: animal.sheep, weight: 8}
+      - {id: zeroad.sheep, weight: 4}
+      - {id: animal.goat, weight: 7}
+      - {id: zeroad.goat, weight: 4}
+      - {id: animal.cow, weight: 4}
+      - {id: animal.bull, weight: 2}
+      - {id: animal.donkey, weight: 3}
+      - {id: animal.pig, weight: 2}
+      - {id: animal.pigeon, weight: 2}
   requires:
     max_slope_deg: 30
 

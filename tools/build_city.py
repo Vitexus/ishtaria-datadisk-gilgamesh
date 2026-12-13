@@ -243,6 +243,7 @@ class City:
         self.houses = []
         self.hash = Hash(30.0)   # house rectangles and reserved shapes
         self.street_hash = Hash(30.0)
+        self.water_hash = Hash(30.0)   # the canals of the water system, so houses keep off them
         self.zones = []          # reserved shapes: dict(kind, poly, name)
         self.markers = {}
         self.gates = []
@@ -411,6 +412,15 @@ class Planner(City):
                 best = (d, sid)
         return best
 
+    def water_gap(self, p, reach=40.0):
+        """Distance from p to the nearest canal edge (negative in the water) and that canal's id."""
+        best = (1e9, None)
+        for a, b, half, wid in self.water_hash.near(p, reach):
+            d = seg_dist(p, a, b)[0] - half
+            if d < best[0]:
+                best = (d, wid)
+        return best
+
     def zone_hit(self, p, margin=0.0):
         for z in self.zones:
             if z["kind"] == "circle":
@@ -438,6 +448,83 @@ class Planner(City):
         # the six entrances: corners of the precinct
         self.entrances = [p for p in self.precinct]
 
+    # ---- the water system
+    def plan_water(self):
+        """The water system of Uruk as the magnetogram and the excavation reports show it
+        (research/URUK_CANALS.md; research/URUK_WATER_SYSTEM.md): a main canal of c. 10 m entering
+        by a water gate in the north-west and crossing the city, the west and central canals leaving
+        by the south-west floodgate (c. 15 m), a harbour branch to the east river gate, and the
+        hierarchy of secondary canals and field ditches. The lines are registered before the
+        houses are planned, so the city is built around the water and not over it."""
+        self.water_lines = []
+        gates = {gate["name"]: gate for gate in self.gates}
+
+        # the water gate: the north-west corner of the wall, as the magnetogram's main canal
+        wall_pt = max(self.wall, key=lambda p: dot(sub(p, self.centre), (-0.707, -0.707)))
+        idx = min(range(len(self.wall)), key=lambda i: length(sub(self.wall[i], wall_pt)))
+        nrm = self.wall_outward(idx)
+        gates["water"] = {"name": "water", "index": idx,
+                          "pos": [round(self.wall[idx][0], 2), round(self.wall[idx][1], 2)],
+                          "out": [round(nrm[0], 4), round(nrm[1], 4)],
+                          "tangent": [round(unit(left(nrm))[0], 4), round(unit(left(nrm))[1], 4)],
+                          "height": round(self.wall_h[idx], 2)}
+        self.gates.append(gates["water"])
+
+        for name, role, width in (("water", "in", 10.0), ("west", "in", 6.0),
+                                  ("river", "harbour", 8.0), ("southwest", "out", 15.0)):
+            if name in gates:
+                gates[name]["water"] = role
+                gates[name]["water_width_m"] = width
+        gates["water"]["water_only"] = True
+
+        def open_chaikin(points, rounds=2):
+            """Corner cutting of an open line that keeps its first and last point."""
+            for _ in range(rounds):
+                cut = [points[0]]
+                for a, b in zip(points, points[1:]):
+                    cut += [lerp(a, b, 0.25), lerp(a, b, 0.75)]
+                cut.append(points[-1])
+                points = cut
+            return points
+
+        def route(a, way, b=None, outside=260.0):
+            """A canal from gate a through waypoints, optionally out through gate b."""
+            pts = [add(tuple(a["pos"]), mul(tuple(a["out"]), d)) for d in range(int(outside), 0, -20)]
+            pts.append(tuple(a["pos"]))
+            pts += [tuple(p) for p in way]
+            if b is not None:
+                pts.append(tuple(b["pos"]))
+                pts += [add(tuple(b["pos"]), mul(tuple(b["out"]), d)) for d in range(20, int(outside) + 1, 20)]
+            return open_chaikin(pts, 2)
+
+        main = route(gates["water"], [(-900.0, -450.0), (-600.0, -200.0), (-350.0, 80.0),
+                                      (-300.0, 250.0), (-500.0, 500.0), (-750.0, 650.0)],
+                     gates["southwest"])
+        west = route(gates["west"], [(-1150.0, 300.0), (-1050.0, 520.0), (-980.0, 680.0)],
+                     gates["southwest"], outside=200.0)
+        central = [(-350.0, 80.0), (-150.0, 260.0), (180.0, 420.0), (120.0, 620.0),
+                   (-250.0, 720.0)] + [tuple(gates["southwest"]["pos"])]
+        central = open_chaikin(central, 2)
+        harbour = [(-600.0, -200.0), (-250.0, -360.0), (250.0, -500.0), (650.0, -600.0),
+                   (900.0, -650.0)] + [tuple(gates["river"]["pos"])]
+        harbour = open_chaikin(harbour, 2)
+        basin = [add((650.0, -600.0), (-45.0, 10.0)), add((650.0, -600.0), (45.0, -10.0))]
+
+        self.water_lines = [
+            {"kind": "main", "pts": main, "width": 10.0, "entry": tuple(gates["water"]["pos"])},
+            {"kind": "west", "pts": west, "width": 6.0},
+            {"kind": "central", "pts": central, "width": 6.0},
+            {"kind": "harbour", "pts": harbour, "width": 8.0},
+            {"kind": "harbour_basin", "pts": basin, "width": 26.0},
+        ]
+        for wid, line in enumerate(self.water_lines):
+            line["pts"] = resample(line["pts"], 10.0)
+            for a, b in zip(line["pts"], line["pts"][1:]):
+                self.water_hash.add((a, b, line["width"] / 2.0, wid), lerp(a, b, 0.5),
+                                    length(sub(a, b)) / 2 + line["width"] / 2 + 2)
+        print("water system:", [(line["kind"], round(arc_lengths(line["pts"])[-1])) for line in self.water_lines],
+              "gates:", [(g["name"], g.get("water")) for g in self.gates if g.get("water")])
+
     def inward(self, g, d):
         out = tuple(g["out"])
         return add(tuple(g["pos"]), mul(out, -d))
@@ -447,6 +534,8 @@ class Planner(City):
         order = sorted(range(len(self.gates)), key=lambda k: 0 if self.gates[k]["name"] == "ishtar" else 1)
         for k in order:
             g = self.gates[k]
+            if g.get("water_only"):        # a pure water gate, no street (the wall's water passage)
+                continue
             start = self.inward(g, 36.0 if g["name"] == "ishtar" else 18.0)
             gdir = unit(sub(start, self.centre))
             best = None
@@ -903,6 +992,8 @@ class Builder(Sites):
                 return False
             if self.zone_hit(q, 1.5) is not None:
                 return False
+            if self.water_gap(q)[0] < 1.5:      # the canal banks stay free for paths
+                return False
         for hs in self.hash.near(c, rad + 2):
             if rects_overlap(corners, hs["corners"], 0.45):
                 return False
@@ -1290,123 +1381,90 @@ class Finish(Builder):
         return True
 
     def plan_fields(self):
+        # The water system of Uruk as the magnetogram shows it (research/URUK_CANALS.md): a main canal of about
+        # 10 m from the water gate through the city, meandering, with secondary canals of 4-6 m branching off and
+        # short field ditches of 1.5-2.5 m, gardens and fields beside them. There is no city-wide grid: the net
+        # seen in the survey is a palimpsest of many periods, of three or four widths (van Ess 2019; Becker -
+        # van Ess - Fassbinder 2013; Fassbinder et al. 2018).
         r = random.Random(SEED + 6)
-        theta = math.radians(-20.0)    # the net of the magnetogram: one family runs NNW-SSE, the way the water flows
-        t = (math.cos(theta), math.sin(theta))
-        n = left(t)
-        xs = [p[0] for p in self.wall]
-        zs = [p[1] for p in self.wall]
-        corners = [(x, z) for x in (min(xs), max(xs)) for z in (min(zs), max(zs))]
-        ab = [(dot(c_, t), dot(c_, n)) for c_ in corners]
-        a0, a1 = min(q[0] for q in ab), max(q[0] for q in ab)
-        b0, b1 = min(q[1] for q in ab), max(q[1] for q in ab)
-
-        def lines(lo, hi):
-            v = lo + r.uniform(0, 60)
-            out = []
-            while v < hi:
-                out.append(v)
-                v += r.uniform(130.0, 210.0)
-            return out
-
-        al, bl = lines(a0, a1), lines(b0, b1)
         self.canals = []
-        step = 6.0
+        self.fields = []
 
-        def run_line(fixed, lo, hi, along_a):
-            run = []
-            v = lo
-            while v <= hi:
-                p = add(mul(t, fixed), mul(n, v)) if along_a else add(mul(t, v), mul(n, fixed))
-                if self.free_ground(p, 10.0):
+        def free(p):
+            return self.free_ground(p, 10.0)
+
+        def step(p, heading, distance):
+            return (p[0] + math.sin(math.radians(heading)) * distance,
+                    p[1] - math.cos(math.radians(heading)) * distance)
+
+        def runs(start, heading, length, curve=0.0, meander=0.0, wave=140.0):
+            """Runs of a canal line from start, broken where houses, streets or the precinct block it (as a real
+            canal avoids what was built over it): heading turns by curve degrees per 100 m with a wave."""
+            out, run, gone, h = [], [], 0.0, heading
+            while gone <= length:
+                turn = h + (meander * math.sin(gone / wave) if meander else 0.0)
+                p = step(start, turn, gone)
+                if free(p):
                     run.append(p)
                 else:
-                    if len(run) >= 6:
-                        self.canals.append({"pts": run, "width": 3.2})
+                    if len(run) >= 5:
+                        out.append(run)
                     run = []
-                v += step
-            if len(run) >= 6:
-                self.canals.append({"pts": run, "width": 3.2})
+                gone += 6.0
+                h += curve * 6.0 / 100.0
+            if len(run) >= 5:
+                out.append(run)
+            return out
 
-        for a in al:
-            run_line(a, b0, b1, True)
-        for b in bl:
-            run_line(b, a0, a1, False)
-        # the water comes from the north-west (the Middle Babylonian watercourses run from there to the south-east, past Uruk):
-        # the main canal is the line of the net that enters the wall furthest to the north-west, with a water gate in the wall
-        best = None
-        for a in al:
-            v = b0
-            prev_in = False
-            while v <= b1:
-                p = add(mul(t, a), mul(n, v))
-                ins = self.inside(p, 0.0)
-                if ins and not prev_in:
-                    score = dot(sub(p, self.centre), (-0.7, -0.7))      # towards the north-west
-                    if best is None or score > best[0]:
-                        best = (score, a, v, p)
-                    break
-                prev_in = ins
-                v += 4.0
-        self.main_canal = None
-        if best is not None:
-            _, a_main, v_in, p_in = best
-            # outside: 260 m from the wall; inside: down the line to the first obstacle (a house, the sacred precinct, a street)
-            pts = []
-            v = v_in - 260.0
-            while v < v_in + 4.0:
-                pts.append(add(mul(t, a_main), mul(n, v)))
-                v += 6.0
-            v = v_in + 4.0
-            while v < b1:
-                q = add(mul(t, a_main), mul(n, v))
-                if not self.inside(q, 0.0) or self.ground.wet(*q):
-                    break
-                if v - v_in > 80.0 and (self.zone_hit(q, 10.0) is not None or self.street_gap(q)[0] < 8.0
-                                         or any(length(sub(q, h["c"])) < 0.5 * max(h["w"], h["d"]) + 8.0 for h in self.hash.near(q, 40.0))):
-                    break
-                pts.append(q)
-                v += 6.0
-            self.main_canal = {"pts": pts, "width": 6.0, "entry": p_in}
-            idx = min(range(len(self.wall)), key=lambda i: length(sub(self.wall[i], p_in)))
-            nrm = self.wall_outward(idx)
-            tan = unit(left(nrm))
-            self.gates.append({"name": "water", "index": idx, "pos": [round(self.wall[idx][0], 2), round(self.wall[idx][1], 2)],
-                               "out": [round(nrm[0], 4), round(nrm[1], 4)], "tangent": [round(tan[0], 4), round(tan[1], 4)],
-                               "height": round(self.wall_h[idx], 2)})
-            # the main canal must cross the wall at the water gate: bend its first stretch onto the gate
-            print("water gate at", self.gates[-1]["pos"], "main canal", len(pts), "points")
-        # thin the canals out on the dry north-east side
-        self.canals = [c for c in self.canals if not (dot(sub(c["pts"][len(c["pts"]) // 2], self.centre), (0.7, -0.7)) > 500.0 and r.random() < 0.6)]
-        # fields in the cells between neighbouring canal lines
-        self.fields = []
-        kinds = ["grain"] * 62 + ["orchard"] * 22 + ["fallow"] * 16
-        for i in range(len(al) - 1):
-            for j in range(len(bl) - 1):
-                inset = 4.0
-                wa, wb = al[i + 1] - al[i] - 2 * inset, bl[j + 1] - bl[j] - 2 * inset
-                if wa < 30 or wb < 30:
+        def lay_fields(line, width):
+            """Gardens and fields on both banks of a canal run, furrows away from the water, a path between."""
+            kinds = ["grain"] * 62 + ["orchard"] * 22 + ["fallow"] * 16
+            for k in range(2, len(line) - 2, 6):
+                tangent = unit(sub(line[k + 1], line[k - 1]))
+                normal = left(tangent)
+                for side in (-1.0, 1.0):
+                    if r.random() < 0.45:
+                        continue
+                    depth, along = r.uniform(20.0, 45.0), r.uniform(28.0, 66.0)
+                    centre = add(line[k], mul(normal, side * (width / 2.0 + 9.0 + depth / 2.0)))
+                    corners = [add(centre, add(mul(tangent, a), mul(normal, b))) for a, b in
+                               ((-along / 2, -depth / 2), (along / 2, -depth / 2), (along / 2, depth / 2), (-along / 2, depth / 2))]
+                    if not all(free(q) for q in corners + [centre]):
+                        continue
+                    kind = r.choice(kinds)
+                    self.fields.append({"c": centre, "t": tangent, "w": along, "d": depth, "kind": kind,
+                                        "seed": r.randrange(1 << 30), "weight": 6 if kind == "orchard" else 1})
+                    # the field ditch at the canal-side edge of the plot
+                    self.canals.append({"pts": [add(centre, add(mul(tangent, a), mul(normal, -side * depth / 2.0)))
+                                                for a in (-along / 2, 0.0, along / 2)], "width": round(r.uniform(1.5, 2.5), 1)})
+
+        # 1. the arterial canals planned before the houses (plan_water): the main canal in from the
+        # north-west water gate, the west and central canals out by the south-west floodgate, the
+        # harbour branch to the east river gate.
+        lines = []
+        for line in self.water_lines:
+            if line["kind"] == "main":
+                self.main_canal = {"pts": line["pts"], "width": line["width"], "entry": line["entry"]}
+            else:
+                self.canals.append({"pts": line["pts"], "width": line["width"]})
+            lines.append(line["pts"])
+
+        # 2. secondary canals branching from the arterial canals, and the gardens and fields along them
+        for line in lines:
+            for k in range(0, len(line) - 8, 8):
+                if not free(line[k]):
                     continue
-                ca, cb = (al[i] + al[i + 1]) / 2, (bl[j] + bl[j + 1]) / 2
-                ok = True
-                for u in range(-1, 2):
-                    for v in range(-1, 2):
-                        q = add(mul(t, ca + u * wa / 2.2), mul(n, cb + v * wb / 2.2))
-                        if not self.free_ground(q, 6.0):
-                            ok = False
-                            break
-                    if not ok:
-                        break
-                if not ok:
-                    continue
-                fc = add(mul(t, ca), mul(n, cb))
-                ne = dot(sub(fc, self.centre), (0.7, -0.7))      # the north-east was dry; the irrigated land lay to the south-west
-                sw = dot(sub(fc, self.centre), (-0.7, 0.7))
-                if ne > 400.0 and r.random() < 0.55:
-                    continue
-                kind = "fallow" if (ne > 300.0 and r.random() < 0.6) else r.choice(kinds if sw < 600.0 else ["grain"] * 70 + ["orchard"] * 30)
-                self.fields.append({"c": fc, "t": t, "w": wa, "d": wb, "kind": kind, "seed": r.randrange(1 << 30),
-                                    "weight": 6 if kind == "orchard" else 1})
+                tangent = unit(sub(line[k + 4], line[k]))
+                side = 1.0 if dot(tangent, (1.0, 0.0)) > 0.0 else -1.0   # mostly westwards, as the branches in the magnetogram
+                if r.random() < 0.3:
+                    side = -side
+                branch_heading = math.degrees(math.atan2(tangent[0], -tangent[1])) + side * (90.0 + r.uniform(-15.0, 15.0))
+                width = r.uniform(4.0, 6.0)
+                for branch in runs(line[k], branch_heading % 360.0, r.uniform(150.0, 700.0), curve=-side * r.uniform(6.0, 20.0)):
+                    self.canals.append({"pts": branch, "width": round(width, 1)})
+                    lay_fields(branch, width)
+        for line, spec in zip(lines, self.water_lines):
+            lay_fields(line, spec["width"])
         print("canals:", len(self.canals), "runs,", round(sum(arc_lengths(c["pts"])[-1] for c in self.canals)), "m; fields:",
               len(self.fields), {k: sum(1 for f in self.fields if f["kind"] == k) for k in ("grain", "orchard", "fallow")})
 
@@ -1420,6 +1478,7 @@ class Finish(Builder):
     def run(self):
         self.plan_gates()
         self.plan_precinct()
+        self.plan_water()
         self.plan_fixed_places()
         self.setup_radial()
         self.plan_avenues()

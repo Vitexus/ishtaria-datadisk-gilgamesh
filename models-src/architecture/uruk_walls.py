@@ -177,16 +177,32 @@ WATER_GAP = WATER_PASS / 2 + WATER_TOWER
 WATER_H = 4.6
 
 
-def minor_gate(model, ring, idx, datum, collision, rng, water=False):
+def is_water(gt):
+    """A gate the water runs through (plan_water of tools/build_city.py marks it)."""
+    return bool(gt.get("water"))
+
+
+def pass_width(gt):
+    return float(gt.get("water_width_m") or WATER_PASS)
+
+
+def gap_of(gt):
+    if gt["name"] == "ishtar":
+        return STUB
+    return pass_width(gt) / 2 + WATER_TOWER if is_water(gt) else GATE_GAP
+
+
+def minor_gate(model, ring, idx, datum, collision, rng, water=False, water_width=WATER_PASS):
     """A plain gate of the wall: two towers of glazed brick 12 m wide with a passage of 8 m between them, a lintel bridging it at
-    the height of the wall walk, stepped battlements on top. The wall is cut GATE_GAP metres to each side of the middle."""
+    the height of the wall walk, stepped battlements on top. The wall is cut GATE_GAP metres to each side of the middle. A
+    water gate (water=True) has a lower, open passage of water_width instead (the canal runs under the wall)."""
     t = ring.tangent(idx, 3)
     out = ring.outward(t)
     origin = ring.p[idx]
     z = ring.h[idx] - datum
     centre = origin - out * (THICK / 2)
     depth = THICK + 6.0
-    pass_w, tower_w, pass_h = (WATER_PASS, WATER_TOWER, WATER_H) if water else (PASS_W, GATE_TOWER, GATE_H)
+    pass_w, tower_w, pass_h = (water_width, WATER_TOWER, WATER_H) if water else (PASS_W, GATE_TOWER, GATE_H)
     top_h = WALL_H + (3.0 if water else 8.0)
     for sx in (-1, 1):
         c = centre + t * (sx * (pass_w / 2 + tower_w / 2))
@@ -392,16 +408,13 @@ def main():
     # the wall in pieces from gate to gate
     for k, g in enumerate(gates):
         nxt = gates[(k + 1) % len(gates)]
-        def gap_of(gt):
-            return STUB if gt["name"] == "ishtar" else WATER_GAP if gt["name"] == "water" else GATE_GAP
-
         gap_i, gap_j = gap_of(g), gap_of(nxt)
         chain, chain_len = arc_chain(ring, g["index"], nxt["index"], gap_i, gap_j)
         circuit(model, ring, gate, datum, origin, rng, collision, chain, chain_len, g["name"] == "ishtar", nxt["name"] == "ishtar",
                 (90.0, 520.0) if "ishtar" in (g["name"], nxt["name"]) else (60.0,))
     for g in gates:
         if g["name"] != "ishtar":
-            minor_gate(model, ring, g["index"], datum, collision, rng, water=g["name"] == "water")
+            minor_gate(model, ring, g["index"], datum, collision, rng, water=is_water(g), water_width=pass_width(g))
     anu_ziggurat(model, rng, outlines, datum, collision)
     if collision:   # no textures: the colours are all the server needs
         for name, spec in list(Z.MATERIALS.items()):

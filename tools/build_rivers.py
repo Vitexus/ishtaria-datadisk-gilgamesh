@@ -136,7 +136,9 @@ def chaikin(points, rounds=3):
 
 
 def patch_course():
-    """The centre of the patch's water per row (north to south), as (lon, lat) points every 200 m."""
+    """The centre of the Euphrates in the patch, row by row: the middle of the widest run of water.
+    The patch also carries the ring canal outside the wall and the field canals, so the mean of all
+    wet columns would not be the river (research/URUK_WATER_SYSTEM.md)."""
     mask = np.array(Image.open(ROOT / "media" / "terrain" / "uruk_water.png"))
     size = mask.shape[0]
     points = []
@@ -144,7 +146,16 @@ def patch_course():
         columns = np.nonzero(mask[row])[0]
         if not len(columns):
             continue
-        x = (columns.mean() - (size - 1) / 2.0) * PATCH_STEP_M
+        runs, start, previous = [], columns[0], columns[0]
+        for column in columns[1:]:
+            if column == previous + 1:
+                previous = column
+                continue
+            runs.append((start, previous))
+            start = previous = column
+        runs.append((start, previous))
+        a, b = max(runs, key=lambda run: run[1] - run[0])
+        x = ((a + b) / 2.0 - (size - 1) / 2.0) * PATCH_STEP_M
         z = (row - (size - 1) / 2.0) * PATCH_STEP_M          # +z is south
         latitude = URUK[0] - z / METRES_PER_DEGREE_LAT
         longitude = URUK[1] + x / (111320.0 * math.cos(math.radians(URUK[0])))

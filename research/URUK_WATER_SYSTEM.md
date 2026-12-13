@@ -1,0 +1,153 @@
+# The water system of Uruk: what the sources attest and what the disk builds
+
+The Euphrates, the ring canal outside the wall and the canals inside the city were rebuilt
+so that they form one connected system and never cross the city wall except at its gates.
+This note records the evidence, the reconstruction adopted, and what is still unknown.
+
+Confidence tags, as in `HISTORICAL_BASIS.md`:
+**[A]** attested (excavation, geophysical survey or primary text);
+**[R]** reconstruction (a scholarly hypothesis or an inference);
+**[G]** game choice.
+
+The raw source inventory is in `RESEARCH_INDEX.md`; the canal literature of the magnetogram
+is catalogued in `URUK_CANALS.md`.
+
+## 1. What the sources say
+
+### 1.1 The river
+
+- Uruk stood by a branch of the Euphrates. Today the river's left bank is about 10 km
+  south-west of the ruins; the channel has moved repeatedly [A, Šebek 2021].
+- The settlement of the Uruk and Jemdet Nasr periods hugs a channel, and levee and canal
+  traces east of Warka are legible in imagery [R, Adams 1981, *Heartland of Cities*].
+- Sediment cores and palaeochannel mapping in the Uruk region show a freshwater fluvial
+  environment (no marine incursion), marsh and river alternating, long-lived canals, and
+  repeated avulsions. For the period from the 4th to the late 1st millennium BCE the
+  channel network is anastomosing: several interconnected channels enclosing flood
+  basins, separating and rejoining downstream [A/R, Jotheri et al. 2017, *Quaternary
+  International*].
+- A later (Sasanian and Islamic) main channel enters from the north-west, reaches Uruk and
+  passes the site to the south; a borehole in it showed marsh deposits of the 3rd
+  millennium BCE beneath it [A, Jotheri et al. 2017]. This is *not* the Early Dynastic
+  course and must not be used as one.
+
+Reading of the sources: the river was certainly in Uruk's neighbourhood, and the plain
+around it was a braided, avulsing system rather than one fixed channel. Which side of the
+tell the Early Dynastic branch lay on is not settled within a kilometre or more. The disk
+keeps it east of the city, following the traces east of Warka recorded by Adams [R].
+
+### 1.2 The city wall and its water gates
+
+From the magnetometer survey and the DAI reports (Fassbinder et al. 2018; van Ess 2019;
+Becker, van Ess & Fassbinder 2013, all summarised in `URUK_CANALS.md`):
+
+- The city wall is Early Dynastic I, with later renewal in baked brick. The wall complex is
+  nearly 40 m wide, the wall itself about 9 m [A/R].
+- The wall was interrupted by **several pure water gates** and at least one street gate
+  [A/R].
+- The best-known opening is the **south-west floodgate, almost 15 m wide**, flanked by
+  towers and strengthened with fired-brick jambs. The **west canal** and the **central
+  canal** of the city flowed out through it; boreholes found the canal bottom about 5 m
+  below the surface [A/R].
+- A **canal circled the city just outside the wall**, and the main canal outside the wall
+  was cut into an **abandoned arm of the river**. Directly in front of the floodgate the
+  outer canal crossed it, so there was no land access at that point. A side canal 240 m in
+  front of the gate led to a **small harbour-like structure** in front of a fired-brick
+  building [A/R].
+- Outside the wall lay a **necropolis** of the later 2nd millennium BCE and, after the city
+  was abandoned, ceramic kilns [A/R].
+- A trench through Uruk's enceinte showed more than 5 m of earthen layers with symmetrically
+  eroded slopes, which the excavator read as a protective dike; the wall thus answered
+  flooding as well as enemies [R, Cole & Gasche 1998, p. 8]. Old Babylonian letters complain
+  that water could not pass through Uruk because its channel had not been dredged [A,
+  Cole & Gasche 1998, §"Rivers"].
+
+### 1.3 The canals inside the city
+
+- The **main canal is about 10 m wide** (traced for 400 m), with smaller canals branching
+  west. The magnetogram shows canals of **three or four widths**, the smallest belonging
+  to field irrigation [A/R].
+- Canals brought water into the city, served as **transport routes**, bounded quarters,
+  and watered gardens and date-palm groves **inside the wall** as well as fields outside
+  [A/R].
+- A satellite image shows a large canal through the city, **fed from the west**, leading
+  to an **inner-city harbour area** [R].
+- **Heavy flood damage** is visible in the magnetograms: stretches of housing washed away
+  by the west canal and at the south-west gate [A/R].
+- Canals needed dredging. Old Babylonian letters complain that water could not pass
+  through Uruk because the channel had not been dredged [A, Cole & Gasche 1998].
+- In the wider Sumerian world, intra-city canals defined neighbourhood districts and
+  harbours were important economic loci [R, Ur 2012, *The Sumerian World*].
+
+### 1.4 Chronology
+
+The wall is ED I, but most of the visible canal network is Ur III, Isin-Larsa, Old
+Babylonian or later, and magnetometry cannot date an individual canal [R]. The disk
+therefore shows a **palimpsest**: one system that keeps the documented elements (10 m main
+canal, width hierarchy, water gates, floodgate, ring canal, harbour, gardens inside the
+wall) without claiming that any of it is the exact plan of 2700 BCE.
+
+## 2. The reconstruction in the disk
+
+### 2.1 The landscape patch (`tools/build_landscape.py`)
+
+| Element | Built as | Evidence |
+| --- | --- | --- |
+| Euphrates | A meandering branch east of the city, 160 m wide, bed 3.8 m and water 3.2 m below the plain, centre line at least 400 m from the wall | The channel-hugging settlement and traces east of Warka [R, Adams 1981]; anastomosing network [R, Jotheri et al. 2017] |
+| Ring canal | 20 m wide, centre about 90 m outside the wall, with a gentle wobble; joined to the Euphrates above and below the city | "A canal circled the city just outside it"; main canal in an abandoned river arm [R] |
+| Gate canals | A short canal from the ring to every gate: 40 m at the south-west gate (the harbour in front of the floodgate), 15 m at the north-west water gate, 12 m elsewhere | Pure water gates; SW floodgate and its outer harbour [A/R] |
+| Irrigation canals | The regional network (splay template, Uruk-Larsa survey, Jotheri et al. 2018 channels), kept 40 m from the wall and outside the city | Canal hierarchy; fields inside and outside the wall [A/R] |
+
+No water is written inside the wall outline: the city is dry ground and the water
+systems meet at the gates only.
+
+### 2.2 The city plan (`tools/build_city.py`)
+
+The arterial canals are planned before the houses and registered in a spatial hash, so
+houses are built beside them rather than over them (the magnetogram's quarters divided by
+canals).
+
+| Canal | Width | Course | Evidence |
+| --- | --- | --- | --- |
+| Main | 10 m | North-west water gate across the city to the south-west floodgate, 2.7 km | Main canal c. 10 m; floods at the west canal [A/R] |
+| West | 6 m | West gate south to the south-west floodgate, 1.1 km | West canal exits the floodgate [A/R] |
+| Central | 6 m | From the main canal through the centre to the south-west floodgate, 2.0 km | Central canal exits the floodgate [A/R] |
+| Harbour branch | 8 m | From the main canal east to the river gate, 1.7 km, with a 26 m harbour basin | Inner-city harbour; satellite canal through the city [R] |
+| Secondary branches | 4-6 m | Branch off every arterial canal | Three or four canal widths [A/R] |
+| Field ditches | 1.5-2.5 m | Edges of gardens and fields along the canals | Smallest canals irrigate fields [A/R] |
+
+The four water gates are marked by the generator in the plan (`water: in/out/harbour`,
+`water_width_m`), and the wall model (`models-src/architecture/uruk_walls.py`) gives each of
+them a water passage of that width instead of a street gate. The plan and the quarter GLBs
+were rebuilt on 13 Dec 2026 (18 quarters).
+
+### 2.3 The river in `rivers/euphrates.yaml` (`tools/build_rivers.py`)
+
+The Euphrates through the patch is read from the **widest water run of every row** of
+`media/terrain/uruk_water.png`, not from the mean of all wet pixels: the patch also holds
+the ring canal and the field canals, which are narrower. The rest of the course is the
+Early Dynastic course of `build_world_map.py` (Adams 1981, Steinkeller 2001, Hritz 2021).
+
+## 3. What is not claimed
+
+- No dated plan of the Early Dynastic canal system exists; the network is a palimpsest.
+- The position of the Euphrates within a kilometre or more is a reconstruction. The world
+  base map (0.05 degrees, 5.5 km a pixel) still carries its own simplified course; only the
+  patch has the detail.
+- Widths of the secondary canal classes are approximations; only the main canal (10 m), the
+  floodgate (15 m) and the wall complex (40 m) are measured.
+- No water-lifting device, sluice or regulator is modelled: the magnetogram's "structures
+  that control or guide the water" are unnamed and undated. Canals are visual geometry;
+  the server terrain carries water only in the landscape patch.
+
+## 4. Rebuilding
+
+```sh
+python3 tools/build_landscape.py uruk          # media/terrain/uruk_{height,water}.png, tools/data/uruk_outlines.json
+python3 tools/build_city.py                    # tools/data/uruk_city.json (+ places, clear mask)
+blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls media/models/architecture/uruk_walls.glb
+blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls_collision media/models/architecture/uruk_walls_collision.glb
+python3 tools/build_rivers.py                  # rivers/euphrates.yaml, rivers/tigris.yaml
+python3 tools/build_river_life.py              # places/uruk_river.yaml
+python3 tools/build_sumer_map.py               # maps/sumer.{en,cs}.png
+```

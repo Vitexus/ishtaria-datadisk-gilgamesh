@@ -63,9 +63,16 @@
       - {id: animal.gazelle, weight: 8}
       - {id: zeroad.gazelle, weight: 6}
       - {id: animal.onager, weight: 3}
-      # The hinds come in herds to the water and drink there (movement::waterhole_route).
-      - {id: animal.deer, weight: 14}
-      - {id: zeroad.deer, weight: 14}
+      # The herds come to the water and drink there (movement::waterhole_route): gazelles and
+      # onagers of the southern steppe, a few hinds (the deer model stands in for the antelope
+      # herd), ducks and geese at the pond.
+      - {id: animal.deer, weight: 4}
+      - {id: zeroad.deer, weight: 3}
+      - {id: animal.duck, weight: 6, waterside: true}
+      - {id: animal.goose, weight: 4, waterside: true}
+      - {id: animal.turtle, weight: 2, waterside: true}
+      - {id: zeroad.fish_generic, weight: 4, waterside: true}
+      - {id: zeroad.boar, weight: 3}
       - {id: animal.goat, weight: 2}
       - {id: zeroad.goat, weight: 2}
       - {id: animal.sheep, weight: 2}
@@ -93,8 +100,9 @@
   kind: city
   name_key: place.hunter_village
   radius_m: 70
-  # Between the water-hole and Uruk: the old father's village (houses and a forge), built of old-Persian 0 A.D. houses
-  # (buildings/hunter_village.yaml, tools/build_village.py) and not a generated medieval town.
+  # Between the water-hole and Uruk: the old father's village (houses, a forge, a granary, date
+  # orchards and barley plots), built of old-Persian 0 A.D. houses (buildings/hunter_village.yaml,
+  # tools/build_village.py) and not a generated medieval town.
   locate: {from: hunter_waterhole, bearing_deg: 130, distance_m: 3500, tolerance_m: 0}
   scenery: {preset: pasture}
   requires:

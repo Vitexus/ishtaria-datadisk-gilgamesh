@@ -1,0 +1,3124 @@
+# The doorsteps of the houses of Uruk with a family (written by tools/build_population.py; do not edit).
+
+- id: uruk_home_0001
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 279.75, distance_m: 909.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0002
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 280.34, distance_m: 911.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0003
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 289.25, distance_m: 887.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0004
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 300.63, distance_m: 894.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0005
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 276.82, distance_m: 891.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0006
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 283.85, distance_m: 921.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0007
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 286.65, distance_m: 900.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0008
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 278.95, distance_m: 913.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0009
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 296.74, distance_m: 874.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0010
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 296.13, distance_m: 882.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0011
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 284.64, distance_m: 918.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0012
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 278.15, distance_m: 909.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0013
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 285.12, distance_m: 916.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0014
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 282.98, distance_m: 914.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0015
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 289.85, distance_m: 883.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0016
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 277.87, distance_m: 897.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0017
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 286.60, distance_m: 909.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0018
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 288.11, distance_m: 902.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0019
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 282.32, distance_m: 924.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0020
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 289.22, distance_m: 897.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0021
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 247.73, distance_m: 853.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0022
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 264.63, distance_m: 853.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0023
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 264.04, distance_m: 853.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0024
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 262.06, distance_m: 841.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0025
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 249.09, distance_m: 851.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0026
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 255.71, distance_m: 837.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0027
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 248.96, distance_m: 843.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0028
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 274.07, distance_m: 885.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0029
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 253.05, distance_m: 838.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0030
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 274.96, distance_m: 890.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0031
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 269.36, distance_m: 855.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0032
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 265.21, distance_m: 846.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0033
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 256.97, distance_m: 837.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0034
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 275.81, distance_m: 894.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0035
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 268.85, distance_m: 854.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0036
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 272.44, distance_m: 876.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0037
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 266.03, distance_m: 857.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0038
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 258.13, distance_m: 846.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0039
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 258.36, distance_m: 837.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0040
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 252.31, distance_m: 847.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0041
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 352.11, distance_m: 1036.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0042
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 342.87, distance_m: 961.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0043
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 353.33, distance_m: 1039.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0044
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 348.78, distance_m: 997.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0045
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 342.37, distance_m: 949.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0046
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 357.48, distance_m: 1090.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0047
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 352.01, distance_m: 1026.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0048
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 354.91, distance_m: 1064.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0049
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 351.55, distance_m: 1022.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0050
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 345.11, distance_m: 976.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0051
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 346.53, distance_m: 977.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0052
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 357.00, distance_m: 1074.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0053
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 353.89, distance_m: 1044.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0054
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 356.46, distance_m: 1079.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0055
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 354.11, distance_m: 1056.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0056
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 345.86, distance_m: 983.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0057
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 342.95, distance_m: 952.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0058
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 340.70, distance_m: 948.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0059
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 349.76, distance_m: 1015.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0060
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 352.89, distance_m: 1033.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0061
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 187.04, distance_m: 715.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0062
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 185.39, distance_m: 728.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0063
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 184.52, distance_m: 725.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0064
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 186.21, distance_m: 711.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0065
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 188.19, distance_m: 708.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0066
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 233.46, distance_m: 1290.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0067
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 228.28, distance_m: 1282.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0068
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 277.91, distance_m: 458.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0069
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 276.19, distance_m: 453.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0070
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 263.95, distance_m: 441.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0071
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 262.75, distance_m: 439.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0072
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 266.64, distance_m: 435.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0073
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 264.96, distance_m: 433.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0074
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 254.05, distance_m: 436.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0075
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 266.42, distance_m: 444.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0076
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 260.32, distance_m: 429.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0077
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 261.06, distance_m: 438.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0078
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 261.61, distance_m: 430.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0079
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 268.00, distance_m: 437.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0080
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 262.84, distance_m: 430.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0081
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 269.15, distance_m: 439.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0082
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 267.96, distance_m: 446.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0083
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 258.40, distance_m: 436.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0084
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 252.79, distance_m: 437.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0085
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 280.41, distance_m: 476.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0086
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 280.62, distance_m: 467.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0087
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 251.55, distance_m: 437.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0088
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 323.60, distance_m: 876.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0089
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 337.82, distance_m: 924.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0090
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 340.26, distance_m: 582.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0091
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 326.58, distance_m: 884.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0092
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 323.19, distance_m: 884.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0093
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 322.65, distance_m: 874.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0094
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 354.00, distance_m: 644.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0095
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 305.22, distance_m: 887.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0096
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 337.24, distance_m: 921.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0097
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 355.45, distance_m: 664.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0098
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 350.33, distance_m: 620.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0099
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 336.15, distance_m: 568.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0100
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 349.45, distance_m: 625.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0101
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 330.08, distance_m: 903.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0102
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 331.42, distance_m: 907.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0103
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 317.01, distance_m: 874.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0104
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 319.56, distance_m: 868.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0105
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 309.44, distance_m: 882.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0106
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 317.08, distance_m: 866.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0107
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 309.60, distance_m: 874.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0108
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 294.07, distance_m: 508.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0109
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 299.72, distance_m: 508.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0110
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 300.11, distance_m: 500.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0111
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 283.44, distance_m: 489.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0112
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 291.03, distance_m: 517.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0113
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 282.59, distance_m: 476.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0114
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 314.02, distance_m: 526.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0115
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 289.26, distance_m: 506.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0116
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 297.10, distance_m: 512.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0117
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 306.97, distance_m: 517.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0118
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 309.26, distance_m: 515.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0119
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 326.11, distance_m: 539.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0120
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 335.29, distance_m: 556.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0121
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 300.53, distance_m: 885.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0122
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 323.94, distance_m: 536.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0123
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 314.87, distance_m: 535.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0124
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 333.18, distance_m: 549.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0125
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 316.54, distance_m: 525.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0126
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 308.35, distance_m: 512.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0127
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 323.02, distance_m: 535.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0128
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 234.50, distance_m: 859.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0129
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 219.55, distance_m: 818.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0130
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 192.37, distance_m: 326.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0131
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 213.49, distance_m: 775.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0132
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 193.77, distance_m: 685.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0133
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 212.39, distance_m: 766.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0134
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 212.45, distance_m: 376.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0135
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 223.94, distance_m: 837.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0136
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 220.41, distance_m: 410.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0137
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 191.54, distance_m: 683.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0138
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 192.81, distance_m: 679.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0139
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 238.55, distance_m: 864.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0140
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 233.56, distance_m: 857.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0141
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 199.74, distance_m: 343.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0142
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 241.52, distance_m: 863.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0143
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 209.32, distance_m: 740.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0144
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 242.27, distance_m: 863.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0145
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 240.95, distance_m: 864.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0146
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 221.31, distance_m: 827.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0147
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 189.36, distance_m: 701.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0148
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 249.97, distance_m: 430.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0149
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 220.29, distance_m: 401.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0150
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 243.08, distance_m: 438.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0151
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 253.99, distance_m: 428.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0152
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 244.32, distance_m: 438.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0153
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 258.86, distance_m: 428.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0154
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 229.69, distance_m: 424.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0155
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 251.52, distance_m: 429.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0156
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 236.44, distance_m: 423.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0157
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 232.79, distance_m: 428.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0158
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 222.13, distance_m: 404.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0159
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 235.37, distance_m: 431.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0160
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 239.97, distance_m: 436.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0161
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 236.83, distance_m: 433.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0162
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 248.05, distance_m: 429.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0163
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 223.26, distance_m: 406.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0164
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 224.84, distance_m: 409.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0165
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 235.04, distance_m: 421.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0166
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 238.42, distance_m: 425.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0167
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 243.51, distance_m: 429.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0168
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 83.22, distance_m: 150.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0169
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 70.00, distance_m: 220.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0170
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 79.11, distance_m: 104.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0171
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 34.40, distance_m: 64.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0172
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 79.55, distance_m: 175.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0173
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 78.90, distance_m: 161.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0174
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 11.87, distance_m: 71.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0175
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 72.63, distance_m: 205.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0176
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 349.96, distance_m: 96.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0177
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 85.33, distance_m: 137.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0178
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 81.75, distance_m: 162.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0179
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 43.53, distance_m: 64.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0180
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 19.41, distance_m: 68.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0181
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 356.78, distance_m: 93.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0182
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 79.99, distance_m: 148.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0183
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 27.15, distance_m: 65.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0184
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 3.76, distance_m: 66.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0185
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 354.46, distance_m: 81.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0186
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 23.25, distance_m: 57.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0187
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 75.93, distance_m: 190.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0188
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 21.15, distance_m: 757.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0189
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 23.66, distance_m: 747.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0190
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 27.49, distance_m: 714.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0191
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 27.16, distance_m: 726.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0192
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 359.05, distance_m: 692.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0193
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 25.87, distance_m: 725.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0194
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 17.32, distance_m: 757.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0195
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 22.62, distance_m: 752.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0196
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 34.31, distance_m: 680.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0197
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 15.04, distance_m: 758.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0198
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 11.71, distance_m: 766.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0199
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 42.81, distance_m: 691.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0200
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 356.21, distance_m: 660.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0201
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 9.95, distance_m: 756.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0202
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 10.98, distance_m: 766.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0203
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 42.37, distance_m: 699.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0204
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 8.19, distance_m: 759.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0205
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 6.67, distance_m: 751.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0206
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 13.28, distance_m: 766.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0207
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 357.43, distance_m: 679.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0208
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 26.73, distance_m: 324.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0209
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 358.29, distance_m: 205.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0210
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 62.95, distance_m: 633.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0211
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 80.08, distance_m: 619.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0212
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 50.41, distance_m: 660.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0213
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 358.80, distance_m: 192.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0214
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 55.72, distance_m: 323.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0215
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 40.34, distance_m: 338.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0216
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 13.43, distance_m: 272.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0217
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 49.67, distance_m: 664.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0218
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 49.80, distance_m: 673.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0219
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 349.00, distance_m: 156.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0220
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 47.50, distance_m: 676.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0221
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 50.91, distance_m: 667.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0222
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 13.51, distance_m: 261.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0223
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 60.88, distance_m: 627.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0224
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 78.62, distance_m: 612.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0225
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 72.15, distance_m: 629.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0226
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 62.18, distance_m: 634.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0227
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 62.13, distance_m: 626.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0228
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 153.41, distance_m: 560.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0229
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 142.42, distance_m: 537.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0230
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 183.24, distance_m: 347.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0231
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 186.90, distance_m: 330.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0232
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 176.75, distance_m: 365.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0233
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 160.93, distance_m: 515.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0234
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 154.58, distance_m: 560.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0235
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 163.03, distance_m: 494.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0236
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 170.37, distance_m: 415.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0237
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 177.96, distance_m: 359.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0238
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 129.84, distance_m: 487.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0239
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 170.65, distance_m: 425.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0240
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 140.59, distance_m: 826.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0241
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 163.79, distance_m: 470.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0242
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 172.93, distance_m: 406.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0243
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 175.21, distance_m: 375.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0244
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 178.96, distance_m: 354.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0245
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 161.22, distance_m: 529.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0246
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 133.31, distance_m: 509.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0247
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 176.56, distance_m: 378.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0248
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 11.42, distance_m: 1149.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0249
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 359.70, distance_m: 1104.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0250
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 7.67, distance_m: 1144.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0251
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 28.72, distance_m: 1028.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0252
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 25.99, distance_m: 1058.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0253
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 20.09, distance_m: 1107.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0254
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 26.40, distance_m: 1043.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0255
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 23.03, distance_m: 1081.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0256
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 16.33, distance_m: 1137.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0257
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 1.97, distance_m: 1133.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0258
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 24.66, distance_m: 1064.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0259
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 13.53, distance_m: 1137.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0260
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 18.22, distance_m: 1119.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0261
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 17.06, distance_m: 1134.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0262
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 20.96, distance_m: 1100.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0263
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 15.33, distance_m: 1132.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0264
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 20.21, distance_m: 1115.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0265
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 14.78, distance_m: 1142.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0266
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 16.04, distance_m: 1129.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0267
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 26.89, distance_m: 1047.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0268
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 148.98, distance_m: 922.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0269
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 179.51, distance_m: 793.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0270
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 149.53, distance_m: 918.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0271
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 160.00, distance_m: 993.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0272
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 143.79, distance_m: 868.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0273
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 144.30, distance_m: 873.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0274
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 146.14, distance_m: 883.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0275
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 151.78, distance_m: 939.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0276
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 169.06, distance_m: 931.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0277
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 151.27, distance_m: 944.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0278
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 164.06, distance_m: 1007.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0279
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 156.88, distance_m: 986.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0280
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 161.18, distance_m: 997.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0281
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 167.82, distance_m: 975.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0282
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 171.64, distance_m: 876.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0283
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 150.20, distance_m: 934.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0284
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 183.04, distance_m: 752.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0285
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 168.47, distance_m: 949.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0286
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 182.03, distance_m: 764.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0287
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 163.37, distance_m: 1008.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0288
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 122.64, distance_m: 484.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0289
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 91.25, distance_m: 570.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0290
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 88.87, distance_m: 583.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0291
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 113.69, distance_m: 483.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0292
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 91.23, distance_m: 579.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0293
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 109.61, distance_m: 499.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0294
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 101.62, distance_m: 525.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0295
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 115.28, distance_m: 480.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0296
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 99.76, distance_m: 524.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0297
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 109.27, distance_m: 491.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0298
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 112.55, distance_m: 485.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0299
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 124.15, distance_m: 485.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0300
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 119.77, distance_m: 484.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0301
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 125.81, distance_m: 487.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0302
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 84.36, distance_m: 603.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0303
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 94.43, distance_m: 561.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0304
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 90.15, distance_m: 586.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0305
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 106.65, distance_m: 507.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0306
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 125.92, distance_m: 479.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0307
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 93.50, distance_m: 567.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0308
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 57.32, distance_m: 936.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0309
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 42.61, distance_m: 1010.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0310
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 69.78, distance_m: 921.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0311
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 58.74, distance_m: 931.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0312
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 52.31, distance_m: 955.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0313
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 54.64, distance_m: 950.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0314
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 77.99, distance_m: 914.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0315
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 44.45, distance_m: 1016.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0316
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 79.01, distance_m: 921.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0317
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 55.74, distance_m: 944.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0318
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 41.84, distance_m: 1017.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0319
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 61.84, distance_m: 915.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0320
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 46.42, distance_m: 1007.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0321
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 73.73, distance_m: 924.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0322
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 42.42, distance_m: 1018.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0323
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 70.93, distance_m: 922.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0324
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 59.02, distance_m: 922.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0325
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 43.44, distance_m: 1009.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0326
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 52.91, distance_m: 951.7, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0327
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 67.89, distance_m: 911.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0328
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 95.15, distance_m: 884.8, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0329
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 97.53, distance_m: 879.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0330
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 89.58, distance_m: 908.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0331
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 110.28, distance_m: 808.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0332
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 114.85, distance_m: 785.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0333
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 98.19, distance_m: 875.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0334
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 101.78, distance_m: 843.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0335
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 99.54, distance_m: 857.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0336
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 120.67, distance_m: 783.5, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0337
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 112.81, distance_m: 791.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0338
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 106.56, distance_m: 825.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0339
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 111.25, distance_m: 795.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0340
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 87.25, distance_m: 911.4, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0341
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 84.96, distance_m: 910.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0342
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 102.40, distance_m: 848.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0343
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 119.09, distance_m: 785.2, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0344
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 104.67, distance_m: 835.3, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0345
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 115.33, distance_m: 793.0, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0346
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 100.19, distance_m: 862.9, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_home_0347
+  kind: landmark
+  name_key: place.uruk_home
+  parent: uruk
+  radius_m: 3
+  locate: {from: uruk, bearing_deg: 116.92, distance_m: 789.1, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45

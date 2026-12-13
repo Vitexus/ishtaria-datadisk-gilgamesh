@@ -1212,6 +1212,7 @@ place.hunter_road: Cesta k Uruku
 place.uruk_fisher: Rybářský člun
 place.hunter_village_trader: "Obchodník ve vsi"
 place.hunter_village_well: "Studna ve vsi"
+place.hunter_village_gate: "Brána vsi"
 place.hunter_village_stall: "Obchodníkův stánek"
 npc.village_trader: "Vesnický obchodník"
 npc.village_trader.bio: "Obchodník, který vozí z Uruku, co vesnice potřebuje: měchy na vodu, nářadí, osivo a provazy. Obchoduje před svými dveřmi, na cestě k návsi."
@@ -1648,12 +1649,6 @@ elder_story.enuma_elish_woman.greet: "Pojď blíž k ohni, maličká. Nosím lam
 elder_story.etana_man.greet: "Posaď se, dítě. Království sestoupilo z nebe do Kiše a já vím, jak se našlo: stará povídka o Etanovi a orlu, tak jak mi ji vyprávěl otec. Ptej se, povím."
 elder_story.nergal_woman.greet: "Pojď blíž k ohni, maličká. Vím, proč spolu bydlí mor a mrtví: příběh o Nergalovi a Ereškigal. Ptej se, povím."
 # END elders
-
-# BEGIN roads (written by tools/build_roads.py; do not edit)
-place.uruk_gate_northwest: "Severozápadní brána Uruku"
-place.uruk_gate_river: "Říční brána Uruku"
-# END roads
-
 # Early answers of characters: what they say before the story has got to the thing they would otherwise speak of.
 uruk_temple_courtesan.b_early: "Šamḫat je naše sestra, kněžka, které chrám svěřuje nejtěžší úkoly. Moudrá žena ví, co hýbe mužským srdcem."
 uruk_alewife.b_early: "Kolem mých dveří chodí každý. Vojáci říkají, že jim král nedá oddech. Kupci říkají, že na cestách je klid. A písaři pijí nejvíc a říkají nejméně."
@@ -1666,3 +1661,17 @@ place.ishtar_ziggurat_top: "Vrchol Ištařina stupňovitého chrámu"
 quest.hunter.seek_king_palace: "Král sídlí ve svém paláci: najdi velký palác Uruku, severovýchodně od posvátného okrsku, a pověz Gilgamešovi o divokém muži."
 uruk_merchant.ask_king: "Kde najdu krále?"
 uruk_merchant.king: "Gilgameš? Soudí a vládne ve svém paláci, severovýchodně od posvátného okrsku. Nemůžeš ho minout: největší střecha v Uruku a stráže u každých dveří. Dávej tam pozor na jazyk."
+# BEGIN roads (written by tools/build_roads.py; do not edit)
+place.hunter_road_join: "Křižovatka s cestou od Uruku"
+place.uruk_gate_north: "Severní brána Uruku"
+place.uruk_gate_northwest: "Severozápadní brána Uruku"
+place.uruk_gate_river: "Říční brána Uruku"
+place.uruk_gate_southwest: "Jihozápadní brána Uruku"
+place.uruk_gate_west: "Západní brána Uruku"
+# END roads
+
+# BEGIN uruk life (written by tools/build_population.py; do not edit)
+place.uruk_carters_yard: "Povoznický dvůr"
+place.uruk_home: "Dům v Uruku"
+place.uruk_livestock_market: "Trh s dobytkem"
+# END uruk life

@@ -56,17 +56,18 @@ def put(name, x, z, footprint, height, jitter=8.0):
     rows.append((x, z, ZEROAD + name + ".glb", bearing, scale, (w, d)))
 
 
-# an inner ring of homes round the square, an outer ring of larger houses and the yards
-for k in range(9):
-    angle = math.radians(k * 40.0 + rng.uniform(-6, 6))
-    radius = 38.0 + rng.uniform(-3, 4)
-    name = rng.choice(["pers_house_c", "pers_house_d", "pers_house_d", "pers_house_c"])
-    put(name, radius * math.sin(angle), -radius * math.cos(angle), (rng.uniform(9.5, 12.0), rng.uniform(9.5, 12.0)), rng.uniform(6.5, 8.0))
-for k in range(8):
-    angle = math.radians(k * 45.0 + 20.0 + rng.uniform(-8, 8))
-    radius = 66.0 + rng.uniform(-4, 5)
+# an inner ring of households round the square (small courtyard houses, the common ED type),
+# an outer ring of larger compounds and the yards
+for k in range(10):
+    angle = math.radians(k * 36.0 + rng.uniform(-6, 6))
+    radius = 34.0 + rng.uniform(-3, 6)
+    name = rng.choice(["pers_house_c", "pers_house_d", "pers_house_d"])
+    put(name, radius * math.sin(angle), -radius * math.cos(angle), (rng.uniform(8.5, 11.0), rng.uniform(9.0, 11.5)), rng.uniform(6.0, 7.5))
+for k in range(7):
+    angle = math.radians(k * 51.0 + 18.0 + rng.uniform(-8, 8))
+    radius = 58.0 + rng.uniform(-4, 7)
     name = rng.choice(["pers_house_a", "pers_house_b", "pers_house_c"])
-    put(name, radius * math.sin(angle), -radius * math.cos(angle), (rng.uniform(12.0, 15.0), rng.uniform(12.5, 15.5)), rng.uniform(8.0, 10.0))
+    put(name, radius * math.sin(angle), -radius * math.cos(angle), (rng.uniform(11.0, 14.0), rng.uniform(11.5, 14.5)), rng.uniform(7.5, 9.5))
 # the smithy of the story, a storehouse, a farmstead and a corral at the edge, away from the square
 put("pers_workshop", -56.0, 42.0, (15.0, 12.0), 8.0, 3.0)
 put("pers_storehouse", 58.0, 40.0, (10.0, 12.0), 7.0, 3.0)
@@ -83,7 +84,8 @@ GATE_BEARING = 126.7                  # towards hunter_road_1, the way to Uruk
 PIECES = (("palisade_long", 15.57), ("palisade_long", 15.57), ("palisade_medium", 11.14), ("palisade_short", 6.22))
 GATE_MODEL, GATE_WIDTH = "palisade_gate_open", 16.93
 # Each piece is sunk by the clay skirt of the 0 A.D. model (tools/building_sink.py), at the size it is drawn in.
-reach = max(math.hypot(x, z) + max(fw, fd) / 2.0 for x, z, _, _, _, (fw, fd) in rows)
+# the palisade encloses the homes; the farmstead, the corral and the fields stand outside it
+reach = max(math.hypot(x, z) + max(fw, fd) / 2.0 for x, z, model, _, _, (fw, fd) in rows if model.startswith(ZEROAD + "pers_house_"))
 fence_radius = reach + 14.0
 fence = []                            # x, z, model, bearing, scale, footprint, passable
 gate_width = GATE_WIDTH * FENCE_SCALE
@@ -109,13 +111,32 @@ for name, length in lengths:
                   [FENCE_SCALE * stretch, FENCE_SCALE, FENCE_SCALE], (length * stretch, FENCE_THICKNESS_M), False))
     bearing += span
 
+# --- the working village beside the houses: the granary, the date orchards and the barley plots.
+# A southern Mesopotamian village lived from barley, dates, sheep and goats, fish and reeds (HR §3, §7):
+# grain in a storehouse, palms in a kiri orchard and small irrigated plots at the edge, not a park.
+decor = []   # model file, x, z, yaw, footprint, sink, passable
+
+
+def decorate(model, x, z, yaw, footprint, sink=0.0, passable=False):
+    decor.append((model, x, z, yaw, footprint, sink, passable))
+
+
+decorate("grain_storage.glb", 25.0, -10.0, 250.0, (6.67, 20.0), 0.05)
+for k, name in enumerate(("orchard_date_a", "orchard_date_b", "orchard_date_c")):
+    angle = math.radians(10.0 + k * 120.0)
+    decorate(name + ".glb", 115.0 * math.sin(angle), -115.0 * math.cos(angle), math.degrees(angle), (9.75, 10.05), 0.0, True)
+for row in range(2):
+    for column in range(4):
+        name = ("field_barley_green", "field_barley_ripe", "field_fallow", "field_barley_green")[column]
+        decorate(name + ".glb", 18.0 + column * 12.0, -135.0 - row * 12.0, 0.0, (10.0, 10.0), 0.05, True)
+
 # the trader stands in front of one of the inner-ring houses, between it and the square; the well is on the square
 trader_house = rows[2]
 tx, tz = trader_house[0], trader_house[1]
 length = math.hypot(tx, tz)
 step = trader_house[5][1] / 2.0 + 2.4
 trader = (tx - tx / length * step, tz - tz / length * step)
-well = (9.0, 6.0)
+well = (5.0, 3.0)
 # the trader's stall (tools/../models-src/architecture/village_stall.py) stands beside him, its front towards the square
 tangent = (-trader[1] / math.hypot(*trader), trader[0] / math.hypot(*trader))
 stall = (trader[0] + tangent[0] * 2.8, trader[1] + tangent[1] * 2.8)
@@ -128,7 +149,7 @@ def locate(x, z):
 
 
 with open(os.path.join(ROOT, "places", "hunter_village_extras.yaml"), "w") as extra:
-    extra.write("# The trader's spot and the well of the old father's village (written by tools/build_village.py; do not edit).\n\n")
+    extra.write("# The trader's spot, the stall, the well and the gate of the old father's village (written by tools/build_village.py; do not edit).\n\n")
     extra.write("- id: hunter_village_trader\n  kind: landmark\n  name_key: place.hunter_village_trader\n  radius_m: 4\n")
     extra.write("  locate: %s\n  requires:\n    max_slope_deg: 45\n\n" % locate(*trader))
     extra.write("- id: hunter_village_well\n  kind: landmark\n  name_key: place.hunter_village_well\n  radius_m: 4\n")
@@ -136,7 +157,10 @@ with open(os.path.join(ROOT, "places", "hunter_village_extras.yaml"), "w") as ex
     extra.write("  requires:\n    max_slope_deg: 45\n\n")
     extra.write("- id: hunter_village_stall\n  kind: landmark\n  name_key: place.hunter_village_stall\n  radius_m: 4\n")
     extra.write("  locate: %s\n  structure:\n    model: media/models/architecture/village_stall.glb\n    yaw_deg: %.1f\n    visible_m: 500\n" % (locate(*stall), stall_yaw))
-    extra.write("  requires:\n    max_slope_deg: 45\n")
+    extra.write("  requires:\n    max_slope_deg: 45\n\n")
+    gate = (fence_radius * math.sin(math.radians(GATE_BEARING)), -fence_radius * math.cos(math.radians(GATE_BEARING)))
+    extra.write("- id: hunter_village_gate\n  kind: landmark\n  name_key: place.hunter_village_gate\n  radius_m: 3\n")
+    extra.write("  locate: %s\n  requires:\n    max_slope_deg: 45\n" % locate(*gate))
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as out:
@@ -150,7 +174,11 @@ with open(OUT, "w") as out:
         out.write(f"  - {{model: {ZEROAD}{name}.glb, x: {x:.2f}, z: {z:.2f}, yaw_deg: {bearing:.1f}, "
                   f"scale: [{scale[0]:.3f}, {scale[1]:.3f}, {scale[2]:.3f}], footprint: [{w:.2f}, {d:.2f}]{sink_field(name, FENCE_SCALE)}"
                   f"{', passable: true' if passable else ''}}}\n")
-print(f"{OUT}: {len(rows)} buildings and {len(fence)} pieces of the palisade (radius {fence_radius:.0f} m)")
+    for model, x, z, yaw, (w, d), sink, passable in decor:
+        out.write(f"  - {{model: media/models/architecture/{model}, x: {x:.2f}, z: {z:.2f}, yaw_deg: {yaw:.1f}, "
+                  f"scale: [1.000, 1.000, 1.000], footprint: [{w:.2f}, {d:.2f}], sink_m: {sink:g}"
+                  f"{', passable: true' if passable else ''}}}\n")
+print(f"{OUT}: {len(rows)} buildings, {len(fence)} pieces of the palisade (radius {fence_radius:.0f} m) and {len(decor)} fields and orchards")
 
 # --- the families of the houses: a man, a woman, an old man, an old woman and two children at each of the homes
 # (the houses a-d; the smithy, storehouse, farmstead and corral are not homes). Each home is a landmark in front of the

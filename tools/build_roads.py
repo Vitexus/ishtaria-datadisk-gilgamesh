@@ -6,8 +6,8 @@
 A road leaves the wall by a gate, never by a field. The gates are those of the plan of the city (tools/data/uruk_city.json,
 the water gate, where a canal runs under the wall, has no road):
 
-  * the hunter's village: the road ends at the gate of the wall that lies nearest to it (the north-west gate), not at a landing
-    on the river far from the city;
+  * the hunter's village: the road leaves the village through the gate of its palisade and ends where it joins the road that
+    comes out of the nearest gate of Uruk (the north-west gate), not at a landing on the river far from the city;
   * the harbour: the quay stands where the Euphrates comes nearest to a gate (tools/build_river_life.py); a short road leads
     from that gate to the quay;
   * the other cities (`JOIN_CITIES`): a road leaves one of the other gates for each city within `NEAR_CITY_M`. Cities
@@ -71,6 +71,26 @@ def hunter_village():
     return (waterhole[0] + 3500.0 * math.sin(math.radians(130.0)), waterhole[1] - 3500.0 * math.cos(math.radians(130.0)))
 
 
+def village_gate(village):
+    """The gate of the village palisade (places/hunter_village_extras.yaml, written by tools/build_village.py)."""
+    extras = yaml.safe_load(open(os.path.join(ROOT, "places", "hunter_village_extras.yaml")))
+    entry = next(place for place in extras if place["id"] == "hunter_village_gate")
+    where = entry["locate"]
+    if isinstance(where, dict):
+        bearing, distance = float(where["bearing_deg"]), float(where["distance_m"])
+    else:
+        found = re.search(r"bearing_deg: ([\d.]+), distance_m: ([\d.]+)", where)
+        bearing, distance = float(found.group(1)), float(found.group(2))
+    return (village[0] + distance * math.sin(math.radians(bearing)),
+            village[1] - distance * math.cos(math.radians(bearing)))
+
+
+def gate_road_end(name):
+    """The outer end of the road that leaves a gate of Uruk (the streets `road_<gate>` of the plan), or None."""
+    street = next((street for street in plan["streets"] if street["name"] == "road_" + name), None)
+    return None if street is None else (street["pts"][-1][0], street["pts"][-1][1])
+
+
 def road_gates():
     return [name for name in GATES if name != "water"]
 
@@ -105,17 +125,20 @@ def main():
             used.append(name)
         return "uruk_gate_" + name
 
-    # 1. the hunter's village to the nearest gate
+    # 1. the hunter's village to the road from the nearest gate of Uruk: out of the village gate,
+    #    and to the outer end of the gate's road, where the two ways join
     village = hunter_village()
     gate = nearest_gate(village)
-    end = outside(gate)
-    length = math.hypot(end[0] - village[0], end[1] - village[1])
+    start = village_gate(village)
+    join = gate_road_end(gate)
+    end = join or outside(gate)
+    length = math.hypot(end[0] - start[0], end[1] - start[1])
     legs = math.ceil(length / LEG_M)
-    heading = math.degrees(math.atan2(end[0] - village[0], -(end[1] - village[1]))) % 360.0
-    hunter_points = [(village[0] + (end[0] - village[0]) * k / legs, village[1] + (end[1] - village[1]) * k / legs) for k in range(1, legs)]
-    hunter = {"gate": gate, "heading": heading, "length": length, "legs": legs,
+    heading = math.degrees(math.atan2(end[0] - start[0], -(end[1] - start[1]))) % 360.0
+    hunter_points = [(start[0] + (end[0] - start[0]) * k / legs, start[1] + (end[1] - start[1]) * k / legs) for k in range(1, legs)]
+    hunter = {"gate": gate, "heading": heading, "length": length, "legs": legs, "join": join,
               "distances": [length * k / legs for k in range(1, legs)]}
-    trails["hunter_road"] = (["hunter_village"] + ["hunter_road_%d" % (k + 1) for k in range(len(hunter_points))] + [gate_place(gate)], 45, 10)
+    trails["hunter_road"] = (["hunter_village_gate"] + ["hunter_road_%d" % (k + 1) for k in range(len(hunter_points))] + ["hunter_road_join"], 8, 5)
 
     # 2. the harbour, at the gate the river comes nearest to
     river = open(os.path.join(ROOT, "places", "uruk_river.yaml")).read()
@@ -149,10 +172,16 @@ def main():
         trails["%s_road" % city] = ([gate_place(origin)] + ids + [city], 10, 60)
         roads.append((city, origin, math.hypot(point[0] - start[0], point[1] - start[1])))
 
-    # the landmarks outside the gates the roads use
+    # the landmarks outside the gates the roads use; every other gate of the wall but Ishtar and the water gate is a
+    # landmark too, because the city's people stand at them even when no long road leaves by them
+    for name in GATES:
+        if name not in ("water", "ishtar"):
+            gate_place(name)
     gate_entries = []
     for name in used:
         gate_entries.append(("uruk_gate_" + name, "place.uruk_gate_" + name, locate(*outside(name)), "    max_slope_deg: 45"))
+    if hunter["join"]:
+        gate_entries.append(("hunter_road_join", "place.hunter_road_join", locate(*hunter["join"]), "    max_slope_deg: 45"))
     out = ["# The gates of Uruk that roads leave by, and the waypoints of the long roads (written by tools/build_roads.py; do not edit).", ""]
     for ident, name_key, where, requires in gate_entries + places:
         out += ["- id: %s" % ident, "  kind: landmark", "  name_key: %s" % name_key, "  radius_m: 6", "  locate: %s" % where,
@@ -160,7 +189,7 @@ def main():
     open(os.path.join(ROOT, "places", "uruk_roads.yaml"), "w").write("\n".join(out))
 
     for ident, (route, start_clear, end_clear) in trails.items():
-        what = {"hunter_road": "The road from the hunter's village to the nearest gate of Uruk",
+        what = {"hunter_road": "The road from the gate of the hunter's village to the road from the nearest gate of Uruk",
                 "uruk_harbour_road": "The road from the gate nearest to the river to the quay of Uruk"}.get(ident, "The road from a gate of Uruk to " + ident[:-5].title())
         with open(os.path.join(ROOT, "trails", ident + ".yaml"), "w") as handle:
             handle.write("# %s (written by tools/build_roads.py; do not edit), laid leg by leg by the server.\n" % what)
@@ -178,7 +207,7 @@ def main():
     text = open(path).read()
     for k, distance in enumerate(hunter["distances"], 1):
         pattern = r"(- id: hunter_road_%d\n(?:.*\n)*?  locate: )\{[^}]*\}" % k
-        text, count = re.subn(pattern, r"\g<1>{from: hunter_village, bearing_deg: %.1f, distance_m: %d, tolerance_m: 250}" % (heading, round(distance)), text, count=1)
+        text, count = re.subn(pattern, r"\g<1>{from: hunter_village_gate, bearing_deg: %.1f, distance_m: %d, tolerance_m: 250}" % (heading, round(distance)), text, count=1)
         assert count == 1, "hunter_road_%d is missing" % k
     open(path, "w").write(text)
 
@@ -188,8 +217,10 @@ def main():
         entries["place.uruk_gate_" + name] = NAMES[name]
     for city, _, _ in roads:
         entries["place.%s_road" % city] = ("Road to %s" % city.replace("_", " ").title(), "Cesta do města %s" % city.replace("_", " ").title())
+    if hunter["join"]:
+        entries["place.hunter_road_join"] = ("Junction with the road from Uruk", "Křižovatka s cestou od Uruku")
     write_names(entries)
-    print("hunter road: %s gate, %.0f m in %d legs (heading %.1f); harbour road from the %s gate; roads to cities: %s; gates used: %s" % (
+    print("hunter road: village gate to the join with the %s gate road, %.0f m in %d legs (heading %.1f); harbour road from the %s gate; roads to cities: %s; gates used: %s" % (
         hunter["gate"], hunter["length"], hunter["legs"], hunter["heading"], harbour_gate,
         ", ".join("%s by the %s gate (%.0f m)" % r for r in roads) or "none", ", ".join(used)))
 

@@ -1,10 +1,10 @@
-# The trader's spot and the well of the old father's village (written by tools/build_village.py; do not edit).
+# The trader's spot, the stall, the well and the gate of the old father's village (written by tools/build_village.py; do not edit).
 
 - id: hunter_village_trader
   kind: landmark
   name_key: place.hunter_village_trader
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 79.92, distance_m: 37.46, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 71.92, distance_m: 34.03, tolerance_m: 0}
   requires:
     max_slope_deg: 45
 
@@ -12,7 +12,7 @@
   kind: landmark
   name_key: place.hunter_village_well
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 123.69, distance_m: 10.82, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 120.96, distance_m: 5.83, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 500
@@ -23,10 +23,18 @@
   kind: landmark
   name_key: place.hunter_village_stall
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 84.20, distance_m: 37.57, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 76.63, distance_m: 34.14, tolerance_m: 0}
   structure:
     model: media/models/architecture/village_stall.glb
-    yaw_deg: 264.2
+    yaw_deg: 256.6
     visible_m: 500
+  requires:
+    max_slope_deg: 45
+
+- id: hunter_village_gate
+  kind: landmark
+  name_key: place.hunter_village_gate
+  radius_m: 3
+  locate: {from: hunter_village, bearing_deg: 126.70, distance_m: 97.53, tolerance_m: 0}
   requires:
     max_slope_deg: 45

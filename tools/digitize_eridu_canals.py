@@ -13,10 +13,10 @@ long and 1-2 m wide, around the edges of more than 700 farms of 500-20 000 squar
 
 Georeference: the tell of Eridu (619, 258 px) is the pin of the city (30.8261 N, 45.9947 E); 1 px = 16.67 m.
 
-What is written (rivers/eridu_canals.yaml): the **primary canals** only: red lines of 800 m and more (the lines are 2-5 m wide in fact; the
-disk's narrowest water is 10 m, so a primary canal is told 10 m wide, one of 3 km or more 14 m), and the centre line of the ancient
-Euphrates (120 m of water). The dense net of minor canals (thousands of lines of under 200 m, the farm edges) is not laid: at the narrowest
-water of the disk it would drown the farmland it irrigates.
+What is written (rivers/eridu_canals.yaml): the **primary canals** only: red lines of 800 m and more, at the width the paper gives
+them (2-5 m: a primary canal is told 3 m wide, one of 3 km or more 5 m), and the centre line of the ancient Euphrates (120 m of water).
+The dense net of minor canals (thousands of lines of under 200 m, the farm edges) is not laid: at 1 px = 16.67 m their 1-2 m width is
+under the resolution of the figure, so they cannot be traced from it honestly.
 
 Usage: tools/digitize_eridu_canals.py      (needs numpy, Pillow, scipy, scikit-image, opencv)
 """
@@ -244,7 +244,7 @@ def main():
     river = longest_path(skeletonize(labels == big), eps=6.0)
     rows = []
     for number, line in enumerate(sorted(primary, key=lambda l: -length_m(l)), 1):
-        width = 14 if length_m(line) >= LONG_M else 10
+        width = 5 if length_m(line) >= LONG_M else 3
         rows.append("- {id: eridu_canal_%03d, points: [%s]}\n" % (number, ", ".join("[%.5f, %.5f, %d]" % (*geo(p), width) for p in line)))
     header = ("# The primary irrigation canals of the Eridu region and the ancient Euphrates there (tools/digitize_eridu_canals.py): "
               "[latitude, longitude, width_m]. Jotheri et al. 2025, Antiquity, CC BY 4.0, see research/RIVER_NETWORK.md.\n")

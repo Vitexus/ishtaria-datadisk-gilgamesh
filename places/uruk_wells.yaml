@@ -15,7 +15,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 279.91, distance_m: 927.05, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 281.26, distance_m: 927.11, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -26,7 +26,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 279.87, distance_m: 516.57, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 208.45, distance_m: 699.88, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -37,7 +37,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 317.98, distance_m: 378.58, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 279.87, distance_m: 516.57, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -48,7 +48,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 243.80, distance_m: 371.27, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 252.09, distance_m: 477.77, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -59,7 +59,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 175.00, distance_m: 259.29, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 143.85, distance_m: 381.90, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -70,7 +70,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 248.83, distance_m: 377.82, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 285.58, distance_m: 535.01, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -81,7 +81,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 327.91, distance_m: 458.52, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 222.01, distance_m: 372.88, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -92,7 +92,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 286.80, distance_m: 887.66, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 287.59, distance_m: 911.96, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -103,7 +103,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 273.78, distance_m: 900.24, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 298.90, distance_m: 898.82, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -114,7 +114,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 277.10, distance_m: 518.80, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 275.20, distance_m: 555.04, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -125,7 +125,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 239.45, distance_m: 756.02, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 259.00, distance_m: 483.47, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -136,7 +136,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 241.40, distance_m: 561.51, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 87.22, distance_m: 252.32, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -147,7 +147,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 241.32, distance_m: 362.41, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 207.88, distance_m: 257.45, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -158,7 +158,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 201.30, distance_m: 309.52, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 274.31, distance_m: 256.28, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -169,7 +169,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 189.85, distance_m: 306.49, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 190.50, distance_m: 307.80, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -180,7 +180,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 267.41, distance_m: 391.15, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 318.27, distance_m: 347.93, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -191,7 +191,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 307.55, distance_m: 454.82, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 297.05, distance_m: 376.45, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -202,7 +202,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 253.82, distance_m: 490.79, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 234.55, distance_m: 353.99, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -213,7 +213,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 220.03, distance_m: 457.29, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 242.46, distance_m: 503.58, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -224,7 +224,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 169.74, distance_m: 703.92, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 177.00, distance_m: 680.67, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -235,7 +235,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 184.05, distance_m: 701.56, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 317.60, distance_m: 356.31, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -246,7 +246,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 343.59, distance_m: 932.93, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 204.68, distance_m: 175.50, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -257,7 +257,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 201.78, distance_m: 666.30, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 164.26, distance_m: 520.66, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -268,7 +268,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 142.53, distance_m: 486.12, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 169.02, distance_m: 345.57, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -279,7 +279,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 176.12, distance_m: 410.59, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 111.62, distance_m: 583.15, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -290,7 +290,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 215.05, distance_m: 742.62, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 218.93, distance_m: 478.43, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -301,7 +301,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 172.16, distance_m: 436.30, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 187.16, distance_m: 734.66, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400
@@ -312,18 +312,7 @@
   kind: landmark
   name_key: place.uruk_well
   radius_m: 4
-  locate: {from: uruk, bearing_deg: 185.11, distance_m: 767.52, tolerance_m: 0}
-  structure:
-    model: media/models/architecture/uruk_well.glb
-    visible_m: 400
-  requires:
-    max_slope_deg: 45
-
-- id: uruk_well_29
-  kind: landmark
-  name_key: place.uruk_well
-  radius_m: 4
-  locate: {from: uruk, bearing_deg: 148.40, distance_m: 886.47, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 176.22, distance_m: 713.09, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 400

@@ -1,0 +1,5 @@
+# The ox carts at the carters' yard of Uruk (written by tools/build_population.py; do not edit).
+place: uruk_carters_yard
+items:
+  - {model: media/models/wagon.glb, x: 0.00, z: 0.00, yaw_deg: 90.0, scale: [1.0, 1.0, 1.0], footprint: [3.39, 1.74], sink_m: 0}
+  - {model: media/models/wagon.glb, x: 9.00, z: 5.00, yaw_deg: 210.0, scale: [1.0, 1.0, 1.0], footprint: [3.39, 1.74], sink_m: 0}
