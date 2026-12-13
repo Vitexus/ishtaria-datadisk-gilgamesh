@@ -1,3 +1,12 @@
+ishtaria-datadisk-gilgamesh (0.5.2-1) unstable; urgency=medium
+
+  * Move tablet clues along the Gilgamesh route and reveal the next site
+    only through its elder
+  * Add quest journal progress for the twelve legend tablets
+  * Rework Uruk irrigation and water channels
+
+ -- Vítězslav Dvořák <cybervitexus@gmail.com>  Sun, 13 Dec 2026 15:26:05 +0100
+
 ishtaria-datadisk-gilgamesh (0.5.1-1) unstable; urgency=medium
 
   * The hunter's village as an Early Dynastic household: a granary,

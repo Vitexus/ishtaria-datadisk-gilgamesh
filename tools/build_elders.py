@@ -11,9 +11,8 @@ other elders. A tablet is known to the elders assigned to it; with more elders t
 are told by two.
 
 Writes dialogues/elder_<story>_<number>_<m|w>.yaml (one per tablet and sex that an elder is assigned), the text block
-between `# BEGIN elders` and `# END elders` of i18n/en.yaml and i18n/cs.yaml, and points the elders of npcs/crowd.yaml and
-npcs/hunter_village_folk.yaml at their dialogue. `dialogue_id(sex, index)` is the assignment (index 0 is the elder of the
-market of Uruk, 1.. the elders of the homes of the hunter's village), which tools/build_village.py imports.
+between `# BEGIN elders` and `# END elders` of i18n/en.yaml and i18n/cs.yaml, and points the elders of npcs/crowd.yaml
+at their dialogue. The old father's village uses the separate Gilgamesh-tablet trail dialogues.
 
 Pure Python; deterministic.
 """
@@ -247,8 +246,8 @@ def main():
     if missing:
         sys.exit("tablets without a place or a way to say where they lie: %s" % missing)
     counters = {MAN: 0, WOMAN: 0}
-    # the elders in the order of the files: the market of Uruk, then the homes of the hunter's village
-    for name in ("crowd.yaml", "hunter_village_folk.yaml"):
+    # Uruk's elders tell the other legends. The old father's village has one guide for the Gilgamesh tablets.
+    for name in ("crowd.yaml",):
         assign(os.path.join(ROOT, "npcs", name), counters)
     used = []
     for sex in (MAN, WOMAN):

@@ -18,7 +18,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from building_sink import sink_field  # noqa: E402
-from build_elders import MAN as ELDER_MAN, WOMAN as ELDER_WOMAN, dialogue_id  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -209,10 +208,11 @@ with open(os.path.join(ROOT, "places", "hunter_village_homes.yaml"), "w") as pla
             bio = "village_" + role
             if role == "woman" and expecting:
                 glb, bio = "crowd_pregnant_woman", "village_pregnant_woman"
-            # The old ones are the elders of the world: each tells one tale and says where one tablet lies (tools/build_elders.py).
-            dialogue = {"old_man": dialogue_id(ELDER_MAN, number), "old_woman": dialogue_id(ELDER_WOMAN, number),
+            # One elder knows where the first Gilgamesh tablet lies; all other village elders direct the player to him.
+            dialogue = {"old_man": "gilgamesh_tablet_guide" if number == 1 else "gilgamesh_elder_referral",
+                        "old_woman": "gilgamesh_elder_referral",
                         "boy": "crowd_child", "girl": "crowd_child"}.get(role, "crowd_passersby")
-            # The families sleep at their doorstep at night; the elders (who tell where a tablet lies) stay up until they can be knocked up.
+            # The families sleep at their doorstep at night; elders stay up until they can be knocked up.
             sleeps = dialogue in ("crowd_passersby", "crowd_child")
             folk.write(
                 "- id: hv_h%02d_%s\n  name_key: npc.village_%s\n  place: %s\n"

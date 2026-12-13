@@ -1,0 +1,23 @@
+id: gilgamesh_tablet_elder_11
+status: reviewed
+start: greet
+nodes:
+  greet:
+    branch:
+      - {if: {read_place: gilgamesh_epic_tablet_11}, goto: found}
+      - {goto: waiting}
+  found:
+    text_key: gilgamesh_tablet.elder_11
+    choices:
+      - {text_key: gilgamesh_tablet.ask_next, goto: next, if: {read_place: gilgamesh_epic_tablet_11}}
+      - {text_key: gilgamesh_tablet.leave}
+  waiting:
+    text_key: gilgamesh_tablet.waiting_11
+    choices:
+      - {text_key: gilgamesh_tablet.leave}
+  next:
+    text_key: gilgamesh_tablet.hint_12
+    effects:
+      - {reveal_places: [gilgamesh_epic_tablet_12]}
+    choices:
+      - {text_key: gilgamesh_tablet.leave}

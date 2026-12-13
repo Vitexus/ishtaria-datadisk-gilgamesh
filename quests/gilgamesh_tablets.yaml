@@ -1,0 +1,20 @@
+# The old village's guide starts this collection after showing the player the first tablet.
+id: gilgamesh_tablets
+title_key: quest.tablets.title
+start_stage: collecting
+read_all:
+  - gilgamesh_epic_tablet_1
+  - gilgamesh_epic_tablet_2
+  - gilgamesh_epic_tablet_3
+  - gilgamesh_epic_tablet_4
+  - gilgamesh_epic_tablet_5
+  - gilgamesh_epic_tablet_6
+  - gilgamesh_epic_tablet_7
+  - gilgamesh_epic_tablet_8
+  - gilgamesh_epic_tablet_9
+  - gilgamesh_epic_tablet_10
+  - gilgamesh_epic_tablet_11
+  - gilgamesh_epic_tablet_12
+stages:
+  collecting:
+    text_key: quest.tablets.search

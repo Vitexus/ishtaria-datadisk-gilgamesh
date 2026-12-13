@@ -1,0 +1,15 @@
+id: gilgamesh_elder_referral
+status: reviewed
+start: greet
+nodes:
+  greet:
+    text_key: gilgamesh_tablet.referral_greet
+    choices:
+      - {text_key: gilgamesh_tablet.visit_keeper, goto: keeper}
+      - {text_key: gilgamesh_tablet.leave}
+  keeper:
+    text_key: gilgamesh_tablet.referral
+    effects:
+      - {reveal_places: [hunter_home_01]}
+    choices:
+      - {text_key: gilgamesh_tablet.leave}

@@ -65,11 +65,11 @@ In `ishtaria-admin`, *World maps → Generate map* then shows a checkbox for thi
 
 ### At a glance
 
-- **1,362 houses**, modelled one by one: 1,278 in Uruk, 21 in the hunter's village and 63 in the villages of nine ancient cities
-- **11 quests** following the Epic, from the hunter's snares to the search for immortality
-- **189 NPCs**: **56 named characters** (heroes of the Epic, rulers, historical figures, craftsmen, village mayors) and the townspeople and villagers of the crowd
+- **1,462 houses**, modelled one by one: 1,260 in Uruk, 139 in the hunter's village and 63 in the villages of nine ancient cities
+- **12 quests** following the Epic and its twelve-tablet collection, from the hunter's snares to the search for immortality
+- **1,551 NPCs**: **76 named characters** (heroes of the Epic, rulers, historical figures, craftsmen, village mayors) and the townspeople and villagers of the crowd
 - **12 achievements**
-- 71 dialogues, in English and Czech, with spoken lines
+- 86 dialogues, in English and Czech, with spoken lines
 
 The numbers are counted from the data of the disk: run `make stats` to refresh them after the game has grown.
 

@@ -1,0 +1,16 @@
+id: gilgamesh_tablet_elder_12
+status: reviewed
+start: greet
+nodes:
+  greet:
+    branch:
+      - {if: {read_place: gilgamesh_epic_tablet_12}, goto: found}
+      - {goto: waiting}
+  found:
+    text_key: gilgamesh_tablet.elder_12
+    choices:
+      - {text_key: gilgamesh_tablet.leave}
+  waiting:
+    text_key: gilgamesh_tablet.waiting_12
+    choices:
+      - {text_key: gilgamesh_tablet.leave}

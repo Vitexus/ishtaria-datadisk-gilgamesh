@@ -1,0 +1,16 @@
+id: gilgamesh_tablet_guide
+status: reviewed
+start: greet
+nodes:
+  greet:
+    text_key: gilgamesh_tablet.guide_greet
+    choices:
+      - {text_key: gilgamesh_tablet.ask_first, goto: first}
+      - {text_key: gilgamesh_tablet.leave}
+  first:
+    text_key: gilgamesh_tablet.first_hint
+    effects:
+      - {reveal_places: [gilgamesh_epic_tablet_1]}
+      - {set_stage: {quest: gilgamesh_tablets, stage: collecting}}
+    choices:
+      - {text_key: gilgamesh_tablet.leave}
