@@ -256,3 +256,8 @@ Susa, Indus, Mashu, Waters of Death, Dilmun) comes from 0 A.D. (Wildfire Games, 
 see `media/music/License-zeroad.txt`) and is selected on each place via `music` /
 `music_radius_m`. A cover image should be added to `media/cover/cover.jpg`
 (1024x768 recommended).
+
+Uruk's stone bridges and any wooden country-trail bridges at canal crossings use adapted
+0 A.D. models by Wildfire Games (CC BY-SA 3.0; see
+`media/models/architecture/zeroad/Bridge-LICENSE.txt`). `tools/build_bridges.py` places
+them where the city streets or country trails intersect mapped canals.

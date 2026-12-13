@@ -39,6 +39,7 @@ import pathlib
 
 import cv2
 import numpy as np
+import yaml
 from PIL import Image
 from scipy import ndimage as ndi
 from skimage.morphology import skeletonize
@@ -53,6 +54,18 @@ B = {"box": (4, 296, 421, 576), "origin": (219.0, 407.0), "m_per_px": 145.0,
      "texts": [(28, 295, 52, 350), (385, 292, 425, 330), (25, 526, 76, 568), (225, 400, 264, 421)],
      "tells": [(219, 407, 10)]}
 DEDUP_M = 700.0
+
+# The overview screenshot at 31.32110 N, 45.75065 E marks these three gaps
+# in the east Uruk network. Coordinates use the same local east/south metre
+# frame as ``tools/data/uruk_region_network.json``.
+MANUAL_CONNECTORS = [
+    # region_078 east end to region_252 west end
+    [[13929.0, -240.0], [12969.0, -1050.0]],
+    # region_252 south end to region_254 south end
+    [[10868.0, -2196.0], [10677.0, -2388.0]],
+    # region_078 north end to region_215 north end
+    [[14806.0, 1026.0], [15834.0, 1432.0]],
+]
 
 
 def extract(image, panel):
@@ -149,6 +162,100 @@ def densify(points, step=200.0):
         out.extend((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n))
     out.append(points[-1])
     return out
+
+
+def meander(points, seed, step=65.0):
+    """Interpolate a gently wandering channel while keeping digitized joins fixed."""
+    out = []
+    phase = (seed * 2.399963229728653) % (2.0 * math.pi)
+    for a, b in zip(points, points[1:]):
+        length = math.dist(a, b)
+        if length == 0:
+            continue
+        count = max(1, math.ceil(length / step))
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        nx, nz = -dz / length, dx / length
+        amplitude = min(24.0, max(5.0, length * 0.035))
+        wavelength = max(180.0, min(520.0, length * 0.62))
+        for i in range(count):
+            t = i / count
+            offset = amplitude * math.sin(math.pi * t) * math.sin(2.0 * math.pi * length * t / wavelength + phase)
+            out.append([round(a[0] + dx * t + nx * offset, 1), round(a[1] + dz * t + nz * offset, 1)])
+    out.append([round(points[-1][0], 1), round(points[-1][1], 1)])
+    return out
+
+
+def connect_near_endpoints(lines, limit=160.0):
+    """Heal mutually nearest digitizing gaps; longer joins are explicit map reconstructions."""
+    ends = []
+    for index, line in enumerate(lines):
+        ends.extend(((index, 0, line["points"][0]), (index, -1, line["points"][-1])))
+    nearest = []
+    for index, end, point in ends:
+        options = [(math.dist(point, other), n) for n, (j, e, other) in enumerate(ends)
+                   if j != index]
+        nearest.append(min(options) if options else (math.inf, -1))
+    additions = []
+    for n, (distance, other_n) in enumerate(nearest):
+        if distance < 45.0 or distance > limit:
+            continue
+        if nearest[other_n][1] != n:
+            continue
+        i, ei, a = ends[n]
+        j, ej, b = ends[other_n]
+        if (i, ei) >= (j, ej):
+            continue
+        # A shallow arc takes the sharp corner off a hand-dug cut without moving its mouth.
+        dx, dz = b[0] - a[0], b[1] - a[1]
+        length = math.hypot(dx, dz)
+        bend = min(14.0, length * 0.06) * (1 if (i + j) % 2 else -1)
+        mid = [(a[0] + b[0]) / 2 - dz / length * bend,
+               (a[1] + b[1]) / 2 + dx / length * bend]
+        additions.append({"class_width_m": min(lines[i]["class_width_m"], lines[j]["class_width_m"]),
+                          "points": [[round(a[0], 1), round(a[1], 1)],
+                                     [round(mid[0], 1), round(mid[1], 1)],
+                                     [round(b[0], 1), round(b[1], 1)]],
+                          "inferred_connector": True})
+    return additions
+
+
+def connect_ends_to_network(lines, core_radius=8000.0, limit=1800.0):
+    """Rejoin traced channel mouths to the nearest mapped channel in Uruk's local basin."""
+    additions = []
+    sources = [line for line in lines if not line.get("inferred_connector")]
+    network = list(lines)
+    for index, line in enumerate(sources):
+        for endpoint in (line["points"][0], line["points"][-1]):
+            if max(abs(endpoint[0]), abs(endpoint[1])) > core_radius:
+                continue
+            nearest = (math.inf, None, None)
+            for candidate in network:
+                if candidate is line:
+                    continue
+                for a, b in zip(candidate["points"], candidate["points"][1:]):
+                    dx, dz = b[0] - a[0], b[1] - a[1]
+                    t = max(0.0, min(1.0, ((endpoint[0] - a[0]) * dx + (endpoint[1] - a[1]) * dz) /
+                                           (dx * dx + dz * dz or 1.0)))
+                    target = [a[0] + t * dx, a[1] + t * dz]
+                    distance = math.dist(endpoint, target)
+                    if distance < nearest[0]:
+                        nearest = (distance, target, candidate)
+            distance, target, candidate = nearest
+            if candidate is None or distance < 180.0 or distance > limit:
+                continue
+            dx, dz = target[0] - endpoint[0], target[1] - endpoint[1]
+            length = max(math.hypot(dx, dz), 1.0)
+            bend = min(18.0, length * 0.06) * (1 if index % 2 else -1)
+            middle = [endpoint[0] + dx * 0.5 - dz / length * bend,
+                      endpoint[1] + dz * 0.5 + dx / length * bend]
+            addition = {"class_width_m": min(line["class_width_m"], candidate["class_width_m"]),
+                        "points": [[round(endpoint[0], 1), round(endpoint[1], 1)],
+                                   [round(middle[0], 1), round(middle[1], 1)],
+                                   [round(target[0], 1), round(target[1], 1)]],
+                        "inferred_connector": True}
+            additions.append(addition)
+            network.append(addition)
+    return additions
 
 
 FIGURE_IDENTIFIED = ROOT / "research" / "The-identified-channels-and-archaeological-sites-in-the-present-study-see-also-Fig-1.jpeg"
@@ -264,6 +371,37 @@ def main():
     for line in trace(skeleton, thickness):
         result["earlier"].append({"class_width_m": width_class(line["thickness_px"]),
                                   "points": [[round(x, 1), round(z, 1)] for x, z in (local(B, p) for p in line["px"])]})
+    # The paper figures were digitised as separate short strokes. Rejoin neighbouring
+    # endpoints before publishing both the overview vectors and local terrain raster.
+    lacking = [{**line, "points": meander(line["points"], number)} for number, line in enumerate(lacking)]
+    connectors = connect_near_endpoints(lacking)
+    connectors.extend(connect_ends_to_network(lacking + connectors))
+    for points in MANUAL_CONNECTORS:
+        connectors.append({"class_width_m": 10.0, "points": points,
+                           "inferred_connector": True})
+
+    # Tie the few channel mouths that the source map places on the Euphrates itself.
+    # Work in the same east/south metre frame used by the local map.
+    euphrates = yaml.safe_load((ROOT / "rivers" / "euphrates.yaml").read_text(encoding="utf-8"))["points"]
+    river = [((lon - ANCHOR[1]) * 111320.0 * math.cos(math.radians(ANCHOR[0])),
+              (ANCHOR[0] - lat) * 110574.0) for lat, lon, _width in euphrates]
+    for index, line in enumerate(lacking):
+        for endpoint in (line["points"][0], line["points"][-1]):
+            candidates = []
+            for a, b in zip(river, river[1:]):
+                dx, dz = b[0] - a[0], b[1] - a[1]
+                t = max(0.0, min(1.0, ((endpoint[0] - a[0]) * dx + (endpoint[1] - a[1]) * dz) /
+                                       (dx * dx + dz * dz or 1.0)))
+                target = [a[0] + t * dx, a[1] + t * dz]
+                candidates.append((math.dist(endpoint, target), target))
+            distance, target = min(candidates, key=lambda item: item[0])
+            if 1.0 < distance <= 180.0:
+                connectors.append({"class_width_m": min(line["class_width_m"], 20.0),
+                                   "points": [endpoint, [round(target[0], 1), round(target[1], 1)]],
+                                   "inferred_connector": True})
+    for line in connectors:
+        line["points"] = meander(line["points"], len(lacking) + len(connectors), step=25.0)
+    lacking.extend(connectors)
     result["polylines"] = lacking
     result["description"] = ("The channels of the network of the time of Gilgamesh (Fig. 6 A of Jotheri et al. 2018, in the finer drawing of "
                              "its Fig. 4) not yet told by the survey canals (tools/digitize_channel_network.py): metres east (x) and south "
@@ -273,7 +411,8 @@ def main():
     rows = []
     for number, line in enumerate(lacking, 1):
         pts = ", ".join("[%.5f, %.5f, %.0f]" % (*geo(x, z), line["class_width_m"]) for x, z in line["points"])
-        rows.append("- {id: region_%03d, points: [%s]}\n" % (number, pts))
+        prefix = "join" if line.get("inferred_connector") else "region"
+        rows.append("- {id: %s_%03d, points: [%s]}\n" % (prefix, number, pts))
     header = ("# The channel network of the time of Gilgamesh round Uruk and Larsa (tools/digitize_channel_network.py): "
               "[latitude, longitude, width_m]. Jotheri et al. 2018, see research/RIVER_NETWORK.md.\n")
     out = ROOT / "rivers"
@@ -290,8 +429,8 @@ def main():
     for number, chunk in enumerate(chunks, 1):
         (out / ("uruk_region_network_%02d.yaml" % number)).write_text(header + "".join(chunk), encoding="utf-8")
     total = sum(length_m([tuple(p) for p in l["points"]]) for l in lacking) / 1000.0
-    print("%d lines laid (%.0f km, %d points); %s; later-interval channels kept aside: %d; panel B: %d lines"
-          % (len(lacking), total, sum(len(l["points"]) for l in lacking), dropped, len(later), len(result["earlier"])))
+    print("%d lines laid (%.0f km, %d points; %d joins); %s; later-interval channels kept aside: %d; panel B: %d lines"
+          % (len(lacking), total, sum(len(l["points"]) for l in lacking), len(connectors), dropped, len(later), len(result["earlier"])))
 
 
 if __name__ == "__main__":

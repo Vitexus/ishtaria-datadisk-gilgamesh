@@ -121,12 +121,50 @@ The four water gates are marked by the generator in the plan (`water: in/out/har
 them a water passage of that width instead of a street gate. The plan and the quarter GLBs
 were rebuilt on 13 Dec 2026 (18 quarters).
 
-### 2.3 The river in `rivers/euphrates.yaml` (`tools/build_rivers.py`)
+### 2.3 The hunter's waterhole and regional feeder
+
+The epic's waterhole and the Village of the Old Father are game locations rather than
+features identified by the Uruk magnetogram. Their link to Uruk is therefore marked [G]
+and is not presented as an excavated canal. `tools/build_waterhole.py` gives the
+waterhole a small higher spring pool, an irregular inlet, and a shallow outlet. The
+outlet continues through `tools/build_hunter_canals.py` in a 10 km patch centred just
+southeast of the village. It passes north of the houses, serves two field branches, and
+continues into the NW edge of Uruk's patch, where `tools/build_landscape.py` joins it to
+the outer ring canal. The village patch overlaps both neighbouring patches so the visible
+water and the server terrain mask share the same route.
+
+At the waterhole, a higher northwest feeder now meets the trunk head, and a curved
+distributary leaves the outlet and rejoins the trunk farther downstream. Their endpoints
+are snapped to the same channel centreline before rasterisation so the preview has one
+continuous water component.
+
+The trunk water surface falls from about 7.8 m at the waterhole to about 0.2 m at Uruk
+over roughly 12 km, including the feeder inside Uruk's patch. Side ditches start below
+the trunk and rejoin it at a lower stage.
+Widths follow a hierarchy (about 11 m trunk, 5 m village feeder, 2.4 m field ditches);
+the banks ease into the plain and the centre lines are corner-cut into meanders. These
+are a visual and navigational reconstruction, not a claim that the epic locations or the
+individual branch alignments were surveyed archaeologically. The gravity-fed, branching
+layout follows the documented use of levees and crevasse splays for irrigation and the
+region's anastomosing, repeatedly avulsing channels (Jotheri et al. 2017, 2018; see
+`URUK_CANALS.md` and `HISTORICAL_BASIS.md`).
+
+### 2.4 The river in `rivers/euphrates.yaml` (`tools/build_rivers.py`)
 
 The Euphrates through the patch is read from the **widest water run of every row** of
 `media/terrain/uruk_water.png`, not from the mean of all wet pixels: the patch also holds
 the ring canal and the field canals, which are narrower. The rest of the course is the
 Early Dynastic course of `build_world_map.py` (Adams 1981, Steinkeller 2001, Hritz 2021).
+
+### 2.5 Regional overview channels (`tools/digitize_channel_network.py`)
+
+The overview vectors and local terrain raster use the same traced channels. Their source
+figures contain strokes whose ends were separated by digitisation, so the generator joins
+mutually nearest ends within 160 m, reconnects nearby mapped channel ends within 1.8 km
+of Uruk, and joins source-map mouths within 180 m of the Euphrates line. These reconstructed
+links are emitted as `join_*` vectors. Channel traces are sampled into short, softly
+meandering segments while preserving every join point. They are visual reconstructions
+from the mapped network, not individually surveyed channel alignments.
 
 ## 3. What is not claimed
 
@@ -144,6 +182,9 @@ Early Dynastic course of `build_world_map.py` (Adams 1981, Steinkeller 2001, Hri
 
 ```sh
 python3 tools/build_landscape.py uruk          # media/terrain/uruk_{height,water}.png, tools/data/uruk_outlines.json
+python3 tools/build_waterhole.py              # spring, pond and outlet patch
+python3 tools/build_hunter_canals.py          # connected waterhole–village–Uruk patch
+python3 tools/digitize_channel_network.py     # rivers/uruk_region_network_*.yaml and tools/data/uruk_region_network.json
 python3 tools/build_city.py                    # tools/data/uruk_city.json (+ places, clear mask)
 blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls media/models/architecture/uruk_walls.glb
 blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls_collision media/models/architecture/uruk_walls_collision.glb

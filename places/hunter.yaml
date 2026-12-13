@@ -104,6 +104,15 @@
   # orchards and barley plots), built of old-Persian 0 A.D. houses (buildings/hunter_village.yaml,
   # tools/build_village.py) and not a generated medieval town.
   locate: {from: hunter_waterhole, bearing_deg: 130, distance_m: 3500, tolerance_m: 0}
+  # A regional terrain patch carries the gravity-fed canal from the waterhole,
+  # past the village fields, to the Uruk ring canal (tools/build_hunter_canals.py).
+  terrain:
+    heightmap: media/terrain/hunter_region_height.png
+    water: media/terrain/hunter_region_water.png
+    extent_m: [10000, 10000]
+    offset_m: [1149, 964]
+    feather_m: 100
+    visible_m: 5000
   scenery: {preset: pasture}
   requires:
     biome: [grassland, lowland]

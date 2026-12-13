@@ -360,8 +360,9 @@ def canal_polylines(site_name, river, ground_shape):
         # The channel network of the two published figures (tools/digitize_channel_network.py), in metres from the tell.
         region = json.loads((ROOT / "tools" / "data" / "uruk_region_network.json").read_text(encoding="utf-8"))
         for line in region["polylines"]:
-            out.append((min(float(line["class_width_m"]), 20.0), [tuple(p) for p in line["points"]]))
-    return out
+            points = [tuple(p) for p in line["points"]]
+            out.append((min(float(line["class_width_m"]), 20.0), points))
+    return [(width, chaikin(points, 2)) for width, points in out]
 
 
 def add_canals(polylines, x, z, ground, plain, water, anchor_height, size, step, blocked=None):
@@ -503,6 +504,12 @@ def build(site_name):
     works += [(20.0, line, 2.1, CANAL_WATER_BELOW_PLAIN_M) for line in connectors]
     works += [((40.0 if name == "southwest" else 15.0 if name == "water" else 12.0), line, 1.6, CANAL_WATER_BELOW_PLAIN_M)
               for name, line in stubs]
+    # A regional feeder joins the NW ring canal at the edge of Uruk's patch. The
+    # overlapping hunter-village patch continues it back to the waterhole.
+    village_end = (-2700.0, -2250.0)
+    ring_join = min(ring, key=lambda p: (p[0] - -624.0) ** 2 + (p[1] - -1225.0) ** 2)
+    works.append((14.0, chaikin([village_end, (-2110.0, -1910.0), (-1530.0, -1550.0), ring_join], 2),
+                  1.8, CANAL_WATER_BELOW_PLAIN_M))
     carved_works = add_canals(works, x, z, ground, plain, water, anchor_height, size, step)
 
     # Irrigation canals leave the river by barrages, on both banks, away from the city's walls.
