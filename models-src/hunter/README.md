@@ -20,11 +20,15 @@ The joint positions in `models-src/rodin/hunter.json` were read from the (Mixamo
     blender -b --python models-src/rodin_rig.py -- models-src/hunter/hunter_rodin_source.glb media/models/hunter.glb models-src/rodin/hunter.json
     blender -b --python models-src/hunter/retarget_clips.py -- models-src/hunter/hunter_rodin_raw.glb media/models/hunter.glb media/models/hunter.glb
 
-`Idle` and `Walk` stay from `rodin_rig` (same procedural gait as Enkidu). Hyper3D HumanWalking /
-HumanInjuredRun were tried and looked like jerks and hops when paced to the server's walk speed, so
-they are not baked. Boxing and Kicking become `Box` / `Kick` for predator combat at the water-hole;
-Jump, Die and Swim are retargeted from the Hyper3D clips. The shipped model has `Idle`, `Walk`, `Jump`, `Die`, `Swim`,
-`Box` and `Kick`. Sprint reuses Walk at a higher speed (no Run clip).
+`Idle` stays from `rodin_rig`. `Walk` (a true walk, about 1.1 m/s) and `Jog` (4 m/s, the server's walking speed, which the
+client plays for the player's normal movement) are baked by `gait.py`: feet on the ground go back at the clip's speed
+(no sliding) and the knees follow by inverse kinematics. Hyper3D HumanWalking / HumanInjuredRun were tried and looked like
+jerks and hops when paced to the server's walk speed, so they are not baked. Boxing and Kicking become `Box` / `Kick` for
+predator combat at the water-hole; Jump, Die and Swim are retargeted from the Hyper3D clips. The sprint plays `Jog` faster.
+
+`gait.py` runs last (after `retarget_clips.py`, which keeps the rig's `Walk`):
+
+    blender -b --python models-src/hunter/gait.py -- media/models/hunter.glb media/models/hunter.glb
 
 ## Leg weights
 
@@ -48,6 +52,7 @@ Full rebuild (skinning must put A-pose hands on the arms, not the skirt — see 
     blender -b --python models-src/rodin_rig.py -- models-src/hunter/hunter_rodin_source.glb media/models/hunter.glb models-src/rodin/hunter.json
     blender -b --python models-src/hunter/retarget_clips.py -- models-src/hunter/hunter_rodin_raw.glb media/models/hunter.glb media/models/hunter.glb \
         models-src/hunter/hunter_swim_clip.glb
+    blender -b --python models-src/hunter/gait.py -- media/models/hunter.glb media/models/hunter.glb
 
 Re-run a figure's clips: `blender -b --python models-src/retarget_ambient.py -- models-src/<npc>/<npc>_rodin_raw.glb media/models/<npc>.glb
 media/models/<npc>.glb models-src/clipmaps/<npc>.json world` (replaces the clips of the clipmap, keeps the others).
