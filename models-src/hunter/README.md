@@ -54,9 +54,14 @@ Full rebuild (skinning must put A-pose hands on the arms, not the skirt — see 
         models-src/hunter/hunter_swim_clip.glb
     blender -b --python models-src/hunter/gait.py -- media/models/hunter.glb media/models/hunter.glb
     python3 models-src/hunter/fix_arm_weights.py media/models/hunter.glb
+    python3 models-src/hunter/add_grip.py media/models/hunter.glb
 
-`fix_arm_weights.py` runs last: the tunic's folds above the belt came out skinned to the arms, so a raised arm (the
+`fix_arm_weights.py` runs after the gait: the tunic's folds above the belt came out skinned to the arms, so a raised arm (the
 client's axe swing) drew the cloth after it. It rewrites only the joint and weight data of the finished file.
+
+`add_grip.py` runs last. The rig has no finger bones, so it adds the morph target `grip_R` (the right hand closed round
+a handle) and writes where the handle runs into the mesh node's glTF extras. The client turns it on while a tool is
+in hand. It needs numpy.
 
 Re-run a figure's clips: `blender -b --python models-src/retarget_ambient.py -- models-src/<npc>/<npc>_rodin_raw.glb media/models/<npc>.glb
 media/models/<npc>.glb models-src/clipmaps/<npc>.json world` (replaces the clips of the clipmap, keeps the others).
