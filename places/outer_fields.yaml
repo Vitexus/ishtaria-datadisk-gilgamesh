@@ -16,6 +16,7 @@
 - {id: outer_fields_w02_s01, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.241861, longitude_deg: 45.544152}}
 - {id: outer_fields_w02_s02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.187902, longitude_deg: 45.544152}}
 - {id: outer_fields_w02_s03, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.133942, longitude_deg: 45.544152}}
+- {id: outer_fields_w02_s04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.079983, longitude_deg: 45.544152}}
 - {id: outer_fields_w01_n04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.511658, longitude_deg: 45.607317}}
 - {id: outer_fields_w01_n03, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.457698, longitude_deg: 45.607317}}
 - {id: outer_fields_w01_n02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.403739, longitude_deg: 45.607317}}
@@ -40,6 +41,7 @@
 - {id: outer_fields_e01_s02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.187902, longitude_deg: 45.733648}}
 - {id: outer_fields_e01_s03, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.133942, longitude_deg: 45.733648}}
 - {id: outer_fields_e01_s04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.079983, longitude_deg: 45.733648}}
+- {id: outer_fields_e01_s05, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.026024, longitude_deg: 45.733648}}
 - {id: outer_fields_e02_n04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.511658, longitude_deg: 45.796814}}
 - {id: outer_fields_e02_n03, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.457698, longitude_deg: 45.796814}}
 - {id: outer_fields_e02_n02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.403739, longitude_deg: 45.796814}}
@@ -75,10 +77,12 @@
 - {id: outer_fields_e05_s00, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.295820, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s01, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.241861, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.187902, longitude_deg: 45.986311}}
+- {id: outer_fields_e05_s03, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.133942, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.079983, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s08, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 30.864146, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s09, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 30.810187, longitude_deg: 45.986311}}
 - {id: outer_fields_e05_s10, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 30.756227, longitude_deg: 45.986311}}
+- {id: outer_fields_e06_n02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.403739, longitude_deg: 46.049476}}
 - {id: outer_fields_e06_s01, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.241861, longitude_deg: 46.049476}}
 - {id: outer_fields_e06_s02, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.187902, longitude_deg: 46.049476}}
 - {id: outer_fields_e06_s04, kind: landmark, name_key: place.outer_fields, radius_m: 8, geo: {latitude_deg: 31.079983, longitude_deg: 46.049476}}

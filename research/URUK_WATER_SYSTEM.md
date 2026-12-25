@@ -96,7 +96,8 @@ wall) without claiming that any of it is the exact plan of 2700 BCE.
 | Euphrates | A meandering branch east of the city, 160 m wide, bed 3.8 m and water 3.2 m below the plain, centre line at least 400 m from the wall | The channel-hugging settlement and traces east of Warka [R, Adams 1981]; anastomosing network [R, Jotheri et al. 2017] |
 | Ring canal | 20 m wide, centre about 90 m outside the wall, with a gentle wobble; joined to the Euphrates above and below the city | "A canal circled the city just outside it"; main canal in an abandoned river arm [R] |
 | Gate canals | A short canal from the ring to every gate: 40 m at the south-west gate (the harbour in front of the floodgate), 15 m at the north-west water gate, 12 m elsewhere | Pure water gates; SW floodgate and its outer harbour [A/R] |
-| Irrigation canals | The regional network (splay template, Uruk-Larsa survey, Jotheri et al. 2018 channels), kept 40 m from the wall and outside the city | Canal hierarchy; fields inside and outside the wall [A/R] |
+| Irrigation canals | The connected network of panel A (4th to 1st millennium BCE) of the channel figure, plus the canals of the Uruk-Larsa survey map; survey canals ending within 2.6 km of the tell join the ring canal | Channels mapped from remote sensing [A for the trace, undated within its interval]; survey canals carry no date we found; links to the ring and round Larsa are inferred [G] |
+| Fields (`tools/build_fields.py`) | Long narrow strips running away from the canals, date orchards on the levee by the water, barley behind | Long-field pattern of southern Mesopotamia [R]; strip sizes [G] |
 
 No water is written inside the wall outline: the city is dry ground and the water
 systems meet at the gates only.
@@ -158,13 +159,13 @@ Early Dynastic course of `build_world_map.py` (Adams 1981, Steinkeller 2001, Hri
 
 ### 2.5 Regional overview channels (`tools/digitize_channel_network.py`)
 
-The overview vectors and local terrain raster use the same traced channels. Their source
-figures contain strokes whose ends were separated by digitisation, so the generator joins
-mutually nearest ends within 160 m, reconnects nearby mapped channel ends within 1.8 km
-of Uruk, and joins source-map mouths within 180 m of the Euphrates line. These reconstructed
-links are emitted as `join_*` vectors. Channel traces are sampled into short, softly
-meandering segments while preserving every join point. They are visual reconstructions
-from the mapped network, not individually surveyed channel alignments.
+The overview vectors and local terrain raster use the same traced channels. Only panel A of
+the figure (the anastomosing network of the 4th to 1st millennium BCE) is laid; channels of
+later intervals are kept aside in `tools/data/uruk_region_network.json`. The panel is traced
+as a connected graph: small gaps left by digitisation are closed, the channels nearest Uruk
+are joined to its ring canal and arcs carry water round Larsa's tell. Those links are
+reconstructions, not surveyed alignments. The canal pattern earlier copied from the Eridu
+survey (splays with barrages) was removed from Uruk: it is evidence for Eridu, not Uruk.
 
 ## 3. What is not claimed
 
@@ -185,6 +186,7 @@ python3 tools/build_landscape.py uruk          # media/terrain/uruk_{height,wate
 python3 tools/build_waterhole.py              # spring, pond and outlet patch
 python3 tools/build_hunter_canals.py          # connected waterhole–village–Uruk patch
 python3 tools/digitize_channel_network.py     # rivers/uruk_region_network_*.yaml and tools/data/uruk_region_network.json
+python3 tools/build_fields.py                 # buildings/uruk_fields.yaml (run after the terrain and canals)
 python3 tools/build_city.py                    # tools/data/uruk_city.json (+ places, clear mask)
 blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls media/models/architecture/uruk_walls.glb
 blender -b --python models-src/architecture/uruk_walls.py -- uruk_walls_collision media/models/architecture/uruk_walls_collision.glb

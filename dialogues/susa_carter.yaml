@@ -1,0 +1,16 @@
+# A carter on the trade road from Uruk towards Susa.
+id: susa_carter
+status: reviewed
+start: greet
+
+nodes:
+  greet:
+    text_key: susa_carter.greet
+    choices:
+      - {text_key: susa_carter.ask_load, goto: load}
+      - {text_key: susa_carter.leave}
+
+  load:
+    text_key: susa_carter.load
+    choices:
+      - {text_key: susa_carter.leave}

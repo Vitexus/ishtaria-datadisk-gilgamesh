@@ -317,45 +317,29 @@ def river_at(z, river):
 
 
 
-CANALS = {
-    # Irrigation canals of the Euphrates at Uruk, after the layout of a barrage with its crevasse splay and herringbone
-    # of farm canals on the Euphrates (tools/data/canal_template.json, research/RIVER_NETWORK.md). Each place: the row
-    # (z, metres, +z south) of the river where the barrage stands, the bank (+1 east, -1 west) the canals leave it on and,
-    # with "flip": -1, the template turned over so that it spreads north instead of south along the river.
-    "uruk": [
-        {"z": -1750.0, "bank": 1},
-        {"z": 1600.0, "bank": 1},
-        {"z": -1500.0, "bank": -1, "flip": -1},
-    ],
-}
+CITY_MOUTH_M = 2600.0        # a canal ending this near the tell runs into the ring canal
 CANAL_BANK_M = 14.0          # the canal's own bank: how far the bed eases up to the plain beyond the water
 CANAL_DEPTH_M = {True: 1.5, False: 0.9}   # trunk, farm canal
 CANAL_WATER_BELOW_PLAIN_M = 0.6          # the river's surface (bed 3.8, water 3.2 below the plain)
 
 
-def canal_polylines(site_name, river, ground_shape):
-    """The canals of a site as polylines [(width_m, [(x, z), ...])] in the local frame: the template turned so that its
-    north points away from the river (east of an east bank, west of a west bank), its barrage on the river's bank."""
-    template = json.loads((ROOT / "tools" / "data" / "canal_template.json").read_text(encoding="utf-8"))
+def canal_polylines(site_name):
+    """The canals of a site as polylines [(width_m, [(x, z), ...])] in the local frame. Only canals mapped at the site
+    itself are laid: no layout borrowed from another region."""
     out = []
-    for spec in CANALS.get(site_name, []):
-        # the river's centre line at that row; the barrage stands 60 m off it, on the bank
-        rows = [(x, z) for x, z in river]
-        x_river = float(np.interp(spec["z"], [z for _, z in rows], [x for x, _ in rows]))
-        origin = (x_river + spec["bank"] * 60.0, spec["z"])
-        for line in template["polylines"]:
-            points = []
-            for fx, fz in line["points"]:
-                # figure east -> local south; figure north (fz negative) -> away from the river
-                dx = -fz * spec["bank"]
-                dz = fx * spec.get("flip", 1)
-                points.append((origin[0] + dx, origin[1] + dz))
-            out.append((float(line["width_m"]), points))
     if site_name == "uruk":
         # The canals of the survey between Uruk and Larsa (tools/build_uruk_larsa_canals.py), in metres from the tell.
         survey = json.loads((ROOT / "tools" / "data" / "uruk_larsa_canals.json").read_text(encoding="utf-8"))
+        wall = json.loads((ROOT / "tools" / "data" / "uruk_outlines.json").read_text(encoding="utf-8"))["wall"]
+        ring = ring_course([(p[0], p[1]) for p in wall])
         for line in survey["polylines"]:
-            out.append((float(line["width_m"]), [tuple(p) for p in line["points"]]))
+            points = [tuple(p) for p in line["points"]]
+            # the map of the survey starts its canals at the edge of the tell: run them on to the ring canal
+            for end in (0, -1):
+                if math.hypot(*points[end]) < CITY_MOUTH_M:
+                    mouth = min(ring, key=lambda p: math.dist(p, points[end]))
+                    points.insert(0 if end == 0 else len(points), mouth)
+            out.append((float(line["width_m"]), points))
     if site_name == "uruk":
         # The channel network of the two published figures (tools/digitize_channel_network.py), in metres from the tell.
         region = json.loads((ROOT / "tools" / "data" / "uruk_region_network.json").read_text(encoding="utf-8"))
@@ -475,7 +459,7 @@ def build(site_name):
         plain - site["river_bed_m"] * (1.0 - smoothstep(np.clip((distance - half) / bank, 0.0, 1.0))),
     )
     ground = np.minimum(ground, carved)
-    canals = canal_polylines(site_name, river, ground.shape)
+    canals = canal_polylines(site_name)
     (ROOT / "tools" / "data" / f"{site_name}_canals_used.json").write_text(
         json.dumps([{"width_m": w, "points": [[round(float(px_), 1), round(float(pz_), 1)] for px_, pz_ in pts]} for w, pts in canals], separators=(",", ":")),
         encoding="utf-8")
@@ -512,7 +496,7 @@ def build(site_name):
                   1.8, CANAL_WATER_BELOW_PLAIN_M))
     carved_works = add_canals(works, x, z, ground, plain, water, anchor_height, size, step)
 
-    # Irrigation canals leave the river by barrages, on both banks, away from the city's walls.
+    # The canals and channels of the region, as mapped, kept away from the city's walls.
     # No canal through the city: the wall and 40 m round it, and what lies inside, stay as the city plan has them.
     inside = np.zeros(ground.shape, np.uint8)
     outline = np.array([[(px_ + (size - 1) * step / 2.0) / step, (pz_ + (size - 1) * step / 2.0) / step] for px_, pz_, *_ in shapes["wall"]], np.int32)

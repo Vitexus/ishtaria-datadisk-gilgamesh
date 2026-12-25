@@ -1,0 +1,36 @@
+# Fields and orchards along the canals of one square of 6 km (written by tools/build_outer_fields.py; do not edit).
+place: outer_fields_e06_n02
+items:
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -2977.73, z: 2211.59, yaw_deg: 99.6, scale: [3.866, 0.200, 5.000], footprint: [38.66, 50.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2835.25, z: 2370.70, yaw_deg: 305.2, scale: [4.698, 0.200, 4.169], footprint: [46.98, 41.69], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_a.glb, x: -2766.13, z: 2410.29, yaw_deg: 300.3, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2731.38, z: 2431.47, yaw_deg: 300.3, scale: [4.141, 0.200, 4.543], footprint: [41.41, 45.43], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -2679.14, z: 2440.87, yaw_deg: 287.0, scale: [3.607, 0.200, 3.372], footprint: [36.07, 33.72], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_b.glb, x: -2635.24, z: 2449.54, yaw_deg: 277.7, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2600.70, z: 2452.25, yaw_deg: 277.7, scale: [3.608, 0.200, 2.613], footprint: [36.08, 26.13], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2559.48, z: 2370.28, yaw_deg: 93.8, scale: [4.835, 0.200, 3.399], footprint: [48.35, 33.99], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -2564.97, z: 2453.51, yaw_deg: 273.8, scale: [3.447, 0.200, 3.399], footprint: [34.47, 33.99], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2511.72, z: 2377.58, yaw_deg: 93.8, scale: [4.008, 0.200, 5.638], footprint: [40.08, 56.38], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2516.97, z: 2457.29, yaw_deg: 273.8, scale: [3.568, 0.200, 5.638], footprint: [35.68, 56.38], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_b.glb, x: -2434.63, z: 2484.44, yaw_deg: 291.0, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2351.07, z: 2541.75, yaw_deg: 304.0, scale: [5.049, 0.200, 5.589], footprint: [50.49, 55.89], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_a.glb, x: -2272.21, z: 2582.82, yaw_deg: 298.6, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -2212.90, z: 2607.19, yaw_deg: 288.0, scale: [4.277, 0.200, 5.877], footprint: [42.77, 58.77], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: -2159.76, z: 2621.65, yaw_deg: 278.7, scale: [4.668, 0.200, 3.169], footprint: [46.68, 31.69], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: -2111.76, z: 2625.50, yaw_deg: 278.7, scale: [3.981, 0.200, 5.845], footprint: [39.81, 58.45], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -2061.13, z: 2630.59, yaw_deg: 276.8, scale: [3.836, 0.200, 3.466], footprint: [38.36, 34.66], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1955.88, z: 2564.73, yaw_deg: 101.7, scale: [4.791, 0.200, 5.591], footprint: [47.91, 55.91], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1903.91, z: 2689.69, yaw_deg: 298.3, scale: [4.820, 0.200, 2.433], footprint: [48.20, 24.33], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1761.39, z: 2668.15, yaw_deg: 114.9, scale: [4.006, 0.200, 4.181], footprint: [40.06, 41.81], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: -1795.79, z: 2742.27, yaw_deg: 294.9, scale: [3.939, 0.200, 4.181], footprint: [39.39, 41.81], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1749.06, z: 2765.92, yaw_deg: 294.9, scale: [4.287, 0.200, 5.696], footprint: [42.87, 56.96], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -1695.11, z: 2780.56, yaw_deg: 288.0, scale: [4.123, 0.200, 3.824], footprint: [41.23, 38.24], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1646.27, z: 2795.59, yaw_deg: 283.0, scale: [4.896, 0.200, 5.053], footprint: [48.96, 50.53], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: -1599.37, z: 2805.00, yaw_deg: 282.8, scale: [4.642, 0.200, 3.888], footprint: [46.42, 38.88], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_b.glb, x: -1553.05, z: 2812.24, yaw_deg: 282.8, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -1510.62, z: 2825.23, yaw_deg: 286.8, scale: [3.790, 0.200, 3.968], footprint: [37.90, 39.68], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1429.80, z: 2860.53, yaw_deg: 293.1, scale: [4.532, 0.200, 4.090], footprint: [45.32, 40.90], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: -1359.35, z: 2884.94, yaw_deg: 291.9, scale: [3.631, 0.200, 4.351], footprint: [36.31, 43.51], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/orchard_date_c.glb, x: -1314.47, z: 2905.00, yaw_deg: 291.9, scale: [1.000, 1.000, 1.000], footprint: [40.00, 30.00], sink_m: 0.00, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: -1259.69, z: 2924.74, yaw_deg: 290.1, scale: [4.058, 0.200, 5.912], footprint: [40.58, 59.12], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: -1203.81, z: 2948.45, yaw_deg: 288.0, scale: [5.199, 0.200, 5.282], footprint: [51.99, 52.82], sink_m: 0.05, passable: true}

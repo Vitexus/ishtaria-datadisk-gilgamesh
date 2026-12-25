@@ -785,7 +785,7 @@
   kind: landmark
   name_key: place.uruk_riverbank
   radius_m: 20
-  locate: {from: uruk, bearing_deg: 144.59, distance_m: 2398.8, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 125.12, distance_m: 3398.6, tolerance_m: 0}
   wildlife:
     radius_m: 230
     density: 6.0
@@ -990,15 +990,15 @@
     max_slope_deg: 45
 
 # The quay of Uruk on the Euphrates: the 0 A.D. dock (Wildfire Games, CC BY-SA 3.0) at the southwest gate, where the river comes
-# nearest to the wall (3 m), 1314 m from the anchor, its front turned to the river.
+# nearest to the wall (2 m), 1316 m from the anchor, its front turned to the river.
 - id: uruk_harbour
   kind: landmark
   name_key: place.uruk_harbour
   radius_m: 14
-  locate: {from: uruk, bearing_deg: 232.16, distance_m: 1306.2, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 230.55, distance_m: 1309.7, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_dock.glb
-    yaw_deg: 288.4
+    yaw_deg: 275.7
     visible_m: 1400
   requires:
     max_slope_deg: 45
@@ -1007,7 +1007,7 @@
   kind: landmark
   name_key: place.uruk_boat
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 232.69, distance_m: 1322.0, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 231.33, distance_m: 1322.4, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_merchant.glb
     scale_m: 0.75
@@ -1017,15 +1017,45 @@
   requires:
     max_slope_deg: 45
 
+- id: uruk_harbour_boat_2
+  kind: landmark
+  name_key: place.uruk_boat
+  radius_m: 8
+  locate: {from: uruk, bearing_deg: 231.17, distance_m: 1349.0, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/pers_bireme.glb
+    scale_m: 0.60
+    yaw_deg: 325.3
+    visible_m: 1200
+    on_water: true
+  requires:
+    max_slope_deg: 45
+
+- id: uruk_harbour_boat_3
+  kind: landmark
+  name_key: place.uruk_boat
+  radius_m: 8
+  locate: {from: uruk, bearing_deg: 230.70, distance_m: 1350.9, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/pers_fishship.glb
+    scale_m: 0.70
+    yaw_deg: 319.2
+    visible_m: 1200
+    on_water: true
+    # The hunter boards it (E) and rows over the Euphrates at 2.5 m/s; the clip is the one the hunter's model plays aboard.
+    vehicle: {speed_m_s: 2.5, clip: Row}
+  requires:
+    max_slope_deg: 45
+
 - id: uruk_fisher_01
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 20.82, distance_m: 3101.7, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 21.27, distance_m: 3103.2, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
-    yaw_deg: 198.6
+    yaw_deg: 23.9
     visible_m: 1100
     on_water: true
   requires:
@@ -1035,11 +1065,11 @@
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 24.71, distance_m: 2863.5, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 24.63, distance_m: 2866.6, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
-    yaw_deg: 14.7
+    yaw_deg: 186.7
     visible_m: 1100
     on_water: true
   requires:
@@ -1049,11 +1079,11 @@
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 28.31, distance_m: 2631.5, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 27.67, distance_m: 2608.9, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
-    yaw_deg: 359.2
+    yaw_deg: 9.8
     visible_m: 1100
     on_water: true
   requires:
@@ -1063,7 +1093,7 @@
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 32.42, distance_m: 2389.3, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 32.50, distance_m: 2400.6, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
@@ -1133,11 +1163,11 @@
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 71.03, distance_m: 1732.5, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 70.74, distance_m: 1737.9, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
-    yaw_deg: 55.9
+    yaw_deg: 10.4
     visible_m: 1100
     on_water: true
   requires:
@@ -1245,11 +1275,11 @@
   kind: landmark
   name_key: place.uruk_fisher
   radius_m: 6
-  locate: {from: uruk, bearing_deg: 139.17, distance_m: 2306.3, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 142.70, distance_m: 2199.7, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/pers_fishship.glb
     scale_m: 0.62
-    yaw_deg: 171.6
+    yaw_deg: 182.2
     visible_m: 1100
     on_water: true
   requires:

@@ -32,6 +32,14 @@
   credit_key: knowledge.foundation_tablet.credit
   wikipedia: {en: Ur-Nammu, cs: Ur-Nammu}
 
+# The merchant of Uruk tells of the roads of the trade (tools/build_trade_map.py; research/TRADE.md).
+- id: trade_roads
+  title_key: knowledge.trade_roads.title
+  text_key: knowledge.trade_roads.text
+  image: media/knowledge/trade_roads.jpg
+  credit_key: knowledge.trade_roads.credit
+  wikipedia: {en: Uruk_period, cs: Uruk}
+
 # BEGIN ancient villages (tools/build_ancient_villages.py)
 - id: village_babylon
   title_key: knowledge.village_babylon.title

@@ -349,7 +349,7 @@ uruk_merchant.greet: "Welcome to my stall, friend. I have wares from across Meso
 uruk_merchant.ask_goods: Ask about your goods
 uruk_merchant.ask_trade: Ask about trading
 uruk_merchant.leave: I will browse elsewhere.
-uruk_merchant.goods: "I have fine linens from Ur, lapis lazuli from Magan, cedar wood from the forest, and spices from Meluhha. All the finest goods of the known world."
+uruk_merchant.goods: "I have fine linen of Ur, lapis lazuli from the far mountains of the east, copper from Magan, cedar from the forests and carnelian from Meluhha. All the finest goods of the known world."
 uruk_merchant.trade: "Trade is the lifeblood of Uruk. I accept grain, wool, metal, and any fine craftsmanship. The balance must always be fair, for the gods watch over honest dealings."
 
 # Potter Dialogues
@@ -1666,15 +1666,6 @@ place.ishtar_ziggurat_top: "Top of the stepped tower of Ishtar"
 quest.hunter.seek_king_palace: "The king sits in his palace: find the great palace of Uruk, north-east of the sacred precinct, and tell Gilgamesh of the wild man."
 uruk_merchant.ask_king: "Where can I find the king?"
 uruk_merchant.king: "Gilgamesh? He holds court in his palace, north-east of the sacred precinct. You cannot miss it: the greatest roof in Uruk, and guards at every door. Mind your words there."
-# BEGIN roads (written by tools/build_roads.py; do not edit)
-place.hunter_road_join: "Junction with the road from Uruk"
-place.uruk_gate_north: "North gate of Uruk"
-place.uruk_gate_northwest: "North-west gate of Uruk"
-place.uruk_gate_river: "River gate of Uruk"
-place.uruk_gate_southwest: "South-west gate of Uruk"
-place.uruk_gate_west: "West gate of Uruk"
-# END roads
-
 # BEGIN uruk life (written by tools/build_population.py; do not edit)
 place.uruk_carters_yard: "Carters' yard"
 place.uruk_home: "House of Uruk"
@@ -1730,3 +1721,28 @@ npc.legend_elder: "Tablet-keeper"
 quest.tablets.search: "Find and read the twelve tablets of the Epic of Gilgamesh."
 quest.tablets.title: "The Twelve Tablets"
 # END Gilgamesh tablet trail
+
+# Trade roads of the Uruk period (research/TRADE.md)
+npc.susa_carter: "Carter of the Susa road"
+npc.susa_carter.bio: "Drives an ox cart along the first stretch of the road that leads towards Susa and the mountains."
+susa_carter.greet: "\"Slow oxen, long road. Peace to you.\""
+susa_carter.ask_load: "What do you carry?"
+susa_carter.load: "\"Cloth and barley out, stone and bitumen back. I go only as far as the next people; they carry it further. No man walks the whole road to the mountains.\""
+susa_carter.leave: "Go in peace."
+uruk_merchant.ask_roads: "By which roads do the goods come?"
+uruk_merchant.roads: "\"Upriver first: the boats and the river stations reach far into the north, to Mari and beyond, and overland to Nineveh and the steppe. East lies Susa, and past it the roads climb to the plateau. A load changes hands many times before it reaches my stall, and with it travel skills, seals and tales.\""
+knowledge.trade_roads.title: "The roads of the Uruk traders"
+knowledge.trade_roads.text: "In the Uruk period (about 3900-3000 BCE) exchange first followed the Tigris and Euphrates, from settlement to settlement and crossing to crossing. After about 3600 BCE land routes grew and regions gathered around them; by 3300-3000 BCE links reached northern Syria and the Iranian plateau. Bitumen, stone and metals moved, and with them tools, seals and know-how, without any sign of formal markets or prices. The red lines are corridors modelled by Benati and colleagues (2026), not excavated roads, and they are a few centuries older than Gilgamesh."
+knowledge.trade_roads.credit: "The datadisk's own map (CC BY-SA 4.0); routes traced after Benati et al., Science Advances 2026, doi:10.1126/sciadv.aee5162."
+
+# BEGIN roads (written by tools/build_roads.py; do not edit)
+place.hunter_road_join: "Junction with the road from Uruk"
+place.susa_ferry: "Ferry over the Euphrates"
+place.susa_landing: "Landing of the Susa road"
+place.susa_road: "Road to Susa"
+place.uruk_gate_north: "North gate of Uruk"
+place.uruk_gate_northwest: "North-west gate of Uruk"
+place.uruk_gate_river: "River gate of Uruk"
+place.uruk_gate_southwest: "South-west gate of Uruk"
+place.uruk_gate_west: "West gate of Uruk"
+# END roads

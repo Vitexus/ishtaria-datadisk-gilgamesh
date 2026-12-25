@@ -63,6 +63,11 @@ def main():
     places = ["# The irrigation scheme (media/models/architecture/irrigation_works.glb, research/WATER_WORKS.md) laid on documented canals by\n"
               "# tools/place_irrigation_works.py (do not edit): near Uruk (the channel network of Jotheri et al. 2018), near Eridu (the primary\n"
               "# canals of the Eridu region) and near Larsa (the survey canals between Uruk and Larsa). Other sites: research/IRRIGATION_SITES.md.\n"]
+    # a scheme that has no site in this run stays where it was laid before
+    target = ROOT / "places" / "irrigation_works.yaml"
+    old = target.read_text(encoding="utf-8") if target.is_file() else ""
+    kept_blocks = [("\n- id: " + block.rstrip() + "\n") for block in old.split("\n- id: ")[1:]
+                   if block.split("\n")[0].rsplit("_", 1)[-1] not in {suffix for suffix, _ in chosen}]
     for suffix, s in chosen:
         pid = f"irrigation_works_{suffix}"
         if suffix == "uruk":
@@ -79,7 +84,7 @@ def main():
             "# schemas/datadisk.schema.json, $defs/buildings (passable: no collision).\n"
             f"place: {pid}\nitems:\n  - {{model: {MODEL}, x: 0.0, z: 0.0, yaw_deg: {s['bearing_deg']:.1f}, scale: [1.0, 1.0, 1.0], footprint: [{FOOTPRINT[0]:.1f}, {FOOTPRINT[1]:.1f}], sink_m: 0.3, passable: true}}\n",
             encoding="utf-8")
-    (ROOT / "places" / "irrigation_works.yaml").write_text("".join(places), encoding="utf-8")
+    target.write_text("".join(places + kept_blocks), encoding="utf-8")
     # the fields of Uruk take no part where the scheme stands
     for suffix, s in chosen:
         if suffix != "uruk":

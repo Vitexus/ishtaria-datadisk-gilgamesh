@@ -60,9 +60,21 @@
   place: uruk_market
   character: {pack: retro, skin: humanMaleA, model: media/models/uruk_merchant.glb}
   dialogue: uruk_merchant
+  about: trade_roads
   portrait: media/portraits/uruk_merchant.jpg
   bio_key: npc.uruk_merchant.bio
   tags: [merchant, trader, citizen]
+
+# The carter of the trade road to Susa (trails/susa_road.yaml).
+- id: susa_carter
+  name_key: npc.susa_carter
+  place: susa_road_landing
+  character: {pack: survivors, skin: survivorMaleB, model: media/models/wagon.glb}
+  portrait: media/portraits/crowd_caravaneer.jpg
+  dialogue: susa_carter
+  bio_key: npc.susa_carter.bio
+  movement: {kind: patrol, follow: susa_road, speed_m_s: 1.1, pause_s: 30}
+  tags: [crowd, traveler, trader]
 
 # Potter
 - id: potter

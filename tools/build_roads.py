@@ -25,6 +25,7 @@ import os
 import re
 
 import yaml
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
@@ -34,6 +35,7 @@ NEAR_CITY_M = 25000.0
 # world map, and the server bridges 36 m at most (`trails::MAX_SPAN_M`): its legs have no way, so no road is laid
 # that would end in the middle of the plain. Roads to cities on this side of the river are 45 km and more away.
 JOIN_CITIES = False
+SUSA = (32.19, 48.26)       # latitude and longitude of Susa
 OUT_M = 30.0                # a gate's landmark stands this far outside the wall
 EARTH_M = 6371000.0
 TRACK = "media/models/architecture/cart_track.glb"
@@ -63,6 +65,25 @@ def locate(x, z, tolerance=0):
 def outside(name):
     gate = GATES[name]
     return gate["pos"][0] + gate["out"][0] * OUT_M, gate["pos"][1] + gate["out"][1] * OUT_M
+
+
+def river_banks(start, towards):
+    """Where the line from `start` to `towards` enters and leaves the Euphrates, in metres along it: the first stretch
+    of water at least 60 m wide in the mask of the landscape patch (6 x 6 km round the anchor, 10 m a pixel)."""
+    water = Image.open(os.path.join(ROOT, "media", "terrain", "uruk_water.png"))
+    far = math.hypot(towards[0] - start[0], towards[1] - start[1])
+    wet_from = None
+    for s in range(0, 3000, 5):
+        x = start[0] + (towards[0] - start[0]) * s / far
+        z = start[1] + (towards[1] - start[1]) * s / far
+        wet = water.getpixel((int((x + 3000) / 10), int((z + 3000) / 10))) > 0
+        if wet and wet_from is None:
+            wet_from = s
+        elif not wet and wet_from is not None:
+            if s - wet_from >= 60:
+                return wet_from, s
+            wet_from = None
+    raise SystemExit("no river on the way to Susa")
 
 
 def hunter_village():
@@ -158,6 +179,27 @@ def main():
         if JOIN_CITIES and math.hypot(*point) <= NEAR_CITY_M:
             cities.append((math.hypot(*point), place["id"], point))
     taken = {gate, harbour_gate}
+
+    # the first stretch of the trade road to Susa (research/TRADE.md): the way to it is far longer than a trail can be,
+    # so the road only shows where the caravans set out. The Euphrates lies between the city and Susa, far too wide for
+    # a bridge: a ferry boat waits at the west bank, the road starts at the landing opposite and ends in the open plain
+    susa = offset(SUSA[0], SUSA[1])
+    origin = nearest_gate(susa, taken)
+    taken.add(origin)
+    start = outside(origin)
+    far = math.hypot(susa[0] - start[0], susa[1] - start[1])
+    west, east = river_banks(start, susa)
+
+    def along(s):
+        return start[0] + (susa[0] - start[0]) * s / far, start[1] + (susa[1] - start[1]) * s / far
+
+    gate_place(origin)
+    places.append(("susa_road_landing", "place.susa_landing", locate(*along(east + 40)), "    max_slope_deg: 45"))
+    way = [along(east + 40 + LEG_M * k) for k in (1, 2)]
+    for k, spot in enumerate(way, 1):
+        places.append(("susa_road_%d" % k, "place.susa_road", locate(*spot, tolerance=300), "    max_slope_deg: 45"))
+    trails["susa_road"] = (["susa_road_landing", "susa_road_1", "susa_road_2"], 10, 5)
+    ferry = locate(*along(west + 8))
     roads = []
     for _, city, point in sorted(cities):
         origin = nearest_gate(point, taken)
@@ -186,11 +228,17 @@ def main():
     for ident, name_key, where, requires in gate_entries + places:
         out += ["- id: %s" % ident, "  kind: landmark", "  name_key: %s" % name_key, "  radius_m: 6", "  locate: %s" % where,
                 "  requires:", requires, ""]
+    # the ferry of the Susa road, boarded like the fishing boat of the harbour (tools/build_river_life.py)
+    out += ["- id: susa_ferry_boat", "  kind: landmark", "  name_key: place.susa_ferry", "  radius_m: 8", "  locate: %s" % ferry,
+            "  structure:", "    model: media/models/architecture/zeroad/pers_fishship.glb", "    scale_m: 0.70",
+            "    yaw_deg: 0", "    visible_m: 1200", "    on_water: true", "    vehicle: {speed_m_s: 2.5, clip: Row}",
+            "  requires:", "    max_slope_deg: 45", ""]
     open(os.path.join(ROOT, "places", "uruk_roads.yaml"), "w").write("\n".join(out))
 
     for ident, (route, start_clear, end_clear) in trails.items():
         what = {"hunter_road": "The road from the gate of the hunter's village to the road from the nearest gate of Uruk",
-                "uruk_harbour_road": "The road from the gate nearest to the river to the quay of Uruk"}.get(ident, "The road from a gate of Uruk to " + ident[:-5].title())
+                "uruk_harbour_road": "The road from the gate nearest to the river to the quay of Uruk",
+                "susa_road": "The first stretch of the trade road from Uruk to Susa"}.get(ident, "The road from a gate of Uruk to " + ident[:-5].title())
         with open(os.path.join(ROOT, "trails", ident + ".yaml"), "w") as handle:
             handle.write("# %s (written by tools/build_roads.py; do not edit), laid leg by leg by the server.\n" % what)
             handle.write("id: %s\nplaces: [%s]\nstart_clearance_m: %g\nend_clearance_m: %g\n" % (ident, ", ".join(route), start_clear, end_clear))
@@ -215,6 +263,9 @@ def main():
     entries = {}
     for name in used:
         entries["place.uruk_gate_" + name] = NAMES[name]
+    entries["place.susa_road"] = ("Road to Susa", "Cesta do Sús")
+    entries["place.susa_landing"] = ("Landing of the Susa road", "Přístaviště na cestě do Sús")
+    entries["place.susa_ferry"] = ("Ferry over the Euphrates", "Přívoz přes Eufrat")
     for city, _, _ in roads:
         entries["place.%s_road" % city] = ("Road to %s" % city.replace("_", " ").title(), "Cesta do města %s" % city.replace("_", " ").title())
     if hunter["join"]:

@@ -25,24 +25,31 @@ panel is not exactly to scale); north is up. Of B: the bar (10 km = 69 px) gives
 
 What is written:
 
-* the lines are skeletonised, the dots and labels removed, simplified to 1.6 px (about 300 m);
-* the thickness of a line says its class: thick = large channel (30 m of water), medium (20 m), thin (14 m, 10 m);
-* a line that lies within 700 m of a canal already told (tools/data/uruk_larsa_canals.json, the survey's own, more exact map) is
-  dropped; what is left is the network the disk lacked: rivers/uruk_region_network.yaml (carved by server and client outside
-  Uruk's patch) and tools/data/uruk_region_network.json (metres from Uruk's tell, carved into the patch by build_landscape.py).
+* panel A alone is laid (it is the only interval of the period, and it is one anastomosing system): its lines are traced as
+  a graph, so the channels stay joined; the stubs the site dots leave are cut, breaks under 900 m closed, and the channels
+  that end under the dot of Uruk's tell run into the ring canal round the wall, those at Larsa round its tell (those joins are marked "inferred_connector");
+* widths follow the hierarchy, not the drawing [G]: ways from upstream to Uruk 20 m, other through ways 14 m, side
+  branches 10 m; positions are good to about 300 m;
+* rivers/uruk_region_network_*.yaml (carved by server and client outside Uruk's patch) and
+  tools/data/uruk_region_network.json (metres from Uruk's tell, carved into the patch by build_landscape.py).
 
 Usage: tools/digitize_channel_network.py      (needs numpy, Pillow, scipy, scikit-image, opencv)
 """
 import json
 import math
 import pathlib
+import sys
 
 import cv2
+import networkx as nx
 import numpy as np
 import yaml
 from PIL import Image
 from scipy import ndimage as ndi
 from skimage.morphology import skeletonize
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_landscape import ring_course  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIGURE = ROOT / "research" / "Channel-networks-of-the-Uruk-region-at-different-time-intervals-A-From-the-early.webp"
@@ -54,19 +61,6 @@ B = {"box": (4, 296, 421, 576), "origin": (219.0, 407.0), "m_per_px": 145.0,
      "texts": [(28, 295, 52, 350), (385, 292, 425, 330), (25, 526, 76, 568), (225, 400, 264, 421)],
      "tells": [(219, 407, 10)]}
 DEDUP_M = 700.0
-
-# The overview screenshot at 31.32110 N, 45.75065 E marks these three gaps
-# in the east Uruk network. Coordinates use the same local east/south metre
-# frame as ``tools/data/uruk_region_network.json``.
-MANUAL_CONNECTORS = [
-    # region_078 east end to region_252 west end
-    [[13929.0, -240.0], [12969.0, -1050.0]],
-    # region_252 south end to region_254 south end
-    [[10868.0, -2196.0], [10677.0, -2388.0]],
-    # region_078 north end to region_215 north end
-    [[14806.0, 1026.0], [15834.0, 1432.0]],
-]
-
 
 def extract(image, panel):
     x1, y1, x2, y2 = panel["box"]
@@ -185,77 +179,195 @@ def meander(points, seed, step=65.0):
     return out
 
 
-def connect_near_endpoints(lines, limit=160.0):
-    """Heal mutually nearest digitizing gaps; longer joins are explicit map reconstructions."""
-    ends = []
-    for index, line in enumerate(lines):
-        ends.extend(((index, 0, line["points"][0]), (index, -1, line["points"][-1])))
-    nearest = []
-    for index, end, point in ends:
-        options = [(math.dist(point, other), n) for n, (j, e, other) in enumerate(ends)
-                   if j != index]
-        nearest.append(min(options) if options else (math.inf, -1))
-    additions = []
-    for n, (distance, other_n) in enumerate(nearest):
-        if distance < 45.0 or distance > limit:
-            continue
-        if nearest[other_n][1] != n:
-            continue
-        i, ei, a = ends[n]
-        j, ej, b = ends[other_n]
-        if (i, ei) >= (j, ej):
-            continue
-        # A shallow arc takes the sharp corner off a hand-dug cut without moving its mouth.
-        dx, dz = b[0] - a[0], b[1] - a[1]
-        length = math.hypot(dx, dz)
-        bend = min(14.0, length * 0.06) * (1 if (i + j) % 2 else -1)
-        mid = [(a[0] + b[0]) / 2 - dz / length * bend,
-               (a[1] + b[1]) / 2 + dx / length * bend]
-        additions.append({"class_width_m": min(lines[i]["class_width_m"], lines[j]["class_width_m"]),
-                          "points": [[round(a[0], 1), round(a[1], 1)],
-                                     [round(mid[0], 1), round(mid[1], 1)],
-                                     [round(b[0], 1), round(b[1], 1)]],
-                          "inferred_connector": True})
-    return additions
+# The channel graph of panel A is traced on the panel enlarged this many times
+UPSCALE = 4
+SPUR_M = 1200.0             # shorter dead ends are dots of sites touching a line
+ISLAND_M = 3500.0           # shorter separate pieces are dots and label rests
+GAP_M = 900.0               # breaks of the drawn line that are closed
+TELL_REACH_M = 2800.0       # channels ending this near Uruk's tell run into the city's ring canal (the dot of the tell hides them)
+LARSA_REACH_M, LARSA_ARC_M = 3200.0, 1300.0
 
 
-def connect_ends_to_network(lines, core_radius=8000.0, limit=1800.0):
-    """Rejoin traced channel mouths to the nearest mapped channel in Uruk's local basin."""
-    additions = []
-    sources = [line for line in lines if not line.get("inferred_connector")]
-    network = list(lines)
-    for index, line in enumerate(sources):
-        for endpoint in (line["points"][0], line["points"][-1]):
-            if max(abs(endpoint[0]), abs(endpoint[1])) > core_radius:
+def panel_skeleton(image):
+    """Skeleton of the lines of panel A, enlarged; the panel's frame, labels and compass are blanked."""
+    x1, y1, x2, y2 = A["box"]
+    crop = image[y1 + 3:y2 - 3, x1 + 7:x2 - 3]
+    big = cv2.resize(crop.astype(np.uint8), None, fx=UPSCALE, fy=UPSCALE, interpolation=cv2.INTER_CUBIC)
+    mask = big < 180
+    off = (x1 + 7, y1 + 3)
+    for a, b, c, d in A["texts"]:
+        mask[max(0, b - off[1]) * UPSCALE:max(0, d - off[1]) * UPSCALE, max(0, a - off[0]) * UPSCALE:max(0, c - off[0]) * UPSCALE] = False
+    mask = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
+    for cx, cy, radius in A["tells"]:
+        yy, xx = np.ogrid[: mask.shape[0], : mask.shape[1]]
+        mask[(xx - (cx - off[0]) * UPSCALE) ** 2 + (yy - (cy - off[1]) * UPSCALE) ** 2 <= (radius * UPSCALE) ** 2] = False
+    # only the pinholes of the drawing are filled: the large enclosures are the flood basins between the channels
+    holes = ndi.binary_fill_holes(mask) & ~mask
+    labels, count = ndi.label(holes)
+    sizes = ndi.sum(holes, labels, range(1, count + 1))
+    mask |= np.isin(labels, 1 + np.nonzero(sizes < 250)[0])
+    return skeletonize(mask), off
+
+
+def pixel_graph(skeleton, off):
+    """The skeleton as a graph: nodes are ends and junctions, edges carry their course in metres from Uruk's tell."""
+    pixels = set(zip(*(int_list.tolist() for int_list in np.nonzero(skeleton))))
+
+    def around(p):
+        return [(p[0] + dy, p[1] + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy or dx) and (p[0] + dy, p[1] + dx) in pixels]
+
+    def metres(p):
+        return local(A, (off[0] + p[1] / UPSCALE, off[1] + p[0] / UPSCALE))
+
+    special = {p for p in pixels if len(around(p)) != 2}
+    node_of, nodes = {}, []
+    for start in sorted(special):
+        if start in node_of:
+            continue
+        cluster, stack = [start], [start]
+        node_of[start] = len(nodes)
+        while stack:
+            for q in around(stack.pop()):
+                if q in special and q not in node_of:
+                    node_of[q] = len(nodes)
+                    cluster.append(q)
+                    stack.append(q)
+        nodes.append(metres(tuple(np.mean(cluster, axis=0))))
+    graph = nx.MultiGraph()
+    graph.add_nodes_from((i, {"pos": pos}) for i, pos in enumerate(nodes))
+    seen = set()
+    for start in sorted(special):
+        for first in around(start):
+            if first in special or first in seen:
                 continue
-            nearest = (math.inf, None, None)
-            for candidate in network:
-                if candidate is line:
+            path, previous, current = [start], start, first
+            while current not in special:
+                seen.add(current)
+                path.append(current)
+                ahead = [q for q in around(current) if q != previous and q not in seen and (q not in special or len(path) > 2)]
+                ahead.sort(key=lambda q: (q not in special, abs(q[0] - current[0]) + abs(q[1] - current[1])))
+                if not ahead:
+                    break
+                previous, current = current, ahead[0]
+            if current in special:
+                path.append(current)
+                a, b = node_of[start], node_of[current]
+                if a == b and len(path) < 30:
                     continue
-                for a, b in zip(candidate["points"], candidate["points"][1:]):
-                    dx, dz = b[0] - a[0], b[1] - a[1]
-                    t = max(0.0, min(1.0, ((endpoint[0] - a[0]) * dx + (endpoint[1] - a[1]) * dz) /
-                                           (dx * dx + dz * dz or 1.0)))
-                    target = [a[0] + t * dx, a[1] + t * dz]
-                    distance = math.dist(endpoint, target)
-                    if distance < nearest[0]:
-                        nearest = (distance, target, candidate)
-            distance, target, candidate = nearest
-            if candidate is None or distance < 180.0 or distance > limit:
+                array = np.array([(x, y) for y, x in path], np.float32).reshape(-1, 1, 2)
+                simple = cv2.approxPolyDP(array, 1.4 * UPSCALE, False).reshape(-1, 2)
+                points = [nodes[a]] + [metres((float(y), float(x))) for x, y in simple[1:-1]] + [nodes[b]]
+                graph.add_edge(a, b, points=points, length=length_m(points))
+    return graph
+
+
+def prune(graph, border):
+    """Removes the stubs the site dots leave and the separate specks."""
+    for _ in range(3):
+        stubs = [(a, b, k) for a, b, k, d in graph.edges(keys=True, data=True)
+                 if d["length"] < SPUR_M and (graph.degree(a) == 1 or graph.degree(b) == 1) and not (a in border or b in border)]
+        graph.remove_edges_from(stubs)
+        graph.remove_nodes_from([n for n in list(graph) if graph.degree(n) == 0])
+    for part in list(nx.connected_components(graph)):
+        if sum(d["length"] for _, _, d in graph.subgraph(part).edges(data=True)) < ISLAND_M:
+            graph.remove_nodes_from(part)
+
+
+def close_gaps(graph):
+    """Joins the separate parts of the network across the shortest breaks, then returns how many parts remain."""
+    joins = 0
+    while True:
+        parts = list(nx.connected_components(graph))
+        part_of = {n: i for i, part in enumerate(parts) for n in part}
+        best = (GAP_M, None, None)
+        for a in graph:
+            if graph.degree(a) != 1:
                 continue
-            dx, dz = target[0] - endpoint[0], target[1] - endpoint[1]
-            length = max(math.hypot(dx, dz), 1.0)
-            bend = min(18.0, length * 0.06) * (1 if index % 2 else -1)
-            middle = [endpoint[0] + dx * 0.5 - dz / length * bend,
-                      endpoint[1] + dz * 0.5 + dx / length * bend]
-            addition = {"class_width_m": min(line["class_width_m"], candidate["class_width_m"]),
-                        "points": [[round(endpoint[0], 1), round(endpoint[1], 1)],
-                                   [round(middle[0], 1), round(middle[1], 1)],
-                                   [round(target[0], 1), round(target[1], 1)]],
-                        "inferred_connector": True}
-            additions.append(addition)
-            network.append(addition)
-    return additions
+            for b in graph:
+                distance = math.dist(graph.nodes[a]["pos"], graph.nodes[b]["pos"])
+                if part_of[a] != part_of[b] and distance < best[0]:
+                    best = (distance, a, b)
+        distance, a, b = best
+        if a is None:
+            return joins, len(parts)
+        graph.add_edge(a, b, points=[graph.nodes[a]["pos"], graph.nodes[b]["pos"]], length=distance, inferred=True)
+        joins += 1
+
+
+def city_ring():
+    """The canal round Uruk's wall (tools/build_landscape.py): where the channels of the map meet the city."""
+    wall = json.loads((ROOT / "tools" / "data" / "uruk_outlines.json").read_text(encoding="utf-8"))["wall"]
+    return ring_course([(p[0], p[1]) for p in wall])
+
+
+def connect_city(graph):
+    """Runs every channel that ends at the tell of the map into the ring canal; returns the nodes on the ring."""
+    ring = city_ring()
+    mouths = []
+    for node in [n for n in graph if graph.degree(n) == 1]:
+        pos = graph.nodes[node]["pos"]
+        if math.hypot(*pos) > TELL_REACH_M:
+            continue
+        target = min(ring, key=lambda p: math.dist(p, pos))
+        mouth = "ring_%d" % len(mouths)
+        graph.add_node(mouth, pos=(float(target[0]), float(target[1])))
+        graph.add_edge(node, mouth, points=[pos, graph.nodes[mouth]["pos"]], length=math.dist(pos, target), inferred=True)
+        mouths.append(mouth)
+    return mouths
+
+
+def connect_larsa(graph):
+    """Takes the channels that end under the dot of Larsa's tell round the city: an arc 1.3 km from the tell [R]."""
+    tell = local(A, A["tells"][1][:2])
+    ends = [n for n in graph if graph.degree(n) == 1 and math.dist(graph.nodes[n]["pos"], tell) <= LARSA_REACH_M]
+    angle = lambda n: math.atan2(graph.nodes[n]["pos"][1] - tell[1], graph.nodes[n]["pos"][0] - tell[0])
+    ends.sort(key=angle)
+    for a, b in zip(ends, ends[1:]):
+        start, turn = angle(a), (angle(b) - angle(a)) % (2.0 * math.pi)
+        if turn > math.pi:
+            start, turn = angle(b), 2.0 * math.pi - turn
+            a, b = b, a
+        arc = [(tell[0] + LARSA_ARC_M * math.cos(start + turn * i / 8), tell[1] + LARSA_ARC_M * math.sin(start + turn * i / 8))
+               for i in range(9)]
+        points = [graph.nodes[a]["pos"]] + arc + [graph.nodes[b]["pos"]]
+        graph.add_edge(a, b, points=points, length=length_m(points), inferred=True)
+    return len(ends)
+
+
+def widths(graph, border, mouths):
+    """Water widths by the channel's place in the hierarchy [G: the figure draws all lines alike]: the ways from the north
+    edge of the map (upstream) to Uruk 20 m, the through ways to the other edges 14 m, side branches 10 m."""
+    for _, _, data in graph.edges(data=True):
+        data["width"] = 10.0
+    north = min(graph.nodes[n]["pos"][1] for n in border) + 1500.0
+    sources = {n for n in border if graph.nodes[n]["pos"][1] <= north}
+    lengths, paths = nx.multi_source_dijkstra(graph, sources, weight="length")
+    for targets, width in (([n for n in border if n not in sources], 14.0), (mouths, 20.0)):
+        for target in targets:
+            path = paths.get(target, [])
+            for a, b in zip(path, path[1:]):
+                edge = min(graph[a][b].values(), key=lambda d: d["length"])
+                edge["width"] = max(edge["width"], width)
+
+
+def network(image):
+    skeleton, off = panel_skeleton(image)
+    graph = pixel_graph(skeleton, off)
+    x1, y1, x2, y2 = A["box"]
+    west, north = local(A, (x1 + 7, y1 + 3))
+    east, south = local(A, (x2 - 3, y2 - 3))
+
+    def on_border(n):
+        x, z = graph.nodes[n]["pos"]
+        return min(x - west, east - x, z - north, south - z) < 600.0
+
+    prune(graph, {n for n in graph if on_border(n)})
+    joins, parts = close_gaps(graph)
+    mouths = connect_city(graph)
+    connect_larsa(graph)
+    border = {n for n in graph if not str(n).startswith("ring") and graph.degree(n) == 1 and on_border(n)}
+    widths(graph, border, mouths)
+    return graph, joins, parts, len(mouths)
 
 
 FIGURE_IDENTIFIED = ROOT / "research" / "The-identified-channels-and-archaeological-sites-in-the-present-study-see-also-Fig-1.jpeg"
@@ -320,91 +432,54 @@ def length_m(points):
     return sum(math.dist(a, b) for a, b in zip(points, points[1:]))
 
 
-def accept(points, accepted_lines, limit):
-    samples = densify(points, 120.0)
-    return sum(near(sample, accepted_lines, limit) for sample in samples) < 0.7 * len(samples)
-
-
 def main():
-    told = json.loads((ROOT / "tools" / "data" / "uruk_larsa_canals.json").read_text(encoding="utf-8"))["polylines"]
-    accepted_lines = [[tuple(p) for p in line["points"]] for line in told]
-    # panel A of Fig. 6: the network of our time
+    # panel A of Fig. 6: the network of our time, one connected system
     image = np.array(Image.open(FIGURE).convert("L")).astype(int)
-    skeleton, thickness = extract(image, A)
-    panel_a = []
-    for line in trace(skeleton, thickness):
-        panel_a.append(([local(A, p) for p in line["px"]], line["thickness_px"]))
-    panel_a_lines = [points for points, _ in panel_a]
-    # Fig. 4: the finer map; a channel counts only where panel A has one (within 700 m)
+    graph, joins, parts, mouths = network(image)
+    lines = []
+    for number, (_, _, data) in enumerate(sorted(graph.edges(data=True), key=lambda e: e[2]["points"][0])):
+        record = {"class_width_m": data["width"], "points": meander(data["points"], number)}
+        if data.get("inferred"):
+            record["inferred_connector"] = True
+        lines.append(record)
+    panel_a_lines = [line["points"] for line in lines]
+    # Fig. 4: the finer map; only what panel A lacks is kept, aside, as the channels of later intervals
     rgb = np.array(Image.open(FIGURE_IDENTIFIED).convert("RGB")).astype(int)
     skeleton, thickness, uruk, larsa = extract_identified(rgb)
     pixel_m = 20900.0 / math.dist(uruk, larsa)      # Uruk to Larsa is 20.9 km: 96.8 m per pixel (the boreholes of the paper agree)
     panel = {"origin": uruk, "m_per_px": pixel_m}
-    lines = trace(skeleton, thickness)
-    lines.sort(key=lambda line: -length_m([local(panel, p) for p in line["px"]]))
-    lacking, later, dropped = [], [], {"twin": 0, "told": 0, "panel A only": 0}
-    for line in lines:
+    later = []
+    for line in trace(skeleton, thickness):
         points = [local(panel, p) for p in line["px"]]
-        if length_m(points) < 600.0:
-            continue
-        record = {"class_width_m": width_class(line["thickness_px"]), "points": [[round(x, 1), round(z, 1)] for x, z in points]}
         samples = densify(points, 120.0)
-        in_a = sum(near(sample, panel_a_lines, DEDUP_M) for sample in samples) >= 0.6 * len(samples)
-        if not in_a:
-            later.append(record)                      # a channel of a later interval (B, C or D of the figure)
-            continue
-        if not accept(points, accepted_lines, DEDUP_M * 0.35):
-            dropped["twin"] += 1
-            continue
-        accepted_lines.append(points)
-        lacking.append(record)
-    # panel A itself: what the finer map and the survey do not have
-    for points, thick in panel_a:
-        if not accept(points, accepted_lines, DEDUP_M):
-            dropped["told"] += 1
-            continue
-        dropped["panel A only"] += 1
-        accepted_lines.append(points)
-        lacking.append({"class_width_m": width_class(thick), "points": [[round(x, 1), round(z, 1)] for x, z in points]})
+        if length_m(points) >= 600.0 and sum(near(s, panel_a_lines, DEDUP_M) for s in samples) < 0.6 * len(samples):
+            later.append({"class_width_m": width_class(line["thickness_px"]), "points": [[round(x, 1), round(z, 1)] for x, z in points]})
     result = {"earlier": [], "later": later}
     skeleton, thickness = extract(image, B)
     for line in trace(skeleton, thickness):
         result["earlier"].append({"class_width_m": width_class(line["thickness_px"]),
                                   "points": [[round(x, 1), round(z, 1)] for x, z in (local(B, p) for p in line["px"])]})
-    # The paper figures were digitised as separate short strokes. Rejoin neighbouring
-    # endpoints before publishing both the overview vectors and local terrain raster.
-    lacking = [{**line, "points": meander(line["points"], number)} for number, line in enumerate(lacking)]
-    connectors = connect_near_endpoints(lacking)
-    connectors.extend(connect_ends_to_network(lacking + connectors))
-    for points in MANUAL_CONNECTORS:
-        connectors.append({"class_width_m": 10.0, "points": points,
-                           "inferred_connector": True})
 
-    # Tie the few channel mouths that the source map places on the Euphrates itself.
-    # Work in the same east/south metre frame used by the local map.
+    # Tie the channel mouths that the source map places on the Euphrates itself.
     euphrates = yaml.safe_load((ROOT / "rivers" / "euphrates.yaml").read_text(encoding="utf-8"))["points"]
     river = [((lon - ANCHOR[1]) * 111320.0 * math.cos(math.radians(ANCHOR[0])),
               (ANCHOR[0] - lat) * 110574.0) for lat, lon, _width in euphrates]
-    for index, line in enumerate(lacking):
-        for endpoint in (line["points"][0], line["points"][-1]):
-            candidates = []
-            for a, b in zip(river, river[1:]):
-                dx, dz = b[0] - a[0], b[1] - a[1]
-                t = max(0.0, min(1.0, ((endpoint[0] - a[0]) * dx + (endpoint[1] - a[1]) * dz) /
-                                       (dx * dx + dz * dz or 1.0)))
-                target = [a[0] + t * dx, a[1] + t * dz]
-                candidates.append((math.dist(endpoint, target), target))
-            distance, target = min(candidates, key=lambda item: item[0])
-            if 1.0 < distance <= 180.0:
-                connectors.append({"class_width_m": min(line["class_width_m"], 20.0),
-                                   "points": [endpoint, [round(target[0], 1), round(target[1], 1)]],
-                                   "inferred_connector": True})
-    for line in connectors:
-        line["points"] = meander(line["points"], len(lacking) + len(connectors), step=25.0)
-    lacking.extend(connectors)
+    for node in [n for n in graph if graph.degree(n) == 1 and not str(n).startswith("ring")]:
+        end = graph.nodes[node]["pos"]
+        candidates = []
+        for a, b in zip(river, river[1:]):
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            t = max(0.0, min(1.0, ((end[0] - a[0]) * dx + (end[1] - a[1]) * dz) / (dx * dx + dz * dz or 1.0)))
+            target = (a[0] + t * dx, a[1] + t * dz)
+            candidates.append((math.dist(end, target), target))
+        distance, target = min(candidates, key=lambda item: item[0])
+        if 1.0 < distance <= 400.0:
+            lines.append({"class_width_m": 10.0, "points": meander([end, target], len(lines), step=25.0), "inferred_connector": True})
+    lacking = lines
+    connectors = [line for line in lines if line.get("inferred_connector")]
     result["polylines"] = lacking
-    result["description"] = ("The channels of the network of the time of Gilgamesh (Fig. 6 A of Jotheri et al. 2018, in the finer drawing of "
-                             "its Fig. 4) not yet told by the survey canals (tools/digitize_channel_network.py): metres east (x) and south "
+    result["description"] = ("The channel network of the time of Gilgamesh (Fig. 6 A of Jotheri et al. 2018) "
+                             "(tools/digitize_channel_network.py): metres east (x) and south "
                              "(z) of Uruk's tell. 'earlier' is panel B (a later interval), 'later' the channels of Fig. 4 that panel A lacks; "
                              "neither is laid.")
     (ROOT / "tools" / "data" / "uruk_region_network.json").write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
@@ -429,8 +504,9 @@ def main():
     for number, chunk in enumerate(chunks, 1):
         (out / ("uruk_region_network_%02d.yaml" % number)).write_text(header + "".join(chunk), encoding="utf-8")
     total = sum(length_m([tuple(p) for p in l["points"]]) for l in lacking) / 1000.0
-    print("%d lines laid (%.0f km, %d points; %d joins); %s; later-interval channels kept aside: %d; panel B: %d lines"
-          % (len(lacking), total, sum(len(l["points"]) for l in lacking), len(connectors), dropped, len(later), len(result["earlier"])))
+    print("%d lines laid (%.0f km, %d points; %d inferred); network in %d part(s), %d gaps closed, %d city mouths; "
+          "later-interval channels kept aside: %d; panel B: %d lines"
+          % (len(lacking), total, sum(len(l["points"]) for l in lacking), len(connectors), parts, joins, mouths, len(later), len(result["earlier"])))
 
 
 if __name__ == "__main__":

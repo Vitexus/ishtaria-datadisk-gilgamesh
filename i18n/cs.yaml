@@ -336,7 +336,7 @@ uruk_merchant.greet: "Vítej u mého stánku, příteli. Mám zboží z celé Me
 uruk_merchant.ask_goods: Ptej se na své zboží
 uruk_merchant.ask_trade: Ptej se na obchod
 uruk_merchant.leave: Podívám se jinam.
-uruk_merchant.goods: "Mám jemné lněné tkaniny z Ur, lapis lazuli z Maganu, cedrové dřevo z lesa a koření z Meluhhy. Vše nejlepší zboží známého světa."
+uruk_merchant.goods: "Mám jemné plátno z Uru, lapis lazuli z dalekých hor na východě, měď z Maganu, cedr z lesů a karneol z Meluhhy. Vše nejlepší zboží známého světa."
 uruk_merchant.trade: "Obchod je životadní silou Uruku. Přijímám obilí, vlnu, kov a jakékoli jemné řemeslné výrobky. Váha musí být vždy spravedlivá, neboť bohové dohlíží na poctivé obchodování."
 
 # Hrnčířův dialog
@@ -1663,15 +1663,6 @@ place.ishtar_ziggurat_top: "Vrchol Ištařina stupňovitého chrámu"
 quest.hunter.seek_king_palace: "Král sídlí ve svém paláci: najdi velký palác Uruku, severovýchodně od posvátného okrsku, a pověz Gilgamešovi o divokém muži."
 uruk_merchant.ask_king: "Kde najdu krále?"
 uruk_merchant.king: "Gilgameš? Soudí a vládne ve svém paláci, severovýchodně od posvátného okrsku. Nemůžeš ho minout: největší střecha v Uruku a stráže u každých dveří. Dávej tam pozor na jazyk."
-# BEGIN roads (written by tools/build_roads.py; do not edit)
-place.hunter_road_join: "Křižovatka s cestou od Uruku"
-place.uruk_gate_north: "Severní brána Uruku"
-place.uruk_gate_northwest: "Severozápadní brána Uruku"
-place.uruk_gate_river: "Říční brána Uruku"
-place.uruk_gate_southwest: "Jihozápadní brána Uruku"
-place.uruk_gate_west: "Západní brána Uruku"
-# END roads
-
 # BEGIN uruk life (written by tools/build_population.py; do not edit)
 place.uruk_carters_yard: "Povoznický dvůr"
 place.uruk_home: "Dům v Uruku"
@@ -1727,3 +1718,28 @@ npc.legend_elder: "Strážce tabulek"
 quest.tablets.search: "Najdi a přečti všech dvanáct tabulek eposu o Gilgamešovi."
 quest.tablets.title: "Dvanáct tabulek"
 # END Gilgamesh tablet trail
+
+# Trade roads of the Uruk period (research/TRADE.md)
+npc.susa_carter: "Vozka ze súské cesty"
+npc.susa_carter.bio: "Jezdí s volským povozem po prvním úseku cesty, která vede k Súsám a do hor."
+susa_carter.greet: "„Voli jsou pomalí, cesta dlouhá. Pokoj tobě.“"
+susa_carter.ask_load: "Co vezeš?"
+susa_carter.load: "„Tam plátno a ječmen, zpátky kámen a asfalt. Jedu jen k dalším lidem a ti to nesou dál. Celou cestu až do hor neujde nikdo.“"
+susa_carter.leave: "Jdi v pokoji."
+uruk_merchant.ask_roads: "Kterými cestami sem zboží chodí?"
+uruk_merchant.roads: "„Nejdřív proti proudu: čluny a říční stanice sahají daleko na sever, k Mari a ještě dál, a po souši k Ninive a do stepi. Na východě leží Súsy a za nimi cesty stoupají na náhorní plošinu. Než náklad dorazí k mému stánku, mnohokrát změní majitele a s ním putují dovednosti, pečetidla i příběhy.“"
+knowledge.trade_roads.title: "Cesty urukských obchodníků"
+knowledge.trade_roads.text: "V urukském období (asi 3900–3000 př. n. l.) se směna nejprve držela Tigridu a Eufratu, od sídla k sídlu a od brodu k brodu. Po roce 3600 př. n. l. přibývaly pozemní cesty a kolem nich vznikaly regionální celky; v letech 3300–3000 sahaly spoje do severní Sýrie a na íránskou plošinu. Putoval asfalt, kámen a kovy a s nimi nástroje, pečetidla a znalosti, aniž by byly doklady o formálních trzích a cenách. Červené čáry jsou koridory vymodelované Benatim a kolegy (2026), ne vykopané cesty, a jsou o několik století starší než Gilgameš."
+knowledge.trade_roads.credit: "Vlastní mapa datadisku (CC BY-SA 4.0); trasy obkresleny podle Benati et al., Science Advances 2026, doi:10.1126/sciadv.aee5162."
+
+# BEGIN roads (written by tools/build_roads.py; do not edit)
+place.hunter_road_join: "Křižovatka s cestou od Uruku"
+place.susa_ferry: "Přívoz přes Eufrat"
+place.susa_landing: "Přístaviště na cestě do Sús"
+place.susa_road: "Cesta do Sús"
+place.uruk_gate_north: "Severní brána Uruku"
+place.uruk_gate_northwest: "Severozápadní brána Uruku"
+place.uruk_gate_river: "Říční brána Uruku"
+place.uruk_gate_southwest: "Jihozápadní brána Uruku"
+place.uruk_gate_west: "Západní brána Uruku"
+# END roads

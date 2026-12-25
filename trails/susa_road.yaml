@@ -1,0 +1,7 @@
+# The first stretch of the trade road from Uruk to Susa (written by tools/build_roads.py; do not edit), laid leg by leg by the server.
+id: susa_road
+places: [susa_road_landing, susa_road_1, susa_road_2]
+start_clearance_m: 10
+end_clearance_m: 5
+# A worn field track of ox carts (tools/build_cart_track.py), 4 m of it at every step, instead of stepping stones.
+model: media/models/architecture/cart_track.glb

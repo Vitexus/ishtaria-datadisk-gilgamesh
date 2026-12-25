@@ -22,6 +22,12 @@ nodes:
   explain_trade:
     text_key: uruk_merchant.trade
     choices:
+      - {text_key: uruk_merchant.ask_roads, goto: roads}
+      - {text_key: uruk_merchant.leave}
+
+  roads:
+    text_key: uruk_merchant.roads
+    choices:
       - {text_key: uruk_merchant.leave}
 
   # Where the king is found: of the market only the merchant knows the way. Whoever asks learns it and the palace stays on the

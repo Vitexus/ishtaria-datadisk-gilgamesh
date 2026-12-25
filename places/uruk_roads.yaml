@@ -47,3 +47,42 @@
   locate: {from: uruk, bearing_deg: 327.95, distance_m: 1416.9, tolerance_m: 0}
   requires:
     max_slope_deg: 45
+
+- id: susa_road_landing
+  kind: landmark
+  name_key: place.susa_landing
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 61.28, distance_m: 1981.6, tolerance_m: 0}
+  requires:
+    max_slope_deg: 45
+
+- id: susa_road_1
+  kind: landmark
+  name_key: place.susa_road
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 65.60, distance_m: 4571.7, tolerance_m: 300}
+  requires:
+    max_slope_deg: 45
+
+- id: susa_road_2
+  kind: landmark
+  name_key: place.susa_road
+  radius_m: 6
+  locate: {from: uruk, bearing_deg: 66.79, distance_m: 7169.0, tolerance_m: 300}
+  requires:
+    max_slope_deg: 45
+
+- id: susa_ferry_boat
+  kind: landmark
+  name_key: place.susa_ferry
+  radius_m: 8
+  locate: {from: uruk, bearing_deg: 60.00, distance_m: 1697.6, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/pers_fishship.glb
+    scale_m: 0.70
+    yaw_deg: 0
+    visible_m: 1200
+    on_water: true
+    vehicle: {speed_m_s: 2.5, clip: Row}
+  requires:
+    max_slope_deg: 45
