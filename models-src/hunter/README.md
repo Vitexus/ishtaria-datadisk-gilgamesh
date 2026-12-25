@@ -53,6 +53,10 @@ Full rebuild (skinning must put A-pose hands on the arms, not the skirt — see 
     blender -b --python models-src/hunter/retarget_clips.py -- models-src/hunter/hunter_rodin_raw.glb media/models/hunter.glb media/models/hunter.glb \
         models-src/hunter/hunter_swim_clip.glb
     blender -b --python models-src/hunter/gait.py -- media/models/hunter.glb media/models/hunter.glb
+    python3 models-src/hunter/fix_arm_weights.py media/models/hunter.glb
+
+`fix_arm_weights.py` runs last: the tunic's folds above the belt came out skinned to the arms, so a raised arm (the
+client's axe swing) drew the cloth after it. It rewrites only the joint and weight data of the finished file.
 
 Re-run a figure's clips: `blender -b --python models-src/retarget_ambient.py -- models-src/<npc>/<npc>_rodin_raw.glb media/models/<npc>.glb
 media/models/<npc>.glb models-src/clipmaps/<npc>.json world` (replaces the clips of the clipmap, keeps the others).
