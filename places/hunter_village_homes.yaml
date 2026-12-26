@@ -4,7 +4,7 @@
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 2.25, distance_m: 31.26, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 13.48, distance_m: 32.36, tolerance_m: 0}
 
 - id: hunter_home_02
   kind: landmark
@@ -16,19 +16,19 @@
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 71.92, distance_m: 33.93, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 72.73, distance_m: 35.83, tolerance_m: 0}
 
 - id: hunter_home_04
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 102.83, distance_m: 34.94, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 91.76, distance_m: 39.77, tolerance_m: 0}
 
 - id: hunter_home_05
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 148.63, distance_m: 37.76, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 162.13, distance_m: 41.97, tolerance_m: 0}
 
 - id: hunter_home_06
   kind: landmark
@@ -52,13 +52,13 @@
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 283.66, distance_m: 28.77, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 275.30, distance_m: 30.87, tolerance_m: 0}
 
 - id: hunter_home_10
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 324.04, distance_m: 34.65, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 350.02, distance_m: 41.61, tolerance_m: 0}
 
 - id: hunter_home_11
   kind: landmark
@@ -76,13 +76,13 @@
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 112.53, distance_m: 56.23, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 107.49, distance_m: 57.27, tolerance_m: 0}
 
 - id: hunter_home_14
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 165.71, distance_m: 64.92, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 166.07, distance_m: 66.86, tolerance_m: 0}
 
 - id: hunter_home_15
   kind: landmark
@@ -100,5 +100,5 @@
   kind: landmark
   name_key: place.hunter_home
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 329.94, distance_m: 56.44, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 341.65, distance_m: 67.02, tolerance_m: 0}
 

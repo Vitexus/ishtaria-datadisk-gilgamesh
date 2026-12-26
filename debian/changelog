@@ -1,3 +1,14 @@
+ishtaria-datadisk-gilgamesh (0.5.3-1) unstable; urgency=medium
+
+  * Uruk city canals of 3 m and wider are carved into the terrain with water;
+    stone bridges span them and can be walked over.
+  * Uruk canal network, fields and trade roads added.
+  * Hunter village houses moved out of the canal, wooden footbridges added.
+  * Hunter model: better tunic arm weights, custom walk and jog, right hand
+    grip.
+
+ -- Vítězslav Dvořák <cybervitexus@gmail.com>  Sat, 26 Dec 2026 12:00:00 +0100
+
 ishtaria-datadisk-gilgamesh (0.5.2-1) unstable; urgency=medium
 
   * Move tablet clues along the Gilgamesh route and reveal the next site

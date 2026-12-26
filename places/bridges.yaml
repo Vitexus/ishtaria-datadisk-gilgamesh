@@ -9,8 +9,11 @@
   locate: {from: uruk, bearing_deg: 173.210, distance_m: 617.55, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 281.31
+    yaw_deg: 78.69
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -22,8 +25,11 @@
   locate: {from: uruk, bearing_deg: 164.465, distance_m: 415.35, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 277.82
+    yaw_deg: 82.18
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -35,8 +41,11 @@
   locate: {from: uruk, bearing_deg: 8.257, distance_m: 452.89, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 73.30
+    yaw_deg: 286.70
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -48,8 +57,11 @@
   locate: {from: uruk, bearing_deg: 2.468, distance_m: 435.63, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 40.10
+    yaw_deg: 319.90
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -61,8 +73,11 @@
   locate: {from: uruk, bearing_deg: 227.883, distance_m: 497.38, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 317.49
+    yaw_deg: 42.51
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -74,8 +89,11 @@
   locate: {from: uruk, bearing_deg: 228.258, distance_m: 294.84, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 318.92
+    yaw_deg: 41.08
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -87,8 +105,11 @@
   locate: {from: uruk, bearing_deg: 271.818, distance_m: 435.09, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 348.91
+    yaw_deg: 11.09
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -100,8 +121,11 @@
   locate: {from: uruk, bearing_deg: 161.966, distance_m: 490.76, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 326.31
+    yaw_deg: 33.69
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -113,8 +137,11 @@
   locate: {from: uruk, bearing_deg: 260.934, distance_m: 383.65, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 163.74
+    yaw_deg: 196.26
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -126,8 +153,11 @@
   locate: {from: uruk, bearing_deg: 251.412, distance_m: 337.04, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 342.30
+    yaw_deg: 17.70
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -139,8 +169,11 @@
   locate: {from: uruk, bearing_deg: 350.790, distance_m: 416.57, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 220.10
+    yaw_deg: 139.90
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -152,8 +185,11 @@
   locate: {from: uruk, bearing_deg: 244.656, distance_m: 318.19, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 145.67
+    yaw_deg: 214.33
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -165,8 +201,11 @@
   locate: {from: uruk, bearing_deg: 221.724, distance_m: 290.11, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 153.95
+    yaw_deg: 206.05
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -178,8 +217,11 @@
   locate: {from: uruk, bearing_deg: 39.812, distance_m: 719.47, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 31.16
+    yaw_deg: 328.84
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -191,8 +233,11 @@
   locate: {from: uruk, bearing_deg: 33.381, distance_m: 626.57, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 61.39
+    yaw_deg: 298.61
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -204,8 +249,11 @@
   locate: {from: uruk, bearing_deg: 26.633, distance_m: 557.45, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 57.26
+    yaw_deg: 302.74
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -217,8 +265,11 @@
   locate: {from: uruk, bearing_deg: 321.687, distance_m: 437.65, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 128.48
+    yaw_deg: 231.52
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -230,8 +281,11 @@
   locate: {from: uruk, bearing_deg: 310.826, distance_m: 473.14, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 100.41
+    yaw_deg: 259.59
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -243,8 +297,11 @@
   locate: {from: uruk, bearing_deg: 317.118, distance_m: 450.27, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 272.29
+    yaw_deg: 87.71
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -256,8 +313,11 @@
   locate: {from: uruk, bearing_deg: 165.814, distance_m: 403.49, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 174.29
+    yaw_deg: 185.71
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -269,8 +329,11 @@
   locate: {from: uruk, bearing_deg: 286.556, distance_m: 607.34, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 244.98
+    yaw_deg: 115.02
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -282,8 +345,11 @@
   locate: {from: uruk, bearing_deg: 252.668, distance_m: 341.40, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 82.03
+    yaw_deg: 277.97
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -295,8 +361,11 @@
   locate: {from: uruk, bearing_deg: 357.862, distance_m: 425.88, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 141.52
+    yaw_deg: 218.48
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -308,8 +377,11 @@
   locate: {from: uruk, bearing_deg: 226.520, distance_m: 571.21, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 42.58
+    yaw_deg: 317.42
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -321,8 +393,11 @@
   locate: {from: uruk, bearing_deg: 233.743, distance_m: 400.57, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 223.36
+    yaw_deg: 136.64
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -334,8 +409,11 @@
   locate: {from: uruk, bearing_deg: 325.616, distance_m: 428.58, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 41.73
+    yaw_deg: 318.27
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -347,8 +425,11 @@
   locate: {from: uruk, bearing_deg: 316.150, distance_m: 453.25, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 11.53
+    yaw_deg: 348.47
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -360,8 +441,11 @@
   locate: {from: uruk, bearing_deg: 277.760, distance_m: 484.24, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 159.04
+    yaw_deg: 200.96
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -373,8 +457,11 @@
   locate: {from: uruk, bearing_deg: 179.061, distance_m: 335.45, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 303.69
+    yaw_deg: 56.31
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -386,8 +473,11 @@
   locate: {from: uruk, bearing_deg: 274.422, distance_m: 454.00, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 80.13
+    yaw_deg: 279.87
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -399,8 +489,11 @@
   locate: {from: uruk, bearing_deg: 304.028, distance_m: 505.37, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 115.35
+    yaw_deg: 244.65
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -412,8 +505,11 @@
   locate: {from: uruk, bearing_deg: 231.739, distance_m: 422.58, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 42.58
+    yaw_deg: 317.42
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -425,8 +521,11 @@
   locate: {from: uruk, bearing_deg: 162.102, distance_m: 500.76, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 46.85
+    yaw_deg: 313.15
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -438,8 +537,11 @@
   locate: {from: uruk, bearing_deg: 37.780, distance_m: 686.58, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 206.05
+    yaw_deg: 153.95
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -451,8 +553,11 @@
   locate: {from: uruk, bearing_deg: 294.561, distance_m: 875.94, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 116.08
+    yaw_deg: 243.92
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -464,8 +569,11 @@
   locate: {from: uruk, bearing_deg: 227.281, distance_m: 841.80, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 40.24
+    yaw_deg: 319.76
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -477,8 +585,11 @@
   locate: {from: uruk, bearing_deg: 189.868, distance_m: 694.35, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 30.34
+    yaw_deg: 329.66
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -490,8 +601,11 @@
   locate: {from: uruk, bearing_deg: 50.451, distance_m: 974.03, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 254.74
+    yaw_deg: 105.26
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -500,11 +614,14 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 232.054, distance_m: 1316.91, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 262.078, distance_m: 1267.08, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 137.42
+    yaw_deg: 280.54
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -513,11 +630,14 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 263.590, distance_m: 1295.20, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 300.275, distance_m: 1283.47, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 168.69
+    yaw_deg: 226.30
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -526,11 +646,14 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 262.078, distance_m: 1267.08, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 232.551, distance_m: 1291.85, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 79.46
+    yaw_deg: 311.53
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -539,11 +662,14 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 300.275, distance_m: 1283.47, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 231.906, distance_m: 1290.70, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 133.70
+    yaw_deg: 312.44
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -552,11 +678,14 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 232.551, distance_m: 1291.85, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 231.544, distance_m: 1290.12, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 48.47
+    yaw_deg: 312.36
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
@@ -565,75 +694,28 @@
   name_key: place.bridge_stone_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 231.906, distance_m: 1290.70, tolerance_m: 0}
-  structure:
-    model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 47.56
-    visible_m: 900
-  requires:
-    max_slope_deg: 45
-
-- id: uruk_bridge_stone_045
-  kind: landmark
-  name_key: place.bridge_stone_0ad
-  parent: uruk
-  radius_m: 8
-  locate: {from: uruk, bearing_deg: 231.544, distance_m: 1290.12, tolerance_m: 0}
-  structure:
-    model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 47.64
-    visible_m: 900
-  requires:
-    max_slope_deg: 45
-
-- id: uruk_bridge_stone_046
-  kind: landmark
-  name_key: place.bridge_stone_0ad
-  parent: uruk
-  radius_m: 8
   locate: {from: uruk, bearing_deg: 56.438, distance_m: 1234.89, tolerance_m: 0}
   structure:
     model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 252.35
+    yaw_deg: 107.65
     visible_m: 900
+    sink_m: 2.35
+    ground_m: [-7, 0]
+    deck: {length_m: 13, width_m: 3}
   requires:
     max_slope_deg: 45
 
-- id: uruk_bridge_stone_047
+- id: uruk_bridge_wood_045
   kind: landmark
-  name_key: place.bridge_stone_0ad
+  name_key: place.bridge_wood_0ad
   parent: uruk
   radius_m: 8
-  locate: {from: uruk, bearing_deg: 242.643, distance_m: 1110.05, tolerance_m: 0}
+  locate: {from: uruk, bearing_deg: 65.831, distance_m: 4917.13, tolerance_m: 0}
   structure:
-    model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 265.69
+    model: media/models/architecture/zeroad/bridge_wooden.glb
+    yaw_deg: 21.12
     visible_m: 900
-  requires:
-    max_slope_deg: 45
-
-- id: uruk_bridge_stone_048
-  kind: landmark
-  name_key: place.bridge_stone_0ad
-  parent: uruk
-  radius_m: 8
-  locate: {from: uruk, bearing_deg: 297.960, distance_m: 967.88, tolerance_m: 0}
-  structure:
-    model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 219.91
-    visible_m: 900
-  requires:
-    max_slope_deg: 45
-
-- id: uruk_bridge_stone_049
-  kind: landmark
-  name_key: place.bridge_stone_0ad
-  parent: uruk
-  radius_m: 8
-  locate: {from: uruk, bearing_deg: 246.328, distance_m: 1205.75, tolerance_m: 0}
-  structure:
-    model: media/models/architecture/zeroad/bridge_stone.glb
-    yaw_deg: 43.07
-    visible_m: 900
+    ground_m: [-7, 0]
+    deck: {length_m: 14, width_m: 3}
   requires:
     max_slope_deg: 45

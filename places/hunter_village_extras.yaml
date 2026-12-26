@@ -4,7 +4,7 @@
   kind: landmark
   name_key: place.hunter_village_trader
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 71.92, distance_m: 34.03, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 72.73, distance_m: 35.93, tolerance_m: 0}
   requires:
     max_slope_deg: 45
 
@@ -12,7 +12,7 @@
   kind: landmark
   name_key: place.hunter_village_well
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 120.96, distance_m: 5.83, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 226.70, distance_m: 17.61, tolerance_m: 0}
   structure:
     model: media/models/architecture/uruk_well.glb
     visible_m: 500
@@ -23,10 +23,10 @@
   kind: landmark
   name_key: place.hunter_village_stall
   radius_m: 4
-  locate: {from: hunter_village, bearing_deg: 76.63, distance_m: 34.14, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 77.19, distance_m: 36.04, tolerance_m: 0}
   structure:
     model: media/models/architecture/village_stall.glb
-    yaw_deg: 256.6
+    yaw_deg: 257.2
     visible_m: 500
   requires:
     max_slope_deg: 45
@@ -35,6 +35,6 @@
   kind: landmark
   name_key: place.hunter_village_gate
   radius_m: 3
-  locate: {from: hunter_village, bearing_deg: 126.70, distance_m: 97.53, tolerance_m: 0}
+  locate: {from: hunter_village, bearing_deg: 122.70, distance_m: 99.47, tolerance_m: 0}
   requires:
     max_slope_deg: 45

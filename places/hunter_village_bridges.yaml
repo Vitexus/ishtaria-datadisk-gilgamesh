@@ -1,0 +1,44 @@
+# The wooden bridges over the canal in the old father's village (written by tools/build_village.py; do not edit).
+
+- id: hunter_village_bridge_1
+  kind: landmark
+  name_key: place.hunter_village_bridge
+  radius_m: 4
+  locate: {from: hunter_village, bearing_deg: 316.88, distance_m: 56.04, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/village_bridge.glb
+    yaw_deg: 41.3
+    ground_m: [-22, 0]
+    deck: {length_m: 44, width_m: 4}
+    visible_m: 900
+  requires:
+    max_slope_deg: 45
+
+- id: hunter_village_bridge_2
+  kind: landmark
+  name_key: place.hunter_village_bridge
+  radius_m: 4
+  locate: {from: hunter_village, bearing_deg: 100.35, distance_m: 10.10, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/village_bridge.glb
+    yaw_deg: 41.3
+    ground_m: [-22, 0]
+    deck: {length_m: 44, width_m: 4}
+    visible_m: 900
+  requires:
+    max_slope_deg: 45
+
+- id: hunter_village_bridge_3
+  kind: landmark
+  name_key: place.hunter_village_bridge
+  radius_m: 4
+  locate: {from: hunter_village, bearing_deg: 134.07, distance_m: 72.10, tolerance_m: 0}
+  structure:
+    model: media/models/architecture/zeroad/village_bridge.glb
+    yaw_deg: 41.3
+    ground_m: [-22, 0]
+    deck: {length_m: 44, width_m: 4}
+    visible_m: 900
+  requires:
+    max_slope_deg: 45
+

@@ -2,142 +2,129 @@
 # do not edit). Format: ishtaria-protocol schemas/datadisk.schema.json, $defs/buildings.
 place: hunter_village
 items:
-  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 1.57, z: -39.91, yaw_deg: 176.4, scale: [0.908, 0.728, 0.809], footprint: [12.29, 12.37], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 9.57, z: -39.91, yaw_deg: 187.7, scale: [0.908, 0.728, 0.809], footprint: [12.29, 12.37], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_d.glb, x: 22.38, z: -30.83, yaw_deg: 208.2, scale: [0.777, 0.699, 0.818], footprint: [10.48, 11.08], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 39.91, z: -13.03, yaw_deg: 257.0, scale: [0.782, 0.641, 0.726], footprint: [10.59, 11.12], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: 42.01, z: 9.57, yaw_deg: 276.6, scale: [0.956, 0.759, 0.833], footprint: [12.90, 11.28], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: 23.82, z: 39.07, yaw_deg: 332.8, scale: [0.821, 0.694, 0.811], footprint: [11.08, 10.99], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 41.91, z: -13.03, yaw_deg: 257.8, scale: [0.782, 0.641, 0.726], footprint: [10.59, 11.12], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: 47.88, z: 1.47, yaw_deg: 265.6, scale: [0.956, 0.759, 0.833], footprint: [12.90, 11.28], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: 15.34, z: 47.55, yaw_deg: 346.2, scale: [0.821, 0.694, 0.811], footprint: [11.08, 10.99], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_d.glb, x: -0.04, z: 47.57, yaw_deg: 4.0, scale: [0.897, 0.760, 0.892], footprint: [12.10, 12.08], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_d.glb, x: -26.43, z: 37.50, yaw_deg: 34.4, scale: [0.808, 0.742, 0.942], footprint: [10.90, 12.76], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_d.glb, x: -43.31, z: 12.11, yaw_deg: 78.8, scale: [0.975, 0.825, 0.966], footprint: [13.15, 13.08], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: -36.43, z: -8.86, yaw_deg: 109.0, scale: [0.904, 0.729, 0.813], footprint: [12.23, 12.44], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: -25.30, z: -34.87, yaw_deg: 146.3, scale: [0.828, 0.724, 0.876], footprint: [11.16, 11.86], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: -39.43, z: -3.66, yaw_deg: 100.6, scale: [0.904, 0.729, 0.813], footprint: [12.23, 12.44], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_d.glb, x: -8.67, z: -49.28, yaw_deg: 172.3, scale: [0.828, 0.724, 0.876], footprint: [11.16, 11.86], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 20.91, z: -64.96, yaw_deg: 198.7, scale: [0.990, 0.895, 1.121], footprint: [13.40, 17.16], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_a.glb, x: 70.94, z: -16.71, yaw_deg: 256.2, scale: [0.989, 0.829, 0.962], footprint: [16.42, 15.43], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_b.glb, x: 61.55, z: 25.54, yaw_deg: 293.8, scale: [1.022, 0.862, 1.006], footprint: [15.79, 15.82], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 18.63, z: 73.14, yaw_deg: 349.4, scale: [1.126, 0.925, 1.052], footprint: [15.24, 16.10], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_b.glb, x: 64.55, z: 20.34, yaw_deg: 288.8, scale: [1.022, 0.862, 1.006], footprint: [15.79, 15.82], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_c.glb, x: 18.63, z: 75.14, yaw_deg: 349.8, scale: [1.126, 0.925, 1.052], footprint: [15.24, 16.10], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_c.glb, x: -47.61, z: 55.00, yaw_deg: 41.8, scale: [1.095, 0.859, 0.931], footprint: [14.83, 14.25], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_house_b.glb, x: -66.53, z: -5.53, yaw_deg: 99.6, scale: [0.926, 0.788, 0.929], footprint: [14.32, 14.60], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_house_a.glb, x: -33.20, z: -57.37, yaw_deg: 151.9, scale: [0.971, 0.802, 0.916], footprint: [16.11, 14.70], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_house_a.glb, x: -24.20, z: -72.96, yaw_deg: 163.6, scale: [0.971, 0.802, 0.916], footprint: [16.11, 14.70], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_workshop.glb, x: -67.20, z: 50.40, yaw_deg: 55.8, scale: [0.656, 0.494, 0.516], footprint: [18.00, 14.40], sink_m: 3.6}
-  - {model: media/models/architecture/zeroad/pers_storehouse.glb, x: 69.60, z: 48.00, yaw_deg: 304.9, scale: [1.005, 0.917, 1.157], footprint: [12.00, 14.40], sink_m: 3.6}
+  - {model: media/models/architecture/zeroad/pers_storehouse.glb, x: 83.60, z: 48.00, yaw_deg: 300.2, scale: [1.005, 0.917, 1.157], footprint: [12.00, 14.40], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_farmstead.glb, x: 9.60, z: 110.40, yaw_deg: 353.5, scale: [1.050, 1.029, 1.394], footprint: [19.20, 19.20], sink_m: 3.6}
   - {model: media/models/architecture/zeroad/pers_corral.glb, x: -80.00, z: -30.00, yaw_deg: 112.8, scale: [0.836, 0.679, 0.762], footprint: [15.00, 8.00], sink_m: 1}
-  - {model: media/models/architecture/zeroad/palisade_gate_open.glb, x: 78.20, z: 58.28, yaw_deg: 126.7, scale: [0.500, 0.500, 0.500], footprint: [8.46, 2.60], sink_m: 1, passable: true}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 73.07, z: 64.59, yaw_deg: 131.5, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 69.35, z: 68.57, yaw_deg: 134.7, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 67.13, z: 70.74, yaw_deg: 136.5, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 63.08, z: 74.38, yaw_deg: 139.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 58.83, z: 77.79, yaw_deg: 142.9, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 55.31, z: 80.33, yaw_deg: 145.5, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 50.63, z: 83.35, yaw_deg: 148.7, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 44.81, z: 86.62, yaw_deg: 152.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 39.91, z: 88.99, yaw_deg: 155.8, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 35.91, z: 90.68, yaw_deg: 158.4, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 29.62, z: 92.92, yaw_deg: 162.3, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 24.39, z: 94.43, yaw_deg: 165.5, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 20.16, z: 95.42, yaw_deg: 168.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 15.90, z: 96.22, yaw_deg: 170.6, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 11.60, z: 96.83, yaw_deg: 173.2, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 4.95, z: 97.40, yaw_deg: 177.1, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -2.83, z: 97.49, yaw_deg: 181.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -8.27, z: 97.18, yaw_deg: 184.9, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -13.68, z: 96.56, yaw_deg: 188.1, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -21.34, z: 95.16, yaw_deg: 192.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -27.80, z: 93.48, yaw_deg: 196.6, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -33.09, z: 91.74, yaw_deg: 199.8, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -38.27, z: 89.70, yaw_deg: 203.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -44.32, z: 86.88, yaw_deg: 207.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -49.10, z: 84.27, yaw_deg: 210.2, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -51.76, z: 82.66, yaw_deg: 212.1, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -55.39, z: 80.27, yaw_deg: 214.6, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -59.88, z: 76.98, yaw_deg: 217.9, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -64.18, z: 73.44, yaw_deg: 221.2, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -67.38, z: 70.51, yaw_deg: 223.7, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -69.59, z: 68.33, yaw_deg: 225.5, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -72.56, z: 65.16, yaw_deg: 228.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -76.17, z: 60.91, yaw_deg: 231.3, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -78.80, z: 57.46, yaw_deg: 233.9, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -81.88, z: 52.98, yaw_deg: 237.1, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -84.71, z: 48.32, yaw_deg: 240.3, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -86.21, z: 45.60, yaw_deg: 242.1, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -88.62, z: 40.71, yaw_deg: 245.3, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -91.20, z: 34.55, yaw_deg: 249.2, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -93.02, z: 29.29, yaw_deg: 252.5, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -94.54, z: 23.93, yaw_deg: 255.8, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -95.96, z: 17.41, yaw_deg: 259.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -96.93, z: 10.80, yaw_deg: 263.6, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -97.44, z: 4.15, yaw_deg: 267.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -97.52, z: -1.30, yaw_deg: 270.8, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -97.29, z: -6.74, yaw_deg: 274.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -96.77, z: -12.16, yaw_deg: 277.2, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -95.94, z: -17.54, yaw_deg: 280.4, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -94.23, z: -25.14, yaw_deg: 284.9, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -92.29, z: -31.53, yaw_deg: 288.9, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -90.80, z: -35.60, yaw_deg: 291.4, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -88.67, z: -40.61, yaw_deg: 294.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -85.15, z: -47.55, yaw_deg: 299.2, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -81.69, z: -53.27, yaw_deg: 303.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -77.86, z: -58.73, yaw_deg: 307.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -73.66, z: -63.92, yaw_deg: 311.0, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -70.74, z: -67.14, yaw_deg: 313.5, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -68.57, z: -69.36, yaw_deg: 315.3, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -66.32, z: -71.51, yaw_deg: 317.2, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -62.22, z: -75.10, yaw_deg: 320.4, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -57.93, z: -78.45, yaw_deg: 323.6, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -55.40, z: -80.26, yaw_deg: 325.4, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -52.82, z: -81.99, yaw_deg: 327.2, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -48.16, z: -84.81, yaw_deg: 330.4, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -41.24, z: -88.38, yaw_deg: 335.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -35.10, z: -90.99, yaw_deg: 338.9, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -29.85, z: -92.85, yaw_deg: 342.2, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -24.50, z: -94.40, yaw_deg: 345.5, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -19.07, z: -95.64, yaw_deg: 348.7, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -12.48, z: -96.73, yaw_deg: 352.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -4.73, z: -97.41, yaw_deg: 357.2, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 1.95, z: -97.51, yaw_deg: 1.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 8.61, z: -97.15, yaw_deg: 5.1, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 16.33, z: -96.15, yaw_deg: 9.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 23.95, z: -94.54, yaw_deg: 14.2, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 30.36, z: -92.68, yaw_deg: 18.1, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 34.45, z: -91.24, yaw_deg: 20.7, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 38.47, z: -89.62, yaw_deg: 23.2, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 44.52, z: -86.78, yaw_deg: 27.2, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 49.29, z: -84.15, yaw_deg: 30.4, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 53.91, z: -81.27, yaw_deg: 33.6, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 59.35, z: -77.39, yaw_deg: 37.5, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 63.67, z: -73.88, yaw_deg: 40.8, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 68.57, z: -69.35, yaw_deg: 44.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 73.88, z: -63.66, yaw_deg: 49.2, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 78.72, z: -57.57, yaw_deg: 53.8, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 82.48, z: -52.05, yaw_deg: 57.7, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 85.85, z: -46.28, yaw_deg: 61.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 88.81, z: -40.30, yaw_deg: 65.6, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 90.52, z: -36.31, yaw_deg: 68.1, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 91.63, z: -33.41, yaw_deg: 70.0, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 92.65, z: -30.47, yaw_deg: 71.8, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 93.91, z: -26.32, yaw_deg: 74.3, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 95.49, z: -19.83, yaw_deg: 78.3, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 96.77, z: -12.15, yaw_deg: 82.8, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 97.43, z: -4.40, yaw_deg: 87.4, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 97.47, z: 3.38, yaw_deg: 92.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 97.13, z: 8.82, yaw_deg: 95.2, scale: [0.500, 0.500, 0.500], footprint: [3.11, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 96.48, z: 14.23, yaw_deg: 98.4, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 95.04, z: 21.88, yaw_deg: 103.0, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 93.32, z: 28.33, yaw_deg: 106.9, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 91.17, z: 34.65, yaw_deg: 110.8, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 88.58, z: 40.80, yaw_deg: 114.7, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 85.58, z: 46.77, yaw_deg: 118.7, scale: [0.500, 0.500, 0.500], footprint: [7.78, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 82.18, z: 52.51, yaw_deg: 122.6, scale: [0.500, 0.500, 0.500], footprint: [5.57, 2.60], sink_m: 1.7}
-  - {model: media/models/architecture/grain_storage.glb, x: 25.00, z: -10.00, yaw_deg: 250.0, scale: [1.000, 1.000, 1.000], footprint: [6.67, 20.00], sink_m: 0.05}
+  - {model: media/models/architecture/zeroad/palisade_gate_open.glb, x: 83.70, z: 53.74, yaw_deg: 122.7, scale: [0.500, 0.500, 0.500], footprint: [8.46, 2.60], sink_m: 1, passable: true}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 48.02, z: 87.11, yaw_deg: 151.1, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 44.19, z: 89.11, yaw_deg: 153.6, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 38.15, z: 91.86, yaw_deg: 157.4, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 33.09, z: 93.80, yaw_deg: 160.6, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 28.99, z: 95.15, yaw_deg: 163.1, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 24.84, z: 96.32, yaw_deg: 165.5, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 20.64, z: 97.30, yaw_deg: 168.0, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 14.10, z: 98.46, yaw_deg: 171.9, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 6.40, z: 99.26, yaw_deg: 176.3, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 0.99, z: 99.46, yaw_deg: 179.4, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -4.43, z: 99.37, yaw_deg: 182.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -12.14, z: 98.72, yaw_deg: 187.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -18.70, z: 97.69, yaw_deg: 190.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -24.11, z: 96.50, yaw_deg: 194.0, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -29.45, z: 95.01, yaw_deg: 197.2, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -35.72, z: 92.83, yaw_deg: 201.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -40.72, z: 90.75, yaw_deg: 204.2, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -43.52, z: 89.44, yaw_deg: 205.9, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -47.36, z: 87.47, yaw_deg: 208.4, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -52.16, z: 84.70, yaw_deg: 211.6, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -56.79, z: 81.66, yaw_deg: 214.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -60.28, z: 79.12, yaw_deg: 217.3, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -62.71, z: 77.21, yaw_deg: 219.1, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -66.00, z: 74.42, yaw_deg: 221.6, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -70.04, z: 70.63, yaw_deg: 224.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -73.04, z: 67.52, yaw_deg: 227.2, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -76.61, z: 63.44, yaw_deg: 230.4, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -79.95, z: 59.18, yaw_deg: 233.5, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -81.75, z: 56.67, yaw_deg: 235.3, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -84.71, z: 52.13, yaw_deg: 238.4, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -88.00, z: 46.36, yaw_deg: 242.2, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -90.44, z: 41.39, yaw_deg: 245.4, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -92.61, z: 36.30, yaw_deg: 248.6, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -94.82, z: 30.04, yaw_deg: 252.4, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -96.62, z: 23.64, yaw_deg: 256.2, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -97.98, z: 17.14, yaw_deg: 260.1, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -98.77, z: 11.78, yaw_deg: 263.2, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -99.26, z: 6.39, yaw_deg: 266.3, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -99.46, z: 0.98, yaw_deg: 269.4, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -99.37, z: -4.44, yaw_deg: 272.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -98.72, z: -12.15, yaw_deg: 277.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -97.69, z: -18.71, yaw_deg: 280.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -96.79, z: -22.93, yaw_deg: 283.3, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -95.40, z: -28.17, yaw_deg: 286.5, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -92.92, z: -35.50, yaw_deg: 290.9, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -90.34, z: -41.62, yaw_deg: 294.7, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -87.36, z: -47.55, yaw_deg: 298.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -84.00, z: -53.28, yaw_deg: 302.4, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -81.61, z: -56.87, yaw_deg: 304.9, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -79.80, z: -59.38, yaw_deg: 306.7, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: -77.91, z: -61.83, yaw_deg: 308.4, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -45.41, z: -88.50, yaw_deg: 332.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -40.41, z: -90.89, yaw_deg: 336.0, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -35.29, z: -93.00, yaw_deg: 339.2, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -29.01, z: -95.14, yaw_deg: 343.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -21.52, z: -97.11, yaw_deg: 347.5, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: -14.99, z: -98.33, yaw_deg: 351.3, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -8.40, z: -99.11, yaw_deg: 355.2, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: -0.67, z: -99.46, yaw_deg: 359.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 7.07, z: -99.22, yaw_deg: 4.1, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 13.67, z: -98.52, yaw_deg: 7.9, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 17.93, z: -97.84, yaw_deg: 10.4, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 22.16, z: -96.97, yaw_deg: 12.9, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 28.58, z: -95.27, yaw_deg: 16.7, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 33.72, z: -93.58, yaw_deg: 19.8, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 38.77, z: -91.60, yaw_deg: 22.9, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 44.79, z: -88.81, yaw_deg: 26.8, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 49.67, z: -86.18, yaw_deg: 30.0, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 55.31, z: -82.67, yaw_deg: 33.8, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 61.57, z: -78.12, yaw_deg: 38.2, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 67.46, z: -73.10, yaw_deg: 42.7, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 72.18, z: -68.43, yaw_deg: 46.5, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 76.59, z: -63.47, yaw_deg: 50.4, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 80.65, z: -58.22, yaw_deg: 54.2, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 83.10, z: -54.66, yaw_deg: 56.7, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 84.76, z: -52.05, yaw_deg: 58.4, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 86.34, z: -49.39, yaw_deg: 60.2, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 88.40, z: -45.60, yaw_deg: 62.7, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 91.24, z: -39.60, yaw_deg: 66.5, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 94.05, z: -32.39, yaw_deg: 71.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 96.28, z: -24.97, yaw_deg: 75.5, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 97.93, z: -17.41, yaw_deg: 79.9, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_short.glb, x: 98.73, z: -12.05, yaw_deg: 83.0, scale: [0.497, 0.500, 0.500], footprint: [3.09, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 99.24, z: -6.66, yaw_deg: 86.2, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 99.46, z: 1.08, yaw_deg: 90.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 99.17, z: 7.71, yaw_deg: 94.4, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 98.43, z: 14.31, yaw_deg: 98.3, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 97.26, z: 20.84, yaw_deg: 102.1, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 95.65, z: 27.29, yaw_deg: 105.9, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_medium.glb, x: 93.62, z: 33.61, yaw_deg: 109.7, scale: [0.497, 0.500, 0.500], footprint: [5.54, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 91.17, z: 39.78, yaw_deg: 113.6, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/zeroad/palisade_long.glb, x: 87.80, z: 46.75, yaw_deg: 118.0, scale: [0.497, 0.500, 0.500], footprint: [7.74, 2.60], sink_m: 1.7}
+  - {model: media/models/architecture/grain_storage.glb, x: 39.90, z: -33.71, yaw_deg: 250.0, scale: [1.000, 1.000, 1.000], footprint: [6.67, 20.00], sink_m: 0.05}
   - {model: media/models/architecture/orchard_date_a.glb, x: 19.97, z: -113.25, yaw_deg: 10.0, scale: [1.000, 1.000, 1.000], footprint: [9.75, 10.05], sink_m: 0, passable: true}
-  - {model: media/models/architecture/orchard_date_b.glb, x: 88.10, z: 73.92, yaw_deg: 130.0, scale: [1.000, 1.000, 1.000], footprint: [9.75, 10.05], sink_m: 0, passable: true}
+  - {model: media/models/architecture/orchard_date_b.glb, x: 93.75, z: 68.26, yaw_deg: 130.0, scale: [1.000, 1.000, 1.000], footprint: [9.75, 10.05], sink_m: 0, passable: true}
   - {model: media/models/architecture/orchard_date_c.glb, x: -108.06, z: 39.33, yaw_deg: 250.0, scale: [1.000, 1.000, 1.000], footprint: [9.75, 10.05], sink_m: 0, passable: true}
   - {model: media/models/architecture/field_barley_green.glb, x: 18.00, z: -135.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_barley_ripe.glb, x: 30.00, z: -135.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_fallow.glb, x: 42.00, z: -135.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_barley_green.glb, x: 54.00, z: -135.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_barley_green.glb, x: 18.00, z: -147.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_barley_ripe.glb, x: 30.00, z: -147.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_fallow.glb, x: 42.00, z: -147.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
-  - {model: media/models/architecture/field_barley_green.glb, x: 54.00, z: -147.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: 30.00, z: -133.00, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: 38.91, z: -125.49, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: 44.86, z: -114.99, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: 10.61, z: -143.94, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_ripe.glb, x: 23.79, z: -123.82, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_fallow.glb, x: 32.71, z: -116.38, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}
+  - {model: media/models/architecture/field_barley_green.glb, x: 57.14, z: -176.84, yaw_deg: 0.0, scale: [1.000, 1.000, 1.000], footprint: [10.00, 10.00], sink_m: 0.05, passable: true}

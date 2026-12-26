@@ -80,6 +80,7 @@ def place_positions():
         if isinstance(items, list):
             places.update({item["id"]: item for item in items if isinstance(item, dict) and item.get("id")})
     anchor = places["uruk"]["geo"]
+    place_positions.anchor = (anchor["latitude_deg"], anchor["longitude_deg"])
     lat0, lon0 = math.radians(anchor["latitude_deg"]), math.radians(anchor["longitude_deg"])
     cache = {}
 
@@ -121,10 +122,35 @@ def trail_crossings():
     return intersections(paths, water)
 
 
+# What the canal must not run over; there it goes under the ground, as through a culvert: the city's land gates and
+# these places of the datadisk. The clearance is the carved reach of the canal and CULVERT_M more.
+CULVERTS = ("uruk_quarter_17", "uruk_well_15", "lamassu_gate_west", "lamassu_gate_southwest", "uruk_gate_west",
+            "uruk_gate_southwest")
+CULVERT_M = 4.0
+
+
+def culverts(plan):
+    points = [tuple(gate["pos"]) for gate in plan["gates"] if gate["name"] not in ("river", "water")]
+    for path in sorted(glob.glob(os.path.join(ROOT, "places", "*.yaml"))):
+        with open(path, encoding="utf-8") as handle:
+            for place in yaml.safe_load(handle) or []:
+                if place["id"] in CULVERTS:
+                    distance, bearing = place["locate"]["distance_m"], math.radians(place["locate"]["bearing_deg"])
+                    points.append((distance * math.sin(bearing), -distance * math.cos(bearing)))
+    return points
+
+
+def under_ground(point, width, covered):
+    """Whether a canal of this width goes under the ground at the point."""
+    return any(math.dist(point, at) < width / 1.3 + CULVERT_M for at in covered)
+
+
 def city_crossings():
     plan = json.load(open(os.path.join(ROOT, "tools", "data", "uruk_city.json"), encoding="utf-8"))
     paths = [(street["name"], street["pts"]) for street in plan["streets"]]
-    water = [(index, canal["pts"], float(canal["width"])) for index, canal in enumerate(plan["canals"])]
+    # Only the canals the terrain has (tools/build_city_canals.py); a bridge over a ditch that is only on the map
+    # would stand on a dry street.
+    water = [(index, canal["pts"], float(canal["width"])) for index, canal in enumerate(plan["canals"]) if canal["width"] >= 3.0]
     crossings = intersections(paths, water)
     # Keep the three surveyed crossings already documented for the wall road,
     # the middle quarters, and the Processional Way, even where their road line
@@ -135,6 +161,8 @@ def city_crossings():
         "processional_way": (113, (25.1, 1052.6)),
     }
     for path_id, (canal_id, near) in sites.items():
+        if plan["canals"][canal_id]["width"] < 3.0:
+            continue
         points = plan["canals"][canal_id]["pts"]
         index = min(range(len(points)), key=lambda i: math.hypot(points[i][0] - near[0], points[i][1] - near[1]))
         a, b = points[max(0, index - 2)], points[min(len(points) - 1, index + 2)]
@@ -142,7 +170,8 @@ def city_crossings():
         length = math.hypot(*flow)
         road = (flow[1] / length, -flow[0] / length)
         crossings.append((tuple(points[index]), road, float(plan["canals"][canal_id]["width"]), path_id, canal_id))
-    return crossings
+    covered = culverts(plan)
+    return [crossing for crossing in crossings if not under_ground(crossing[0], crossing[2], covered)]
 
 
 def locate(point):
@@ -165,8 +194,8 @@ def write_places():
         ident = "uruk_bridge_%s_%03d" % (kind, number)
         name = "place.bridge_stone_0ad" if kind == "stone" else "place.bridge_wood_0ad"
         model = "bridge_stone" if kind == "stone" else "bridge_wooden"
-        # Model length runs along +X. Uruk's plan uses +Z south; structure yaw uses +Z north.
-        yaw = math.degrees(math.atan2(road[1], road[0])) % 360.0
+        # Model length runs along +X. Uruk's plan uses +Z south; a yaw turns +X counter-clockwise, towards north (-Z).
+        yaw = math.degrees(math.atan2(-road[1], road[0])) % 360.0
         lines += [
             "- id: %s" % ident,
             "  kind: landmark",
@@ -178,6 +207,15 @@ def write_places():
             "    model: media/models/architecture/zeroad/%s.glb" % model,
             "    yaw_deg: %.2f" % yaw,
             "    visible_m: 900",
+        ]
+        if kind == "stone":
+            # The deck (2.4 m above the model's foot) is level with the street; the arches hang into the canal.
+            lines += ["    sink_m: 2.35", "    ground_m: [-7, 0]", "    deck: {length_m: 13, width_m: 3}"]
+        else:
+            # Walkable: without a deck the server puts a round collider over the whole bridge. The deck is level with
+            # the banks, whose height is taken at the model's end, not in the canal under its middle.
+            lines += ["    ground_m: [-7, 0]", "    deck: {length_m: 14, width_m: 3}"]
+        lines += [
             "  requires:",
             "    max_slope_deg: 45",
             "",

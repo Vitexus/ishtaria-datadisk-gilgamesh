@@ -110,7 +110,7 @@ License: CC-BY-SA-3.0
 Comment: The date-palm orchards are the 0 A.D. date palms (palm_date_*, mirrored by ishtaria-client under assets/zeroad/flora/) set
  twelve to a model by tools/build_orchard_models.py. Attribution: Wildfire Games; http://creativecommons.org/licenses/by-sa/3.0/.
 
-Files: media/models/architecture/zeroad/bridge_wooden.glb media/models/architecture/zeroad/bridge_stone.glb media/models/architecture/zeroad/Bridge-LICENSE.txt
+Files: media/models/architecture/zeroad/bridge_wooden.glb media/models/architecture/zeroad/bridge_stone.glb media/models/architecture/zeroad/village_bridge.glb media/models/architecture/zeroad/Bridge-LICENSE.txt models-src/architecture/wooden_bridge.py
 Copyright: Wildfire Games (http://www.wildfiregames.com/), 0 A.D. art; derived work by the Ishtaria Team 2026
 License: CC-BY-SA-3.0
 Comment: The wooden and stone canal bridges are converted from bridge_edge_wooden and bridge_edge_hele of 0 A.D. and
